@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
   <title>Invasive Plant Species in Montréal</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="site/favicon.svg" />
-  <meta name="description" content="An interactive map of invasive plant observations in Montréal, with Québec risk levels, local control projects and a species catalog." />
+  <meta name="description" data-i18n-attr="content:meta.description" content="An interactive map of invasive plant observations in Montréal, with Québec risk levels, local control projects and a species catalog." />
   <script>
     // Old links went straight to the map (e.g. ./?species=...). Send them there.
     if (/[?&]species=/.test(location.search)) location.replace('map.html' + location.search + location.hash);
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="site/style.css?v=76" />
+  <link rel="stylesheet" href="site/style.css?v=86" />
 </head>
 <body class="home-page">
 
@@ -21,13 +21,16 @@
        1. TOP NAVIGATION
        ============================================================ -->
   <nav class="topnav">
-    <a href="./" class="topnav-brand">Invasive Plant Species in Montreal</a>
-    <a href="./" class="topnav-link active">Home</a>
-    <a href="map.html" class="topnav-link">Map</a>
-    <a href="site/species.html" class="topnav-link">Species Catalog</a>
-    <a href="site/projects.html" class="topnav-link">Projects</a>
-    <a href="#about" class="topnav-link">About</a>
-    <button type="button" class="topnav-lang" lang="fr" aria-disabled="true" aria-label="Français">FR</button>
+    <a href="./" class="topnav-brand" data-i18n="nav.brand">Invasive Plant Species in Montreal</a>
+    <a href="./" class="topnav-link active" data-i18n="nav.home">Home</a>
+    <a href="map.html" class="topnav-link" data-i18n="nav.map">Map</a>
+    <a href="site/species.html" class="topnav-link" data-i18n="nav.catalog">Species Catalog</a>
+    <a href="site/projects.html" class="topnav-link" data-i18n="nav.projects">Projects</a>
+    <a href="#about" class="topnav-link" data-i18n="nav.about">About</a>
+    <div class="lang-toggle" role="group" data-i18n-attr="aria-label:nav.lang">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    </div>
   </nav>
 
   <main class="home-main">
@@ -36,16 +39,16 @@
          2. HERO — title, one line, map preview
          ============================================================ -->
     <header class="home-hero">
-      <h1>Invasive plants in Montréal</h1>
-      <p class="home-tagline">
+      <h1 data-i18n="hero.title">Invasive plants in Montréal</h1>
+      <p class="home-tagline" data-i18n-html="hero.tagline">
         Where invasive plant species have been recorded on the island, and how Québec rates their risk.
       </p>
     </header>
 
-    <a class="home-preview" href="map.html" aria-label="Open the map">
+    <a class="home-preview" href="map.html" aria-label="Open the map" data-i18n-attr="aria-label:hero.open">
       <img src="site/img/map-preview.jpg" alt="" width="1600" height="900" />
       <span class="home-preview-cta">
-        <span class="home-preview-btn">Open the map</span>
+        <span class="home-preview-btn" data-i18n="hero.open">Open the map</span>
       </span>
     </a>
   </main>
@@ -56,8 +59,8 @@
   <section id="about" class="home-section">
     <div class="home-wrap home-intro">
       <div>
-        <h2>About</h2>
-        <p>
+        <h2 data-i18n="about.title">About</h2>
+        <p data-i18n-html="about.text">
           Invasive plants are spreading through Montréal's green spaces. Some are established across
           the island, while others are only starting to appear. This map shows where each species has
           been recorded, using iNaturalist and Québec Sentinelle observations, along with the risk level
@@ -65,8 +68,8 @@
         </p>
       </div>
       <aside class="home-audience">
-        <h3>Who it's for</h3>
-        <p>
+        <h3 data-i18n="about.whoTitle">Who it's for</h3>
+        <p data-i18n-html="about.who">
           People in Montréal who spend time in parks and want to know what's growing there,
           and students or researchers looking at species records and risk levels.
         </p>
@@ -79,37 +82,37 @@
        ============================================================ -->
   <section class="home-section home-section-alt">
     <div class="home-wrap">
-      <h2>What's on the map</h2>
+      <h2 data-i18n="feat.title">What's on the map</h2>
       <div class="home-features">
         <article class="home-feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>
-          <h3>Filters</h3>
-          <p>Species, risk level, borough or city, year, location accuracy and photos.</p>
+          <h3 data-i18n="feat.filters">Filters</h3>
+          <p data-i18n-html="feat.filtersText">Species, risk level, borough or city, year, location accuracy and photos.</p>
         </article>
         <article class="home-feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.5"/><circle cx="16" cy="6" r="2.5"/><circle cx="12" cy="15" r="2.5"/><circle cx="18" cy="17" r="2.5"/></svg>
-          <h3>Map views</h3>
-          <p>Points colored by risk, grouped points, a density view, or the number of species recorded in each borough.</p>
+          <h3 data-i18n="feat.views">Map views</h3>
+          <p data-i18n-html="feat.viewsText">Points colored by risk, grouped points, a density view, or the number of species recorded in each borough.</p>
         </article>
         <article class="home-feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></svg>
-          <h3>Borough summaries</h3>
-          <p>Click a borough or city to see its observation and project counts and species by risk level.</p>
+          <h3 data-i18n="feat.summaries">Borough summaries</h3>
+          <p data-i18n-html="feat.summariesText">Click a borough or city to see its observation and project counts and species by risk level.</p>
         </article>
         <article class="home-feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
-          <h3>Observation trends</h3>
-          <p>Charts of records by year or by month. Click a year to filter the map.</p>
+          <h3 data-i18n="feat.trends">Observation trends</h3>
+          <p data-i18n-html="feat.trendsText">Charts of records by year or by month. Click a year to filter the map.</p>
         </article>
         <a class="home-feature home-feature-link" href="site/projects.html">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <h3>Local projects</h3>
-          <p>Control projects run by the city, boroughs and local organizations, with links to their sources. Know of one? Suggest it from the map.</p>
+          <h3 data-i18n="feat.projects">Local projects</h3>
+          <p data-i18n-html="feat.projectsText">Control projects run by the city, boroughs and local organizations, with links to their sources. Know of one? Suggest it from the map.</p>
         </a>
         <a class="home-feature home-feature-link" href="site/species.html">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21c0-9 5-15 15-17-1 10-7 15-15 17z"/><path d="M5 21l8-8"/></svg>
-          <h3>Species catalog</h3>
-          <p>Photos, Québec status and taxonomy for each species.</p>
+          <h3 data-i18n="feat.catalog">Species catalog</h3>
+          <p data-i18n-html="feat.catalogText">Photos, Québec status and taxonomy for each species.</p>
         </a>
       </div>
     </div>
@@ -120,15 +123,15 @@
        ============================================================ -->
   <section class="home-section">
     <div class="home-wrap">
-      <h2>Risk levels</h2>
-      <p class="home-section-lede">Québec classifies invasive plants by their known risk to biodiversity and the environment.</p>
+      <h2 data-i18n="risk.title">Risk levels</h2>
+      <p class="home-section-lede" data-i18n-html="risk.lede">Québec classifies invasive plants by their known risk to biodiversity and the environment.</p>
       <div class="home-risks">
-        <div class="home-risk" style="--risk:var(--risk-high)"><span class="home-risk-dot"></span><h3>High</h3><p>A major threat to biodiversity and to how ecosystems function.</p></div>
-        <div class="home-risk" style="--risk:var(--risk-moderate)"><span class="home-risk-dot"></span><h3>Moderate</h3><p>May harm some native species or ecosystems, without severe impacts.</p></div>
-        <div class="home-risk" style="--risk:var(--risk-low)"><span class="home-risk-dot"></span><h3>Low</h3><p>Limited impact on biodiversity and ecosystems.</p></div>
-        <div class="home-risk" style="--risk:var(--risk-unknown)"><span class="home-risk-dot"></span><h3>Undetermined risk</h3><p>Impacts in Québec are not yet well enough understood to rate. Shown in grey when turned on in the Risk filter.</p></div>
+        <div class="home-risk" style="--risk:var(--risk-high)"><span class="home-risk-dot"></span><h3 data-i18n="risk.high">High</h3><p data-i18n-html="risk.highText">A major threat to biodiversity and to how ecosystems function.</p></div>
+        <div class="home-risk" style="--risk:var(--risk-moderate)"><span class="home-risk-dot"></span><h3 data-i18n="risk.moderate">Moderate</h3><p data-i18n-html="risk.moderateText">May harm some native species or ecosystems, without severe impacts.</p></div>
+        <div class="home-risk" style="--risk:var(--risk-low)"><span class="home-risk-dot"></span><h3 data-i18n="risk.low">Low</h3><p data-i18n-html="risk.lowText">Limited impact on biodiversity and ecosystems.</p></div>
+        <div class="home-risk" style="--risk:var(--risk-unknown)"><span class="home-risk-dot"></span><h3 data-i18n="risk.unknown">Undetermined risk</h3><p data-i18n-html="risk.unknownText">Impacts in Québec are not yet well enough understood to rate. Shown in grey when turned on in the Risk filter.</p></div>
       </div>
-      <p class="home-note">
+      <p class="home-note" data-i18n-html="risk.note">
         Québec also lists 26 priority species for control. Priority considers other factors, such as
         human health, so a priority species can still be moderate or low risk. See Québec's
         <a href="https://bibliotheque.cecile-rouleau.gouv.qc.ca/documents/archives/pgq/E5E862_E86_2026.pdf" target="_blank" rel="noopener noreferrer">risk criteria</a>
@@ -142,12 +145,12 @@
        ============================================================ -->
   <section id="observations" class="home-section home-section-alt">
     <div class="home-wrap">
-      <h2>Where the observations come from</h2>
-      <p class="home-section-lede">The map combines two kinds of records, shown with different symbols.</p>
+      <h2 data-i18n="obs.title">Where the observations come from</h2>
+      <p class="home-section-lede" data-i18n-html="obs.lede">The map combines two kinds of records, shown with different symbols.</p>
       <div class="home-sources home-obs-sources">
         <div class="home-source">
-          <h3><span class="home-obs-symbol is-circle" aria-hidden="true"></span>iNaturalist <small>(circles on the map)</small></h3>
-          <p>
+          <h3><span class="home-obs-symbol is-circle" aria-hidden="true"></span>iNaturalist <small data-i18n="obs.inatSub">(circles on the map)</small></h3>
+          <p data-i18n-html="obs.inat">
             Anyone can photograph a plant with the iNaturalist app or website; the photo, date and
             location become an observation, and other users then check the identification. This map
             only uses <strong>research-grade</strong> observations: ones with a photo, a date and a
@@ -156,8 +159,8 @@
           </p>
         </div>
         <div class="home-source">
-          <h3><span class="home-obs-symbol is-square" aria-hidden="true"></span>Sentinelle <small>(squares on the map)</small></h3>
-          <p>
+          <h3><span class="home-obs-symbol is-square" aria-hidden="true"></span>Sentinelle <small data-i18n="obs.sentSub">(squares on the map)</small></h3>
+          <p data-i18n-html="obs.sent">
             Sentinelle is the Québec government's tool for reporting invasive species, run by the
             MELCCFP (the province's environment ministry). Anyone who finds an invasive species can
             photograph it and report where it is; ministry professionals validate and approve each
@@ -174,26 +177,26 @@
        ============================================================ -->
   <section id="what-you-can-do" class="home-section">
     <div class="home-wrap">
-      <h2>What you can do</h2>
-      <p class="home-section-lede">Found a plant you think is invasive? Three steps, then your city's own advice.</p>
+      <h2 data-i18n="do.title">What you can do</h2>
+      <p class="home-section-lede" data-i18n-html="do.lede">Found a plant you think is invasive? Three steps, then your city's own advice.</p>
       <ol class="home-steps">
         <li>
-          <h3>Identify it</h3>
-          <p>Compare it with the photos and descriptions in the <a href="site/species.html">species catalog</a>, or check its dots on the <a href="map.html">map</a>.</p>
+          <h3 data-i18n="do.identify">Identify it</h3>
+          <p data-i18n-html="do.identifyText">Compare it with the photos and descriptions in the <a href="site/species.html">species catalog</a>, or check its dots on the <a href="map.html">map</a>.</p>
         </li>
         <li>
-          <h3>Report it</h3>
-          <p>Post a photo to <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>, or report it to Québec through
+          <h3 data-i18n="do.report">Report it</h3>
+          <p data-i18n-html="do.reportText">Post a photo to <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>, or report it to Québec through
             <a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener">Sentinelle</a>.
             Either way it can end up on this map.</p>
         </li>
         <li>
-          <h3>Remove it safely</h3>
-          <p>On your own property, follow your city's advice below. Don't put invasive plants in the compost: bag them for the garbage.
+          <h3 data-i18n="do.remove">Remove it safely</h3>
+          <p data-i18n-html="do.removeText">On your own property, follow your city's advice below. Don't put invasive plants in the compost: bag them for the garbage.
             On public land, contact your city instead of removing them yourself.</p>
         </li>
       </ol>
-      <h3 class="home-subhead">Your city's guidance</h3>
+      <h3 class="home-subhead" data-i18n="do.guidance">Your city's guidance</h3>
       <ul class="home-guidance" id="city-guidance-list"></ul>
       <p class="home-note" id="city-guidance-none"></p>
     </div>
@@ -204,13 +207,13 @@
        ============================================================ -->
   <section class="home-section home-section-alt">
     <div class="home-wrap">
-      <h2>Limitations</h2>
+      <h2 data-i18n="lim.title">Limitations</h2>
       <ul class="home-caveats">
-        <li><strong>Not a complete survey.</strong> An area with no observations doesn't mean the species isn't there.</li>
-        <li><strong>Counts reflect reporting.</strong> Record counts, density and species per borough depend on how much people report, not how abundant a plant is.</li>
-        <li><strong>Location accuracy.</strong> By default, observations are within 100 m: solid outlines within 10 m, dashed ones 10–100 m. Records with no recorded accuracy are hidden unless you turn them on (Observation filters → Location accuracy), where they appear as hollow rings. Records with hidden locations are always excluded.</li>
-        <li><strong>Project locations are approximate.</strong> A marker may show a park or an organization's address, not the exact work site.</li>
-        <li><strong>Green spaces</strong> (parks, cemeteries, golf courses) aren't shown as a separate layer.</li>
+        <li data-i18n-html="lim.survey"><strong>Not a complete survey.</strong> An area with no observations doesn't mean the species isn't there.</li>
+        <li data-i18n-html="lim.counts"><strong>Counts reflect reporting.</strong> Record counts, density and species per borough depend on how much people report, not how abundant a plant is.</li>
+        <li data-i18n-html="lim.accuracy"><strong>Location accuracy.</strong> By default, observations are within 100 m: solid outlines within 10 m, dashed ones 10–100 m. Records with no recorded accuracy are hidden unless you turn them on (Observation filters → Location accuracy), where they appear as hollow rings. Records with hidden locations are always excluded.</li>
+        <li data-i18n-html="lim.projects"><strong>Project locations are approximate.</strong> A marker may show a park or an organization's address, not the exact work site.</li>
+        <li data-i18n-html="lim.green"><strong>Green spaces</strong> (parks, cemeteries, golf courses) aren't shown as a separate layer.</li>
       </ul>
     </div>
   </section>
@@ -220,29 +223,29 @@
        ============================================================ -->
   <section class="home-section">
     <div class="home-wrap">
-      <h2>Sources</h2>
+      <h2 data-i18n="src.title">Sources</h2>
       <div class="home-sources">
         <div class="home-source">
           <h3><a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a></h3>
-          <p>Research-grade observations by iNaturalist contributors, updated daily<span id="home-updated"></span>. Usernames, photo credits and licenses are shown in each popup.</p>
+          <p><span data-i18n="src.inat">Research-grade observations by iNaturalist contributors, updated daily</span><span id="home-updated"></span><span data-i18n="src.inatAfter">. Usernames, photo credits and licenses are shown in each popup.</span></p>
         </div>
         <div class="home-source">
           <h3><a href="https://www.donneesquebec.ca/recherche/dataset/especes-exotiques-envahissantes" target="_blank" rel="noopener">Sentinelle</a></h3>
-          <p>Invasive species records from the MELCCFP (Québec), filtered to the Montréal region. CC-BY 4.0.</p>
+          <p data-i18n-html="src.sent">Invasive species records from the MELCCFP (Québec), filtered to the Montréal region. CC-BY 4.0.</p>
         </div>
         <div class="home-source">
           <h3><a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes-animales/liste-especes#note3" target="_blank" rel="noopener">Liste des espèces exotiques envahissantes</a></h3>
-          <p>MELCCFP (Québec). Used for risk levels, Québec status and priority species.</p>
+          <p data-i18n-html="src.list">MELCCFP (Québec). Used for risk levels, Québec status and priority species.</p>
         </div>
         <div class="home-source">
           <h3>Ville de Montréal</h3>
-          <p>
+          <p data-i18n-html="src.mtl">
             <a href="https://www.app.geo.ca/en-ca/map-browser/record/9797a946-9da8-41ec-8815-f6b276dec7e9" target="_blank" rel="noopener">Administrative boundaries</a> and
             <a href="https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants-94413" target="_blank" rel="noopener">invasive plant control projects</a>. CC-BY 4.0.
           </p>
         </div>
       </div>
-      <p class="home-fineprint">
+      <p class="home-fineprint" data-i18n-html="src.fine">
         Sentinelle, the Québec list, the Montréal datasets and project sources were last checked in October 2026.
         Photos are only shown when their license allows reuse; observation descriptions are not reproduced.
         Project suggestions are stored in Firebase (Montréal servers); no names or emails are collected.
@@ -251,26 +254,16 @@
   </section>
 
   <section class="home-cta">
-    <a href="map.html" class="home-preview-btn">Open the map</a>
-    <a href="site/species.html" class="home-btn-secondary">Species catalog</a>
+    <a href="map.html" class="home-preview-btn" data-i18n="cta.map">Open the map</a>
+    <a href="site/species.html" class="home-btn-secondary" data-i18n="cta.catalog">Species catalog</a>
   </section>
 
-  <footer>
+  <footer data-i18n="footer">
     Data: iNaturalist contributors · Gouvernement du Québec (MELCCFP) · Ville de Montréal
   </footer>
 
-  <script>
-    // Date of the last automated iNaturalist refresh (same file as the map's status badge)
-    fetch('data/refresh_metadata.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (m) {
-        if (!m || !m.last_updated || isNaN(Date.parse(m.last_updated))) return;
-        document.getElementById('home-updated').textContent = ' (last on ' +
-          new Date(m.last_updated).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) + ')';
-      })
-      .catch(function () {});
-  </script>
-  <script src="site/city-guidance.js?v=1"></script>
+  <script src="site/home.js?v=1"></script>
+  <script src="site/city-guidance.js?v=3"></script>
   <script src="site/tooltips.js?v=1"></script>
 </body>
 </html>

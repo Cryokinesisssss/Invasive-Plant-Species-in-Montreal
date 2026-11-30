@@ -1,5 +1,6 @@
 // ============================================================
 // INFO DIALOGS — shared by the map and the species catalog
+// (on the map, French/English text comes from app.js I18N.dialogs)
 // ------------------------------------------------------------
 // Any element with data-info="risk" or data-info="projects" opens the
 // matching explainer. The text lives only here, so every entry point
@@ -100,6 +101,99 @@
     }
   };
 
+  // ---- French versions (same text as the map's, app.js I18N.fr.dialogs) ----
+  // Used on pages without app.js when the page is in French (site/lang.js).
+  const DIALOG_URLS = { riskGuidance: RISK_GUIDANCE_URL, qcList: QC_LIST_URL, refee: REFEE_URL };
+  const LINK = function (url, text) { return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'; };
+  const SW = function (tier) { return '<span class="swatch" style="background:var(--risk-' + tier + ');border-color:var(--risk-' + tier + '-line)"></span>'; };
+  const DIALOGS_FR = {
+    priority: {
+      title: 'Qu’est-ce qu’une espèce prioritaire au Québec?',
+      body:
+        '<p>Pour orienter et concentrer les efforts de lutte, le Québec désigne <strong>26 plantes envahissantes comme prioritaires</strong> ' +
+          'dans la lutte contre les espèces exotiques envahissantes.</p>' +
+        '<ul class="info-list">' +
+          '<li><strong>Qui est inclus :</strong> les espèces à risque élevé pour la biodiversité et l’environnement, ainsi que certaines ' +
+            'espèces à risque modéré ou faible, en raison de leurs effets sur la santé humaine, de préoccupations locales ou de l’état des connaissances.</li>' +
+          '<li><strong>Priorité et risque sont distincts :</strong> une espèce prioritaire peut avoir un niveau de risque modéré ou faible.</li>' +
+          '<li><strong>Exigences possibles :</strong> ces espèces peuvent aussi faire l’objet d’exigences, par exemple dans les ' +
+            'projets encadrés par la Loi sur la qualité de l’environnement.</li>' +
+        '</ul>' +
+        '<p class="risk-info-note">Source : ' + LINK(DIALOG_URLS.qcList, 'Liste des principales espèces exotiques envahissantes') +
+          ', Gouvernement du Québec (liste mise à jour le 29 septembre 2026).</p>'
+    },
+    refee: {
+      title: 'Que signifie « Culture et vente interdites »?',
+      body:
+        '<p>Cette espèce figure au <em>Règlement sur les espèces floristiques exotiques envahissantes</em> (REFEE) du Québec. ' +
+          'Il vise 31 espèces de plantes, y compris leurs sous-espèces, variétés, cultivars et hybrides.</p>' +
+        '<ul class="info-list">' +
+          '<li><strong>La culture à des fins de multiplication est interdite.</strong> La culture comprend le semis, la transplantation, le bouturage et l’entretien des plants.</li>' +
+          '<li><strong>La vente est interdite :</strong> plants entiers ou toute partie pouvant propager l’espèce, comme les racines, rhizomes, tiges, fruits ou graines.</li>' +
+          '<li><strong>En vigueur depuis le 4 juin 2026.</strong> Pour six espèces (cabomba de Caroline, égopode podagraire, égéria dense, ' +
+            'épine-vinette du Japon, myriophylle aquatique et nerprun bourdaine), l’interdiction de vente commence le 4 juin 2027.</li>' +
+          '<li><strong>Exceptions limitées :</strong> la recherche scientifique encadrée et le roseau commun cultivé pour les marais filtrants. ' +
+            'Pour l’épine-vinette du Japon, seuls les cultivars Emerald Carousel et Jade Carousel sont visés.</li>' +
+        '</ul>' +
+        '<p class="risk-info-note">Les infractions peuvent entraîner des sanctions administratives pécuniaires et des amendes. Ceci est un résumé, pas un avis juridique; ' +
+          'consultez le règlement pour les règles exactes.</p>' +
+        '<p class="risk-info-note">Source : ' + LINK(DIALOG_URLS.refee, 'Décret 675-2026') + ', <em>Gazette officielle du Québec</em>, 20 mai 2026.</p>'
+    },
+    presence: {
+      title: 'Que signifie le statut au Québec?',
+      body:
+        '<p>Le statut provient de la liste des principales espèces exotiques envahissantes du gouvernement du Québec ' +
+          '(ministère de l’Environnement). Il décrit l’espèce dans <strong>l’ensemble du Québec</strong>, ' +
+          'pas seulement à Montréal ou sur cette carte :</p>' +
+        '<ul class="info-list">' +
+          '<li><strong>Établie :</strong> l’espèce est observée au Québec et il existe des preuves, ' +
+            'ou de bonnes raisons de croire, qu’elle s’y maintient.</li>' +
+          '<li><strong>Observation ponctuelle :</strong> l’espèce a été observée au Québec à quelques reprises, ' +
+            'mais rien n’indique qu’elle s’y maintient.</li>' +
+          '<li><strong>Absente :</strong> l’espèce n’a jamais été observée au Québec.</li>' +
+        '</ul>' +
+        '<p class="risk-info-note">La liste officielle peut tarder à refléter les observations récentes : une espèce indiquée comme absente ou ' +
+          'ponctuelle peut donc avoir des points sur cette carte, par exemple une plantation de jardin ou une nouvelle arrivée.</p>' +
+        '<p class="risk-info-note">Source : ' + LINK(DIALOG_URLS.qcList, 'Liste des principales espèces exotiques envahissantes') +
+          ', Gouvernement du Québec (liste mise à jour le 29 septembre 2026).</p>'
+    },
+    risk: {
+      title: 'Que signifient les niveaux de risque?',
+      body:
+        '<p>Le Québec classe les plantes exotiques envahissantes nuisibles selon leur risque connu pour la biodiversité et l’environnement :</p>' +
+        '<ul class="risk-info-list">' +
+          '<li>' + SW('high') + '<div><strong>Risque élevé :</strong> menace importante pour la biodiversité et le bon fonctionnement des écosystèmes.</div></li>' +
+          '<li>' + SW('moderate') + '<div><strong>Risque modéré :</strong> peut nuire à certaines espèces indigènes ou perturber certains écosystèmes, sans causer d’impacts graves.</div></li>' +
+          '<li>' + SW('low') + '<div><strong>Risque faible :</strong> les impacts sur la biodiversité et les écosystèmes sont limités.</div></li>' +
+          '<li>' + SW('unknown') + '<div><strong>Risque indéterminé – espèces à surveiller</strong> (points gris sur la carte, masqués par défaut; activez-les dans le filtre Risque) : ' +
+            'les impacts et le risque au Québec ne sont pas encore suffisamment connus.</div></li>' +
+        '</ul>' +
+        '<p class="risk-info-note">La priorité de lutte est une classification distincte : une espèce peut être prioritaire même si son niveau de risque est modéré ou faible.</p>' +
+        '<p class="risk-info-note">Source : ' + LINK(DIALOG_URLS.riskGuidance, 'critères de risque et orientations de lutte') + ' du Québec.</p>'
+    },
+    projects: {
+      title: 'Que sont les projets et initiatives?',
+      body:
+        '<p>Les repères bleus montrent des actions locales contre les plantes envahissantes dans la région de Montréal, ' +
+          'menées par la Ville de Montréal, des arrondissements et villes, et des organismes communautaires et environnementaux.</p>' +
+        '<ul class="info-list">' +
+          '<li><strong>Ce qu’ils comprennent :</strong> des travaux de lutte, comme couper les plantes envahissantes ou les couvrir de bâches pour les étouffer, ' +
+            'souvent suivis de plantations d’espèces indigènes, ainsi que des projets pilotes, des suivis et des activités bénévoles.</li>' +
+          '<li><strong>Cliquez sur un repère</strong> pour voir qui mène le projet, quand, les espèces visées, les sites et méthodes, et les liens vers les sources.</li>' +
+          '<li><strong>Ce que montre le repère :</strong> chaque fenêtre indique l’un de trois cas. ' +
+            '<em>Site du projet</em> : là où les travaux ont lieu. ' +
+            '<em>Secteur du projet (approximatif)</em> : quelque part dans le secteur; les emplacements exacts ne sont pas cartographiés. ' +
+            '<em>Adresse de l’organisme</em> : un bureau ou un point de rencontre, pas le lieu des travaux. ' +
+            'Les projets d’un même parc ou d’une même île sont regroupés.</li>' +
+          '<li><strong>Liste non exhaustive :</strong> ce sont des projets choisis et vérifiés à la main (dernière vérification en octobre 2026). ' +
+            'Des travaux peuvent avoir lieu dans des secteurs sans repère.</li>' +
+          '<li><strong>Vous en connaissez un?</strong> Utilisez « Suggérer un projet » sur la carte. Les suggestions apparaissent après vérification.</li>' +
+        '</ul>' +
+        '<p class="risk-info-note">Activez ou désactivez cette couche sous <strong>Couches</strong> sur la carte. Dans le catalogue des espèces, ' +
+          'utilisez « View projects &amp; initiatives » pour voir les projets liés à une espèce.</p>'
+    }
+  };
+
   // ---- Build one overlay that is reused for every dialog ----
   const overlay = document.createElement('div');
   overlay.className = 'risk-info-overlay';
@@ -121,9 +215,14 @@
   let returnFocus = null;
 
   function openInfo(name) {
-    const d = DIALOGS[name];
+    // On the map, app.js provides the text in the page language (I18N);
+    // other pages use the English text below.
+    const fr = document.documentElement.lang === 'fr';
+    const d = (typeof window.infoDialogText === 'function' && window.infoDialogText(name)) ||
+      (fr && DIALOGS_FR[name] ? Object.assign({ close: 'Fermer' }, DIALOGS_FR[name]) : DIALOGS[name]);
     if (!d) return;
     returnFocus = document.activeElement;
+    if (d.close) closeBtn.setAttribute('aria-label', d.close);
     titleEl.textContent = d.title;
     bodyEl.innerHTML = d.body;
     panel.scrollTop = 0;

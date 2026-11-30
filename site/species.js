@@ -24,657 +24,132 @@
 
 
 // ============================================================
-// A. SPECIES DATA — the hard-coded species list
-//    tier: 'high' | 'moderate' | 'low' | 'watch'
+// 0. LANGUAGE — this page's text in French and English (site/lang.js
+//    picks the language: French by default, same saved choice as the map).
+//    Species names and descriptions in French come from species-data.js
+//    (common_fr, desc_fr, wiki_fr).
 // ============================================================
-const SPECIES = [
-  // ---------------- HIGH RISK ----------------
-  { tier: 'high', common: 'Garlic mustard', sci: 'Alliaria petiolata',
-    presence: 'Established', ban: true,
-    wiki: 'Alliaria_petiolata',
-    desc: '<em>Alliaria petiolata</em> is a biennial flowering plant in the Mustard family, Brassicaceae. It is native to Europe, western and central Asia, and northwestern Africa, from Morocco, Iberia and the British Isles, north to northern Scandinavia, and east to northern Pakistan and western China (Xinjiang).',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/510499131/large.jpg', photoCredit: 'LaSalle, QC<br>iNaturalist / patrice_dupont', photoCreditUrl: 'https://www.inaturalist.org/observations/284080201',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Brassicales',
-           family: 'Brassicaceae', genus: 'Alliaria', species: 'A. petiolata' } },
-  { tier: 'high', common: 'Water chestnut', sci: 'Trapa natans',
-    presence: 'Established', ban: true,
-    wiki: 'Trapa_natans',
-    desc: 'The water caltrop is any of three extant species of the genus <em>Trapa</em>: <em>Trapa natans</em>, <em>Trapa bicornis</em> and the endangered <em>Trapa rossica</em>. It is also known as water chestnut, buffalo nut, bat nut, devil pod, ling nut, lin kok, ling kio nut, or singhara. In India it is called singada.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/720862362/large.jpg', photoCredit: 'L\'Île-Bizard-Sainte-Geneviève, QC<br>iNaturalist / sara-charlotte', photoCreditUrl: 'https://www.inaturalist.org/observations/393294088',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Myrtales',
-           family: 'Lythraceae', genus: 'Trapa', species: 'T. natans' } },
-  { tier: 'high', common: 'Norway maple', sci: 'Acer platanoides',
-    presence: 'Established', ban: false,
-    wiki: 'Acer_platanoides',
-    desc: '<em>Acer platanoides</em> (Norway maple) is a species of maple native to eastern and central Europe and western Asia, from France east to Russia, north to southern Scandinavia and southeast to northern Iran. It is a member of the soapberry and lychee family.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/697205189/large.jpg', photoCredit: 'Lachine, QC<br>iNaturalist / amagregz', photoCreditUrl: 'https://www.inaturalist.org/observations/381056940',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Sapindales',
-           family: 'Sapindaceae', genus: 'Acer', species: 'A. platanoides' } },
-  { tier: 'high', common: 'Eurasian watermilfoil', sci: 'Myriophyllum spicatum',
-    presence: 'Established', ban: true,
-    wiki: 'Myriophyllum_spicatum',
-    desc: '<em>Myriophyllum spicatum</em> (Eurasian watermilfoil or spiked water-milfoil) is native to Europe, Asia, and north Africa. It is a submerged aquatic plant, and grows in still or slow-moving water.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/480274547/original.jpeg', photoCredit: 'Île-Bizard, QC<br>iNaturalist / weilival', photoCreditUrl: 'https://www.inaturalist.org/observations/267269703',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Core eudicots', order: 'Saxifragales',
-           family: 'Haloragaceae', genus: 'Myriophyllum', species: 'M. spicatum' } },
-  { tier: 'high', common: 'Glossy buckthorn', sci: 'Frangula alnus',
-    presence: 'Established', ban: true,
-    wiki: 'Frangula_alnus',
-    desc: '<em>Frangula alnus</em>, commonly known as alder buckthorn, glossy buckthorn, or breaking buckthorn, is a tall deciduous shrub in the family Rhamnaceae. Unlike other "buckthorns", alder buckthorn does not have thorns.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/707460724/large.jpg', photoCredit: 'Verdun, QC<br>iNaturalist / therapsid74', photoCreditUrl: 'https://www.inaturalist.org/observations/386393144',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Rosales',
-           family: 'Rhamnaceae', genus: 'Frangula', species: 'F. alnus' } },
-  { tier: 'high', common: 'Common buckthorn', sci: 'Rhamnus cathartica',
-    presence: 'Established', ban: true,
-    wiki: 'Rhamnus_cathartica',
-    desc: '<em>Rhamnus cathartica</em>, the buckthorn, common buckthorn or purging buckthorn, is a species of small tree in the flowering plant family Rhamnaceae. It is native to Europe, northwest Africa and western Asia, from the central British Isles south to Morocco, and east to Kyrgyzstan.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/692443733/original.jpg', photoCredit: 'Montréal, QC<br>iNaturalist / jimclark', photoCreditUrl: 'https://www.inaturalist.org/observations/378597574',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Rosales',
-           family: 'Rhamnaceae', genus: 'Rhamnus', species: 'R. cathartica' } },
-  { tier: 'high', common: 'Bohemian knotweed', sci: 'Reynoutria × bohemica',
-    presence: 'Established', ban: true,
-    wiki: 'Reynoutria_%C3%97_bohemica',
-    desc: 'Bohemian knotweed is a nothospecies that is a cross between Japanese knotweed and giant knotweed. It has been documented as occurring in the wild in Japan. The scientific name is accepted to be <em>Reynoutria × bohemica</em>, but it may also be referred to as <em>Fallopia × bohemica</em> and <em>Polygonum × bohemicum</em>.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/436507937/original.jpg', photoCredit: 'Outremont, QC<br>iNaturalist / blakesito', photoCreditUrl: 'https://www.inaturalist.org/observations/244692667',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Core eudicots', order: 'Caryophyllales',
-           family: 'Polygonaceae', genus: 'Reynoutria', species: 'R. × bohemica' } },
-  { tier: 'high', common: 'Giant knotweed', sci: 'Reynoutria sachalinensis',
-    presence: 'Established', ban: true,
-    wiki: 'Reynoutria_sachalinensis',
-    desc: '<em>Reynoutria sachalinensis</em> (giant knotweed or Sakhalin knotweed) is a species of <em>Fallopia</em> native to northeastern Asia in northern Japan (Hokkaidō, Honshū) and the far east of Russia.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/89049947/large.jpg', photoCredit: 'Outremont, QC<br>iNaturalist / tangaras', photoCreditUrl: 'https://www.inaturalist.org/observations/55905246',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Core eudicots', order: 'Caryophyllales',
-           family: 'Polygonaceae', genus: 'Reynoutria', species: 'R. sachalinensis' } },
-  { tier: 'high', common: 'Japanese knotweed', sci: 'Reynoutria japonica',
-    presence: 'Established', ban: true,
-    wiki: 'Reynoutria_japonica',
-    desc: '<em>Reynoutria japonica</em>, synonyms <em>Fallopia japonica</em> and <em>Polygonum cuspidatum</em>, is a large species of herbaceous perennial plant of the knotweed and buckwheat family Polygonaceae. It is commonly known as Asian knotweed or Japanese knotweed. It is native to East Asia in Japan, China and Korea.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/558319579/large.jpg', photoCredit: 'Montréal-Est, QC<br>iNaturalist / marcolivierbeausoleil', photoCreditUrl: 'https://www.inaturalist.org/observations/309403251',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Core eudicots', order: 'Caryophyllales',
-           family: 'Polygonaceae', genus: 'Reynoutria', species: 'R. japonica' } },
-  { tier: 'high', common: 'Common reed', sci: 'Phragmites australis subsp. australis',
-    presence: 'Established', ban: true,
-    wiki: 'Phragmites_australis',
-    desc: '<em>Phragmites australis</em>, known as the common reed, is a species of flowering plant in the grass family Poaceae. It is a wetland grass that can grow up to 20 feet (6 metres) tall and has a cosmopolitan distribution worldwide.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/736222024/original.jpg', photoCredit: 'Montréal, QC<br>iNaturalist / patrice_dupont', photoCreditUrl: 'https://www.inaturalist.org/observations/401134459',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Commelinids', order: 'Poales',
-           family: 'Poaceae', genus: 'Phragmites', species: 'P. australis' } },
-  { tier: 'high', common: 'Water soldier', sci: 'Stratiotes aloides',
-    presence: 'Established', ban: true,
-    wiki: 'Stratiotes_aloides',
-    desc: '<em>Stratiotes aloides</em>, commonly known as water soldiers or water pineapple, is a submerged aquatic plant native to Europe and northwestern Asia. In Britain it was once common in East Anglia and still is in many places, particularly wet ditches and healthy ponds.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/407949206/large.jpeg', photoCredit: 'Saint-André-d\'Argenteuil, QC<br>iNaturalist / letourneau_f', photoCreditUrl: 'https://www.inaturalist.org/observations/229798128',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Hydrocharitaceae', genus: 'Stratiotes', species: 'S. aloides' } },
+const CATALOG_TEXT = {
+  fr: {
+    'page.title': 'Catalogue des espèces — Plantes envahissantes à Montréal',
+    'nav.brand': 'Plantes envahissantes à Montréal', 'nav.home': 'Accueil', 'nav.map': 'Carte',
+    'nav.catalog': 'Catalogue des espèces', 'nav.projects': 'Projets', 'nav.about': 'À propos', 'nav.lang': 'Langue',
+    'head.title': 'Espèces envahissantes du Québec',
+    'head.source': 'Liste des espèces du <a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes-animales/liste-especes#note3" target="_blank" rel="noopener noreferrer">ministère de l’Environnement du Québec</a>. ' +
+      'Il s’agit d’espèces envahissantes ou potentiellement envahissantes au Québec; leur présence varie selon la région ' +
+      '(les observations à Montréal sont affichées sur la <a href="../map.html">carte</a>). ' +
+      'Le Québec désigne aussi 26 plantes prioritaires pour la lutte; cette désignation est distincte des niveaux de risque du catalogue.',
+    'f.aria': 'Filtrer les espèces', 'f.search': 'Rechercher une espèce…',
+    'f.risk': 'Risque', 'f.allRisk': 'Tous les niveaux de risque',
+    'risk.high': 'Risque élevé', 'risk.moderate': 'Risque modéré', 'risk.low': 'Risque faible',
+    'risk.watchFilter': 'Risque indéterminé (espèces à surveiller)',
+    'f.riskInfo': 'Que signifient ces niveaux de risque?',
+    'f.statusPrefix': '', 'f.status': 'Statut', 'f.allStatus': 'Tous les statuts',
+    'pres.Established': 'Établie', 'pres.Absent': 'Absente', 'pres.Single observation': 'Observation ponctuelle',
+    'f.statusInfo': 'Que signifie le statut au Québec?',
+    'f.rank': 'Rang', 'f.allRank': 'Tous les rangs',
+    'rank.species': 'Espèces', 'rank.hybrid': 'Hybrides', 'rank.subspecies': 'Sous-espèces', 'rank.genus': 'Genres (spp.)',
+    'f.sort': 'Trier', 'f.sortAria': 'Trier les espèces par',
+    'sort.default': 'Niveau de risque', 'sort.obsDesc': 'Observations : décroissant', 'sort.obsAsc': 'Observations : croissant',
+    'sort.projDesc': 'Projets : décroissant', 'sort.projAsc': 'Projets : croissant',
+    'f.priority': 'Espèces prioritaires<span class="hide-phone"> seulement</span>',
+    'f.reset': 'Réinitialiser',
+    'sum.all': 'Tous', 'sum.selected': function (n) { return n + (n > 1 ? ' choisis' : ' choisi'); },
+    'pp.title': 'Projets et initiatives', 'tax.title': 'Classification scientifique', 'common.close': 'Fermer',
+    'footer': 'Liste des espèces basée sur la <em>Liste des espèces exotiques envahissantes</em> du Québec. ' +
+      'Classifications tirées de Wikipédia; descriptions tirées de Wikipédia en français lorsqu’elles existent.',
+    'tier.high': 'Risque élevé', 'tier.moderate': 'Risque modéré', 'tier.low': 'Risque faible',
+    'tier.watch': 'Risque indéterminé – espèces à surveiller',
+    'card.addPhoto': 'photo à venir',
+    'list.count': function (n, total) { return n + ' sur ' + total + ' espèces'; },
+    'list.empty': 'Aucune espèce ne correspond à ces filtres.',
+    'card.ban': 'Culture et vente interdites (REFEE)', 'card.noDesc': 'Description à venir.',
+    'card.unknownOnly': 'Précision inconnue seulement', 'card.viewMap': 'Voir sur la carte',
+    'card.noRecords': 'Aucune observation à Montréal', 'card.notOnMap': 'Absente de la carte',
+    'card.viewProjects': 'Voir les projets et initiatives', 'card.noProjectsTip': 'Aucun projet pour l’instant',
+    'card.noProjects': 'Aucun projet répertorié',
+    'card.qc': 'Québec : ', 'card.priorityTip': 'L’une des 26 espèces prioritaires du Québec', 'card.priority': 'Prioritaire au Québec',
+    'card.taxonomy': 'Voir la classification scientifique', 'card.wiki': 'Wikipédia ↗',
+    'tax.Kingdom': 'Règne', 'tax.Clade': 'Clade', 'tax.Division': 'Division', 'tax.Class': 'Classe',
+    'tax.Order': 'Ordre', 'tax.Family': 'Famille', 'tax.Genus': 'Genre', 'tax.Species': 'Espèce',
+    'tax.values': {
+      Tracheophytes: 'Trachéophytes', Angiosperms: 'Angiospermes', Gymnosperms: 'Gymnospermes',
+      Eudicots: 'Eudicotylédones', Monocots: 'Monocotylédones', Commelinids: 'Commélinidées',
+      Rosids: 'Rosidées', Asterids: 'Astéridées', 'Core eudicots': 'Eudicotylédones vraies'
+    },
+    'tax.mapTip': function (n) { return 'Voir les ' + n + ' observations de ce groupe sur la carte'; },
+    'tax.mapHint': 'Cliquez sur un groupe pour voir toutes ses observations sur la carte.',
+    'pp.none': 'Aucun projet ni initiative répertorié pour cette espèce pour l’instant.',
+    'pp.details': 'Détails du projet ↗', 'pp.update': 'Mise à jour du projet ↗',
+    'pp.sites': 'Sites :', 'pp.work': 'Travaux :', 'pp.untitled': 'Projet sans titre', 'pp.more': 'Détails du projet',
+    'search.none': 'Aucun résultat'
+  },
+  en: {
+    'page.title': 'Species Catalog — Invasive Plant Species in Montreal',
+    'nav.brand': 'Invasive Plant Species in Montreal', 'nav.home': 'Home', 'nav.map': 'Map',
+    'nav.catalog': 'Species Catalog', 'nav.projects': 'Projects', 'nav.about': 'About', 'nav.lang': 'Language',
+    'head.title': 'Invasive species of Québec',
+    'head.source': 'Species list from the <a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes-animales/liste-especes#note3" target="_blank" rel="noopener noreferrer">Québec Ministère de l’Environnement</a>. ' +
+      'These are invasive or potentially invasive species in Québec; presence varies by region ' +
+      '(observations in Montréal are shown on the <a href="../map.html">map</a>). ' +
+      'Québec also identifies 26 priority plant species for control; this designation is separate from the catalog’s risk levels.',
+    'f.aria': 'Filter species', 'f.search': 'Search species…',
+    'f.risk': 'Risk', 'f.allRisk': 'All risk tiers',
+    'risk.high': 'High risk', 'risk.moderate': 'Moderate risk', 'risk.low': 'Low risk',
+    'risk.watchFilter': 'Undetermined risk (species to watch)',
+    'f.riskInfo': 'What do these risk levels mean?',
+    'f.statusPrefix': 'Québec ', 'f.status': 'Status', 'f.allStatus': 'All statuses',
+    'pres.Established': 'Established', 'pres.Absent': 'Absent', 'pres.Single observation': 'Occasional observation',
+    'f.statusInfo': 'What does the Québec status mean?',
+    'f.rank': 'Rank', 'f.allRank': 'All ranks',
+    'rank.species': 'Species', 'rank.hybrid': 'Hybrids', 'rank.subspecies': 'Subspecies', 'rank.genus': 'Genus (spp.)',
+    'f.sort': 'Sort', 'f.sortAria': 'Sort species by',
+    'sort.default': 'Risk tier', 'sort.obsDesc': 'Observations: high to low', 'sort.obsAsc': 'Observations: low to high',
+    'sort.projDesc': 'Projects: high to low', 'sort.projAsc': 'Projects: low to high',
+    'f.priority': 'Priority<span class="hide-phone"> species</span> only',
+    'f.reset': 'Reset',
+    'sum.all': 'All', 'sum.selected': function (n) { return n + ' selected'; },
+    'pp.title': 'Projects & initiatives', 'tax.title': 'Scientific classification', 'common.close': 'Close',
+    'footer': 'Species list based on Québec’s <em>Liste des espèces exotiques envahissantes</em>. Classifications and descriptions from Wikipedia.',
+    'tier.high': 'High risk', 'tier.moderate': 'Moderate risk', 'tier.low': 'Low risk',
+    'tier.watch': 'Undetermined risk — species to watch',
+    'card.addPhoto': 'add photo',
+    'list.count': function (n, total) { return n + ' of ' + total + ' species'; },
+    'list.empty': 'No species match these filters.',
+    'card.ban': 'Cultivation & sale prohibited (REFEE)', 'card.noDesc': 'Description coming soon.',
+    'card.unknownOnly': 'Unknown accuracy only', 'card.viewMap': 'View in map',
+    'card.noRecords': 'No records in Montréal', 'card.notOnMap': 'Not on map',
+    'card.viewProjects': 'View projects & initiatives', 'card.noProjectsTip': 'No projects yet',
+    'card.noProjects': 'No projects recorded',
+    'card.qc': 'Québec: ', 'card.priorityTip': '1 of Québec’s 26 priority species', 'card.priority': 'Québec priority',
+    'card.taxonomy': 'View scientific classification', 'card.wiki': 'Wikipedia ↗',
+    'tax.Kingdom': 'Kingdom', 'tax.Clade': 'Clade', 'tax.Division': 'Division', 'tax.Class': 'Class',
+    'tax.Order': 'Order', 'tax.Family': 'Family', 'tax.Genus': 'Genus', 'tax.Species': 'Species',
+    'tax.values': {},
+    'tax.mapTip': function (n) { return 'Show the ' + n + ' records in this group on the map'; },
+    'tax.mapHint': 'Click a group to see all of its records on the map.',
+    'pp.none': 'No projects or initiatives recorded for this species yet.',
+    'pp.details': 'Original project details ↗', 'pp.update': 'Project update ↗',
+    'pp.sites': 'Sites:', 'pp.work': 'Work:', 'pp.untitled': 'Untitled project', 'pp.more': 'Project details',
+    'search.none': 'No matches'
+  }
+};
+function ct(key) { return pt.apply(null, [CATALOG_TEXT].concat(Array.prototype.slice.call(arguments))); }
+applyPageText(CATALOG_TEXT);
 
-  // ---------------- MODERATE RISK ----------------
-  { tier: 'moderate', common: 'Reed canary grass', sci: 'Phalaris arundinacea',
-    presence: 'Established', ban: false,
-    wiki: 'Phalaris_arundinacea',
-    desc: '<em>Phalaris arundinacea</em>, sometimes known as reed canary grass, is a tall, perennial bunchgrass that commonly forms extensive single-species stands along the margins of lakes and streams and in wet open areas, with a wide distribution in Europe, Asia, northern Africa and North America.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/389902549/large.jpeg', photoCredit: 'Verdun, QC<br>iNaturalist / therapsid74', photoCreditUrl: 'https://www.inaturalist.org/observations/220234447',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Commelinids', order: 'Poales',
-           family: 'Poaceae', genus: 'Phalaris', species: 'P. arundinacea' } },
-  { tier: 'moderate', common: 'Giant hogweed', sci: 'Heracleum mantegazzianum',
-    presence: 'Established', ban: true,
-    wiki: 'Heracleum_mantegazzianum',
-    desc: '<em>Heracleum mantegazzianum</em>, commonly known as giant hogweed, cartwheel-flower, giant cow parsnip, hogsbane or giant cow parsley, is a plant in the family Apiaceae. It typically grows to heights of 2 to 5 metres.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/663935629/large.jpg', photoCredit: 'Pierrefonds-Roxboro, QC<br>iNaturalist / meldesbois', photoCreditUrl: 'https://www.inaturalist.org/observations/363710135',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Apiales',
-           family: 'Apiaceae', genus: 'Heracleum', species: 'H. mantegazzianum' } },
-  { tier: 'moderate', common: 'Carolina fanwort', sci: 'Cabomba caroliniana',
-    presence: 'Absent', ban: true,
-    wiki: 'Cabomba_caroliniana',
-    desc: '<em>Cabomba caroliniana</em> is an aquatic perennial herbaceous plant native to North and South America. It is a weed of national significance in Australia and on the list of invasive alien species of union concern in the EU.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/183488313/large.jpeg', photoCredit: 'Florida, US<br>iNaturalist / buggybuddy', photoCreditUrl: 'https://www.inaturalist.org/observations/108924519',
-    photoLicense: 'CC0',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           order: 'Nymphaeales', family: 'Cabombaceae',
-           genus: 'Cabomba', species: 'C. caroliniana' } },
-  { tier: 'moderate', common: 'Oriental bittersweet', sci: 'Celastrus orbiculatus',
-    presence: 'Established', ban: true,
-    wiki: 'Celastrus_orbiculatus',
-    desc: '<em>Celastrus orbiculatus</em> is a woody vine of the Celastraceae family. It is commonly called Oriental bittersweet. Other common names include Chinese bittersweet, Asian bittersweet, round-leaved bittersweet, and Asiatic bittersweet.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/167928990/large.jpg', photoCredit: 'Mont-Royal, QC<br>iNaturalist / air48', photoCreditUrl: 'https://www.inaturalist.org/observations/100602142',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Celastrales',
-           family: 'Celastraceae', genus: 'Celastrus', species: 'C. orbiculatus' } },
-  { tier: 'moderate', common: 'Amur honeysuckle', sci: 'Lonicera maackii',
-    presence: 'Absent', ban: true,
-    wiki: 'Lonicera_maackii',
-    desc: '<em>Lonicera maackii</em>, the Amur honeysuckle, is a species of honeysuckle in the family Caprifoliaceae that is native to temperate western Asia, specifically in northern and western China south to Yunnan, Mongolia, Primorsky Krai in southeastern Russia, Korea, and, albeit rare there, central and northern Japan.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/289279717/large.jpeg', photoCredit: 'Montréal, QC<br>iNaturalist / debbiealex', photoCreditUrl: 'https://www.inaturalist.org/observations/167017647',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Dipsacales',
-           family: 'Caprifoliaceae', genus: 'Lonicera', species: 'L. maackii' } },
-  { tier: 'moderate', common: 'European swallow-wort', sci: 'Vincetoxicum rossicum',
-    presence: 'Established', ban: true,
-    wiki: 'Vincetoxicum_rossicum',
-    desc: '<em>Vincetoxicum rossicum</em> is a flowering plant of the milkweed family. It is a perennial herb native to southern Europe and is a highly invasive plant growing in all of the Eastern United States, in the midwest, and southern Ontario and Quebec in Canada.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/135047105/large.jpeg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / elbourret', photoCreditUrl: 'https://www.inaturalist.org/observations/82290076',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Gentianales',
-           family: 'Apocynaceae', genus: 'Vincetoxicum', species: 'V. rossicum' } },
-  { tier: 'moderate', common: 'Black swallow-wort', sci: 'Vincetoxicum nigrum',
-    presence: 'Established', ban: true,
-    wiki: 'Vincetoxicum_nigrum',
-    desc: '<em>Cynanchum louiseae</em>, a species in the milkweed family, is also known as black swallow-wort, Louise\'s swallow-wort, or black dog-strangling vine. It is native to Europe and is found primarily in Italy, France, Portugal, and Spain.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/135048297/large.jpeg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / elbourret', photoCreditUrl: 'https://www.inaturalist.org/observations/82290632',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Gentianales',
-           family: 'Apocynaceae', genus: 'Vincetoxicum', species: 'V. nigrum' } },
-  { tier: 'moderate', common: 'Ground elder', sci: 'Aegopodium podagraria',
-    presence: 'Established', ban: true,
-    wiki: 'Aegopodium_podagraria',
-    desc: '<em>Aegopodium podagraria</em> L., commonly called ground elder, herb gerard, bishop\'s weed, goutweed, gout wort, and snow-in-the-mountain, and sometimes called English masterwort and wild masterwort, is a perennial plant in the carrot family (Apiaceae) that grows in shady places.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/722767015/large.jpg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / marcolivierbeausoleil', photoCreditUrl: 'https://www.inaturalist.org/observations/394262007',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Apiales',
-           family: 'Apiaceae', genus: 'Aegopodium', species: 'A. podagraria' } },
-  { tier: 'moderate', common: 'Brazilian waterweed', sci: 'Egeria densa',
-    presence: 'Absent', ban: true,
-    wiki: 'Egeria_densa',
-    desc: '<em>Elodea densa</em>, the large-flowered waterweed or Brazilian waterweed, is a species of <em>Elodea</em> native to warm temperate South America in southeastern Brazil, Argentina, Chile and Uruguay.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/184805256/large.jpeg', photoCredit: 'Changhua, Taiwan<br>iNaturalist / leaf0605', photoCreditUrl: 'https://www.inaturalist.org/observations/109630606',
-    photoLicense: 'CC0',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Hydrocharitaceae', genus: 'Egeria', species: 'E. densa' } },
-  { tier: 'moderate', common: 'Japanese barberry', sci: 'Berberis thunbergii',
-    presence: 'Established', ban: true,
-    wiki: 'Berberis_thunbergii',
-    desc: '<em>Berberis thunbergii</em>, the Japanese barberry, Thunberg\'s barberry, or red barberry, is a species of flowering plant in the barberry family, Berberidaceae, native to Japan and eastern Asia, though widely naturalized in China and in North America.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/456674096/large.jpeg', photoCredit: 'Ville-Marie, QC<br>iNaturalist / frontyardscientist', photoCreditUrl: 'https://www.inaturalist.org/observations/254895784',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', order: 'Ranunculales',
-           family: 'Berberidaceae', genus: 'Berberis', species: 'B. thunbergii' } },
-  { tier: 'moderate', common: 'Butterbur', sci: 'Petasites hybridus',
-    presence: 'Established', ban: false,
-    wiki: 'Petasites_hybridus',
-    desc: '<em>Petasites hybridus</em>, the butterbur, is a herbaceous perennial flowering plant in the daisy family Asteraceae, native to Europe and northern Asia.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/458323351/large.jpeg', photoCredit: 'Dorval, QC<br>iNaturalist / chriscgr', photoCreditUrl: 'https://www.inaturalist.org/observations/255717067',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Asterales',
-           family: 'Asteraceae', genus: 'Petasites', species: 'P. hybridus' } },
-  { tier: 'moderate', common: 'Hydrilla', sci: 'Hydrilla verticillata',
-    presence: 'Absent', ban: true,
-    wiki: 'Hydrilla',
-    desc: '<em>Hydrilla</em> (waterthyme) is a genus of aquatic plant, usually treated as containing just one species, <em>Hydrilla verticillata</em>, though some botanists divide it into several species.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/47836682/large.jpg', photoCredit: 'Kaohsiung, Taiwan<br>iNaturalist / allen83059', photoCreditUrl: 'https://www.inaturalist.org/observations/30615210',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Hydrocharitaceae', genus: 'Hydrilla', species: 'H. verticillata' } },
-  { tier: 'moderate', common: 'European frog-bit', sci: 'Hydrocharis morsus-ranae',
-    presence: 'Established', ban: true,
-    wiki: 'Hydrocharis_morsus-ranae',
-    desc: '<em>Hydrocharis morsus-ranae</em>, frogbit, is a flowering plant belonging to the genus <em>Hydrocharis</em> in the family Hydrocharitaceae. In North America, it is referred to as common frogbit or European frog\'s-bit to distinguish it from the related American frogbit (<em>Limnobium spongia</em>).',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/690802056/large.jpg', photoCredit: 'L\'Île-Bizard-Sainte-Geneviève, QC<br>iNaturalist / gmlise', photoCreditUrl: 'https://www.inaturalist.org/observations/377747628',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Hydrocharitaceae', genus: 'Hydrocharis', species: 'H. morsus-ranae' } },
-  { tier: 'moderate', common: 'Himalayan balsam', sci: 'Impatiens glandulifera',
-    presence: 'Established', ban: true,
-    wiki: 'Impatiens_glandulifera',
-    desc: '<em>Impatiens glandulifera</em> is a large annual plant native to the Himalayas. Via human introduction it is now present across much of the Northern Hemisphere and is considered an invasive species in some areas.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/731937916/large.jpg', photoCredit: 'Le Sud-Ouest, QC<br>iNaturalist / thistrblmkr', photoCreditUrl: 'https://www.inaturalist.org/observations/398967269',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Ericales',
-           family: 'Balsaminaceae', genus: 'Impatiens', species: 'I. glandulifera' } },
-  { tier: 'moderate', common: 'Japanese stiltgrass', sci: 'Microstegium vimineum',
-    presence: 'Absent', ban: true,
-    wiki: 'Microstegium_vimineum',
-    desc: '<em>Microstegium vimineum</em>, commonly known as Japanese stiltgrass, packing grass, or Nepalese browntop, is an annual grass that is common in a wide variety of habitats and is well adapted to low light levels.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/320790594/large.jpg', photoCredit: 'Virginia, US<br>iNaturalist / andyjenn24', photoCreditUrl: 'https://www.inaturalist.org/observations/183837845',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Commelinids', order: 'Poales',
-           family: 'Poaceae', genus: 'Microstegium', species: 'M. vimineum' } },
-  { tier: 'moderate', common: 'Parrot feather', sci: 'Myriophyllum aquaticum',
-    presence: 'Absent', ban: true,
-    wiki: 'Myriophyllum_aquaticum',
-    desc: '<em>Myriophyllum aquaticum</em> is a flowering plant, a vascular dicot, commonly called parrot\'s-feather and parrot feather watermilfoil.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/537215990/large.jpg', photoCredit: 'Toplița, Romania<br>iNaturalist / emi83ro', photoCreditUrl: 'https://www.inaturalist.org/observations/298255986',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Core eudicots', order: 'Saxifragales',
-           family: 'Haloragaceae', genus: 'Myriophyllum', species: 'M. aquaticum' } },
-  { tier: 'moderate', common: 'Starry stonewort', sci: 'Nitellopsis obtusa',
-    presence: 'Established', ban: false,
-    wiki: 'Nitellopsis_obtusa',
-    desc: '<em>Nitellopsis obtusa</em> is a large freshwater alga. It is also known by the common name starry stonewort.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/148164691/large.jpeg', photoCredit: 'Verdun, QC<br>iNaturalist / vincauc', photoCreditUrl: 'https://www.inaturalist.org/observations/89705805',
-    photoLicense: 'CC-BY-NC',   // observation isn't on the map, so its license isn't in photo_licenses.json
-    tax: { kingdom: 'Plantae', clade: 'Charophytes', class: 'Charophyceae',
-           order: 'Charales', family: 'Characeae',
-           genus: 'Nitellopsis', species: 'N. obtusa' } },
-  { tier: 'moderate', common: 'Autumn olive', sci: 'Elaeagnus umbellata',
-    presence: 'Absent', ban: true,
-    wiki: 'Elaeagnus_umbellata',
-    desc: '<em>Elaeagnus umbellata</em> is known as Japanese silverberry, umbellata oleaster, autumn olive, autumn elaeagnus, or spreading oleaster. The species is indigenous to eastern Asia and ranges from the Himalayas eastwards to Japan.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/731631412/large.jpg', photoCredit: 'Magog, QC<br>iNaturalist / bradleyfishes', photoCreditUrl: 'https://www.inaturalist.org/observations/398806313',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Rosales',
-           family: 'Elaeagnaceae', genus: 'Elaeagnus', species: 'E. umbellata' } },
-  { tier: 'moderate', common: 'Giant butterbur', sci: 'Petasites japonicus',
-    presence: 'Established', ban: false,
-    wiki: 'Petasites_japonicus',
-    desc: '<em>Petasites japonicus</em>, also known as butterbur, giant butterbur, great butterbur and sweet-coltsfoot, is an herbaceous perennial plant in the family Asteraceae. It exists in China, Japan, Korea and Sakhalin, and is especially common around the Swiss Alps.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/497403429/large.jpeg', photoCredit: 'Le Plateau-Mont-Royal, QC<br>iNaturalist / frontyardscientist', photoCreditUrl: 'https://www.inaturalist.org/observations/277003495',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Asterales',
-           family: 'Asteraceae', genus: 'Petasites', species: 'P. japonicus' } },
-  { tier: 'moderate', common: 'Brittle naiad', sci: 'Najas minor',
-    presence: 'Established', ban: true,
-    wiki: 'Najas_minor',
-    desc: '<em>Najas minor</em>, known as brittle naiad or brittle waternymph, is an annual aquatic plant, a submersed herb. It is native to Europe, Asia and North Africa from the Netherlands to Morocco east to Japan and the Philippines.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/708073927/large.jpg', photoCredit: 'Estrie, QC<br>iNaturalist / philippegvl', photoCreditUrl: 'https://www.inaturalist.org/observations/386721902',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Hydrocharitaceae', genus: 'Najas', species: 'N. minor' } },
-  { tier: 'moderate', common: 'Curly-leaf pondweed', sci: 'Potamogeton crispus',
-    presence: 'Established', ban: true,
-    wiki: 'Potamogeton_crispus',
-    desc: '<em>Potamogeton crispus</em>, the curled pondweed or curly-leaf pondweed, is a species of aquatic plant native to Eurasia but an introduced species and often a noxious weed in North America.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/678691682/large.jpg', photoCredit: 'Pierrefonds-Roxboro, QC<br>iNaturalist / marc_aurele', photoCreditUrl: 'https://www.inaturalist.org/observations/371462351',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Potamogetonaceae', genus: 'Potamogeton', species: 'P. crispus' } },
-  { tier: 'moderate', common: 'Lesser celandine', sci: 'Ficaria verna',
-    presence: 'Established', ban: true,
-    wiki: 'Ficaria_verna',
-    desc: '<em>Ficaria verna</em> (formerly <em>Ranunculus ficaria</em> L.), commonly known as lesser celandine or pilewort, is a low-growing, hairless perennial flowering plant in the buttercup family Ranunculaceae native to Europe and west Asia.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/278308506/large.jpg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / elacroix-carignan', photoCreditUrl: 'https://www.inaturalist.org/observations/161027896',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', order: 'Ranunculales',
-           family: 'Ranunculaceae', genus: 'Ficaria', species: 'F. verna' } },
-
-  // ---------------- LOW RISK ----------------
-  { tier: 'low', common: 'Tree of heaven', sci: 'Ailanthus altissima',
-    presence: 'Established', ban: false,
-    wiki: 'Ailanthus_altissima',
-    desc: '<em>Ailanthus altissima</em>, commonly known as tree of heaven or ailanthus tree, is a deciduous tree in the quassia family. It is native to northeast and central China, and Taiwan.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/667144065/large.jpg', photoCredit: 'Le Plateau-Mont-Royal, QC<br>iNaturalist / joseedoyon', photoCreditUrl: 'https://www.inaturalist.org/observations/365405624',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Sapindales',
-           family: 'Simaroubaceae', genus: 'Ailanthus', species: 'A. altissima' } },
-  { tier: 'low', common: 'Cow parsley', sci: 'Anthriscus sylvestris',
-    presence: 'Established', ban: false,
-    wiki: 'Anthriscus_sylvestris',
-    desc: '<em>Anthriscus sylvestris</em>, known as cow parsley, wild chervil, wild beaked parsley, or keck, is a herbaceous biennial or short-lived perennial plant in the family Apiaceae (Umbelliferae), genus <em>Anthriscus</em>.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/640374360/large.jpg', photoCredit: 'Lachine, QC<br>iNaturalist / lapalma', photoCreditUrl: 'https://www.inaturalist.org/observations/350943979',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Apiales',
-           family: 'Apiaceae', genus: 'Anthriscus', species: 'A. sylvestris' } },
-  { tier: 'low', common: 'Black alder', sci: 'Alnus glutinosa',
-    presence: 'Established', ban: false,
-    wiki: 'Alnus_glutinosa',
-    desc: '<em>Alnus glutinosa</em>, the common alder, black alder, European alder or just alder, is a species of tree in the family Betulaceae, native to most of Europe, southwest Asia and northern Africa.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/307373903/large.jpg', photoCredit: 'Ahuntsic-Cartierville, QC<br>iNaturalist / marieblain', photoCreditUrl: 'https://www.inaturalist.org/observations/176774257',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Fagales',
-           family: 'Betulaceae', genus: 'Alnus', species: 'A. glutinosa' } },
-  { tier: 'low', common: 'Hogweed', sci: 'Heracleum sphondylium',
-    presence: 'Established', ban: true,
-    wiki: 'Heracleum_sphondylium',
-    desc: '<em>Heracleum sphondylium</em>, commonly known as hogweed, common hogweed or cow parsnip, is a herbaceous perennial or biennial plant in the umbelliferous family Apiaceae that includes fennel, cow parsley, ground elder and giant hogweed. It is native to Europe and Asia.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/253735244/large.jpeg', photoCredit: 'Québec, QC<br>iNaturalist / krisskinou', photoCreditUrl: 'https://www.inaturalist.org/observations/147454874',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Apiales',
-           family: 'Apiaceae', genus: 'Heracleum', species: 'H. sphondylium' } },
-  { tier: 'low', common: 'Flowering rush', sci: 'Butomus umbellatus',
-    presence: 'Established', ban: false,
-    wiki: 'Butomus_umbellatus',
-    desc: '<em>Butomus umbellatus</em> is the Old World Palearctic and Asian plant species in the family Butomaceae. Common names include flowering rush or grass rush.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/426961745/medium.jpeg',
-    photoCredit: 'RDP-PAT, QC<br>weilival / iNaturalist',
-    photoCreditUrl: 'https://www.inaturalist.org/observations/239708197',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Butomaceae', genus: 'Butomus', species: 'B. umbellatus' } },
-  { tier: 'low', common: 'Morrow honeysuckle', sci: 'Lonicera morrowii',
-    presence: 'Established', ban: false,
-    wiki: 'Lonicera_morrowii',
-    desc: '<em>Lonicera morrowii</em>, the Morrow\'s honeysuckle, is a deciduous honeysuckle in the family Caprifoliaceae, native to Japan, Korea, and Northeast China. It is a shrub, reaching a height of 2–2.5 m, with oblong leaves 4–6 cm long.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/198753164/large.jpeg', photoCredit: 'Anjou, QC<br>iNaturalist / renard_frak', photoCreditUrl: 'https://www.inaturalist.org/observations/117672074',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Dipsacales',
-           family: 'Caprifoliaceae', genus: 'Lonicera', species: 'L. morrowii' } },
-  { tier: 'low', common: 'Tatarian honeysuckle', sci: 'Lonicera tatarica',
-    presence: 'Established', ban: false,
-    wiki: 'Lonicera_tatarica',
-    desc: '<em>Lonicera tatarica</em> is a species of honeysuckle known by the common name Tartarian honeysuckle. It is native to Siberia and other parts of eastern Asia, but it is probably better known in North America, where it is a widespread introduced species and noxious weed.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/670198837/large.jpg', photoCredit: 'Ville-Marie, QC<br>iNaturalist / shihongli2016', photoCreditUrl: 'https://www.inaturalist.org/observations/367007773',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Dipsacales',
-           family: 'Caprifoliaceae', genus: 'Lonicera', species: 'L. tatarica' } },
-  { tier: 'low', common: 'Showy honeysuckle', sci: 'Lonicera × bella',
-    presence: 'Established', ban: false,
-    wiki: 'Lonicera_%C3%97_bella',
-    desc: '<em>Lonicera × bella</em>, known as Bell\'s honeysuckle and showy fly honeysuckle, is a hybrid species of flowering plant in the family Caprifoliaceae. It was first described by Hermann Zabel in 1889.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/384066518/large.jpg', photoCredit: 'Mercier-Hochelaga-Maisonneuve, QC<br>iNaturalist / lucetucru_', photoCreditUrl: 'https://www.inaturalist.org/observations/217124437',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Dipsacales',
-           family: 'Caprifoliaceae', genus: 'Lonicera', species: 'L. × bella' } },
-  { tier: 'low', common: 'Comfrey', sci: 'Symphytum officinale',
-    presence: 'Established', ban: false,
-    wiki: 'Symphytum_officinale',
-    desc: '<em>Symphytum officinale</em> is a perennial flowering plant of the genus <em>Symphytum</em> in the family Boraginaceae. Along with thirty-four other species of <em>Symphytum</em>, it is known as comfrey. To differentiate it from other members of the genus, this species is known as common comfrey or true comfrey.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/727664656/large.jpg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / marcolivierbeausoleil', photoCreditUrl: 'https://www.inaturalist.org/observations/396784022',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Boraginales',
-           family: 'Boraginaceae', genus: 'Symphytum', species: 'S. officinale' } },
-  { tier: 'low', common: 'Amur maple', sci: 'Acer ginnala',
-    presence: 'Established', ban: false,
-    wiki: 'Acer_ginnala',
-    desc: '<em>Acer ginnala</em> (Amur maple) is a plant species with woody stems native to northeastern Asia from easternmost Mongolia east to Korea and Japan, and north to the Russian Far East in the Amur River valley.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/692799600/large.jpg', photoCredit: 'Lachine, QC<br>iNaturalist / amagregz', photoCreditUrl: 'https://www.inaturalist.org/observations/378783342',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Sapindales',
-           family: 'Sapindaceae', genus: 'Acer', species: 'A. ginnala' } },
-  { tier: 'low', common: 'Yellow floating heart', sci: 'Nymphoides peltata',
-    presence: 'Established', ban: true,
-    wiki: 'Nymphoides_peltata',
-    desc: '<em>Nymphoides peltata</em> (fringed water lily, yellow floating heart, floating heart, water fringe, entire marshwort) is a perennial, rooted aquatic plant with floating leaves of the family Menyanthaceae.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/752486279/large.jpg', photoCredit: 'Saint-Laurent, QC<br>iNaturalist / pdz', photoCreditUrl: 'https://www.inaturalist.org/observations/409277691',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Asterales',
-           family: 'Menyanthaceae', genus: 'Nymphoides', species: 'N. peltata' } },
-  { tier: 'low', common: 'Hedge bedstraw', sci: 'Galium mollugo',
-    presence: 'Established', ban: false,
-    wiki: 'Galium_mollugo',
-    desc: '<em>Galium mollugo</em>, common name hedge bedstraw or false baby\'s breath, is a herbaceous annual plant of the family Rubiaceae. It shares the name hedge bedstraw with the related European species, <em>Galium album</em>.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/548127501/large.jpg', photoCredit: 'Mercier-Hochelaga-Maisonneuve, QC<br>iNaturalist / marpou', photoCreditUrl: 'https://www.inaturalist.org/observations/304076788',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Gentianales',
-           family: 'Rubiaceae', genus: 'Galium', species: 'G. mollugo' } },
-  { tier: 'low', common: 'Reed manna grass', sci: 'Glyceria maxima',
-    presence: 'Established', ban: false,
-    wiki: 'Glyceria_maxima',
-    desc: '<em>Glyceria maxima</em>, commonly known as great manna grass, reed mannagrass, and reed sweet-grass, is a species of rhizomatous perennial grasses in the mannagrass genus native to Europe and western Asia.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/382566287/large.jpeg', photoCredit: 'Yamachiche, QC<br>iNaturalist / claudian', photoCreditUrl: 'https://www.inaturalist.org/observations/216305798',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Commelinids', order: 'Poales',
-           family: 'Poaceae', genus: 'Glyceria', species: 'G. maxima' } },
-  { tier: 'low', common: 'Yellow flag iris', sci: 'Iris pseudacorus',
-    presence: 'Established', ban: false,
-    wiki: 'Iris_pseudacorus',
-    desc: '<em>Iris pseudacorus</em>, the yellow flag, yellow iris, or water flag, is a species of flowering plant in the family Iridaceae. It is native to Europe, western Asia and northwest Africa.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/521438555/large.jpg', photoCredit: 'Pierrefonds-Roxboro, QC<br>iNaturalist / spottytowhee', photoCreditUrl: 'https://www.inaturalist.org/observations/289892197',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Asparagales',
-           family: 'Iridaceae', genus: 'Iris', species: 'I. pseudacorus' } },
-  { tier: 'low', common: 'Water hyacinth', sci: 'Pontederia crassipes',
-    presence: 'Single observation', ban: false,
-    wiki: 'Pontederia_crassipes',
-    desc: '<em>Eichhornia crassipes</em>, commonly known as common water hyacinth, is an aquatic plant native to the Amazon basin, and is often a highly problematic invasive species outside its native range.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/565601989/large.jpg', photoCredit: 'Ville-Marie, QC<br>iNaturalist / veronicaparadiso', photoCreditUrl: 'https://www.inaturalist.org/observations/313217368',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Commelinids', order: 'Commelinales',
-           family: 'Pontederiaceae', genus: 'Pontederia', species: 'P. crassipes' } },
-  { tier: 'low', common: 'Dame’s rocket', sci: 'Hesperis matronalis',
-    presence: 'Established', ban: false,
-    wiki: 'Hesperis_matronalis',
-    desc: '<em>Hesperis matronalis</em> is a herbaceous plant species in the mustard family, Brassicaceae. It has numerous common names, including dame\'s rocket, damask violet, dame\'s-violet, dames-wort, dame\'s gilliflower, night-scented gilliflower, queen\'s gilliflower, rogue\'s gilliflower, summer lilac, and sweet rocket.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/673358067/large.jpg', photoCredit: 'Le Plateau-Mont-Royal, QC<br>iNaturalist / marcolivierbeausoleil', photoCreditUrl: 'https://www.inaturalist.org/observations/368661152',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Brassicales',
-           family: 'Brassicaceae', genus: 'Hesperis', species: 'H. matronalis' } },
-  { tier: 'low', common: 'Kudzu', sci: 'Pueraria montana',
-    presence: 'Absent', ban: true,
-    wiki: 'Pueraria_montana',
-    desc: '<em>Pueraria montana</em> is a species of plant in the botanical family Fabaceae. At least three sub-species (alternatively called varieties) are known. It is closely related to other species in the genus <em>Pueraria</em>.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/97949636/large.jpeg', photoCredit: 'Kingsville, ON<br>iNaturalist / michael_oldham', photoCreditUrl: 'https://www.inaturalist.org/observations/61226457',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Fabales',
-           family: 'Fabaceae', genus: 'Pueraria', species: 'P. montana' } },
-  { tier: 'low', common: 'Water lettuce', sci: 'Pistia stratiotes',
-    presence: 'Single observation', ban: false,
-    wiki: 'Pistia',
-    desc: '<em>Pistia</em> is a genus of aquatic plant in the arum family, Araceae. The single species it comprises, <em>Pistia stratiotes</em>, is often called water cabbage, water lettuce, Nile cabbage, or shellflower.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/594027192/large.jpg', photoCredit: 'Saint-Laurent, QC<br>iNaturalist / lithobates', photoCreditUrl: 'https://www.inaturalist.org/observations/327858616',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Monocots', order: 'Alismatales',
-           family: 'Araceae', genus: 'Pistia', species: 'P. stratiotes' } },
-  { tier: 'low', common: 'Yellow archangel', sci: 'Lamium galeobdolon',
-    presence: 'Established', ban: false,
-    wiki: 'Lamium_galeobdolon',
-    desc: '<em>Lamium galeobdolon</em>, commonly known as yellow archangel, artillery plant, or aluminium plant, is a widespread wildflower in Europe, and has been introduced elsewhere as a garden plant.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/739948873/large.jpg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / marcolivierbeausoleil', photoCreditUrl: 'https://www.inaturalist.org/observations/403037288',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Lamiales',
-           family: 'Lamiaceae', genus: 'Lamium', species: 'L. galeobdolon' } },
-  { tier: 'low', common: 'Garden lupin', sci: 'Lupinus polyphyllus',
-    presence: 'Established', ban: false,
-    wiki: 'Lupinus_polyphyllus',
-    desc: '<em>Lupinus polyphyllus</em> (large-leaved lupine, big-leaved lupine, many-leaved lupine or, primarily in cultivation, garden lupin) is a species of lupine native to western North America from southern Alaska and British Columbia east to Quebec, and western Wyoming, and south to Utah and California.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/677205281/large.jpg', photoCredit: 'Sainte-Anne-de-Bellevue, QC<br>iNaturalist / sarah_99', photoCreditUrl: 'https://www.inaturalist.org/observations/370684809',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Fabales',
-           family: 'Fabaceae', genus: 'Lupinus', species: 'L. polyphyllus' } },
-  { tier: 'low', common: 'Silver grass', sci: 'Miscanthus sacchariflorus',
-    presence: 'Established', ban: false,
-    wiki: 'Miscanthus_sacchariflorus',
-    desc: '<em>Miscanthus sacchariflorus</em> (common name: Amur silver-grass) is a grass native to temperate Northeast Asia.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/756582345/large.jpg', photoCredit: 'LaSalle, QC<br>iNaturalist / oleterre', photoCreditUrl: 'https://www.inaturalist.org/observations/411283954',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Commelinids', order: 'Poales',
-           family: 'Poaceae', genus: 'Miscanthus', species: 'M. sacchariflorus' } },
-  { tier: 'low', common: 'Chinese silver grass', sci: 'Miscanthus sinensis',
-    presence: 'Established', ban: false,
-    wiki: 'Miscanthus_sinensis',
-    desc: '<em>Miscanthus sinensis</em> is a species of flowering plant in the grass family Poaceae, native to eastern Asia throughout most of China, Japan, Taiwan and Korea. It is an herbaceous perennial grass, growing to 0.8–2 m (3–7 ft) tall, rarely 4 m (13 ft), forming dense clumps from an underground rhizome.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/95473787/large.jpeg', photoCredit: 'Vaudreuil-Dorion, QC<br>iNaturalist / yannick_st-jacques_prescod', photoCreditUrl: 'https://www.inaturalist.org/observations/59739833',
-    photoLicense: 'CC-BY',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Commelinids', order: 'Poales',
-           family: 'Poaceae', genus: 'Miscanthus', species: 'M. sinensis' } },
-  { tier: 'low', common: 'Siberian elm', sci: 'Ulmus pumila',
-    presence: 'Established', ban: false,
-    wiki: 'Ulmus_pumila',
-    desc: '<em>Ulmus pumila</em>, the Siberian elm, is a tree native to Central Asia, eastern Siberia, the Russian Far East, Mongolia, Tibet, northern China, India (northern Kashmir) and Korea. It is also known as the Asiatic elm and dwarf elm.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/710654541/large.jpg', photoCredit: 'Mercier-Hochelaga-Maisonneuve, QC<br>iNaturalist / elacroix-carignan', photoCreditUrl: 'https://www.inaturalist.org/observations/388050848',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Rosales',
-           family: 'Ulmaceae', genus: 'Ulmus', species: 'U. pumila' } },
-  { tier: 'low', common: 'Periwinkle', sci: 'Vinca minor',
-    presence: 'Established', ban: false,
-    wiki: 'Vinca_minor',
-    desc: '<em>Vinca minor</em> (common names lesser periwinkle or dwarf periwinkle) is a species of flowering plant native to central and southern Europe, from Portugal and France north to the Netherlands and the Baltic States, east to the Caucasus, and also southwestern Asia in Turkey.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/382595478/large.jpeg', photoCredit: 'Verdun, QC<br>iNaturalist / maximelaterreur', photoCreditUrl: 'https://www.inaturalist.org/observations/216338724',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Gentianales',
-           family: 'Apocynaceae', genus: 'Vinca', species: 'V. minor' } },
-  { tier: 'low', common: 'Black locust', sci: 'Robinia pseudoacacia',
-    presence: 'Established', ban: false,
-    wiki: 'Robinia_pseudoacacia',
-    desc: '<em>Robinia pseudoacacia</em>, commonly known in its native territory as black locust, is a medium-sized deciduous tree native to the southeastern United States, but it has been widely planted and naturalized elsewhere in temperate North America, Europe, Southern Africa and Asia and is considered an invasive species.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/671818861/large.jpg', photoCredit: 'Mercier-Hochelaga-Maisonneuve, QC<br>iNaturalist / thatipoaceae', photoCreditUrl: 'https://www.inaturalist.org/observations/367858343',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Fabales',
-           family: 'Fabaceae', genus: 'Robinia', species: 'R. pseudoacacia' } },
-  { tier: 'low', common: 'Creeping yellowcress', sci: 'Rorippa amphibia',
-    presence: 'Established', ban: false,
-    wiki: 'Rorippa_amphibia',
-    desc: '<em>Rorippa amphibia</em> is a plant species in the genus <em>Rorippa</em>. It is called great yellowcress. The flowers are visited by many types of insects, and can be characterized by a generalized pollination syndrome.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/685903832/large.jpg', photoCredit: 'Boucherville, QC<br>iNaturalist / weilival', photoCreditUrl: 'https://www.inaturalist.org/observations/375218459',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Brassicales',
-           family: 'Brassicaceae', genus: 'Rorippa', species: 'R. amphibia' } },
-  { tier: 'low', common: 'Multiflora rose', sci: 'Rosa multiflora',
-    presence: 'Established', ban: false,
-    wiki: 'Rosa_multiflora',
-    desc: '<em>Rosa multiflora</em> (syn. <em>Rosa polyantha</em>) is a species of rose known commonly as multiflora rose, baby rose, Japanese rose, many-flowered rose, seven-sisters rose, and Eijitsu rose. It is native to eastern Asia, in China, Japan and Korea.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/525343975/large.jpg', photoCredit: 'Ahuntsic-Cartierville, QC<br>iNaturalist / karuquebec', photoCreditUrl: 'https://www.inaturalist.org/observations/291958824',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Rosales',
-           family: 'Rosaceae', genus: 'Rosa', species: 'R. multiflora' } },
-  { tier: 'low', common: 'Rugosa rose', sci: 'Rosa rugosa',
-    presence: 'Established', ban: false,
-    wiki: 'Rosa_rugosa',
-    desc: '<em>Rosa rugosa</em> (rugosa rose, beach rose, Japanese rose, or Ramanas rose) is a species of rose native to eastern Asia, in northeastern China, Japan, Korea and southeastern Siberia, where it grows on the coast, often on sand dunes.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/689112581/large.jpg', photoCredit: 'LaSalle, QC<br>iNaturalist / karinaviera', photoCreditUrl: 'https://www.inaturalist.org/observations/376870819',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Rosales',
-           family: 'Rosaceae', genus: 'Rosa', species: 'R. rugosa' } },
-  { tier: 'low', common: 'Purple loosestrife', sci: 'Lythrum salicaria',
-    presence: 'Established', ban: false,
-    wiki: 'Lythrum_salicaria',
-    desc: '<em>Lythrum salicaria</em> (purple loosestrife) is a flowering plant belonging to the family Lythraceae. It should not be confused with other plants sharing the name loosestrife that are members of the family Primulaceae. Other names include spiked loosestrife, or purple lythrum.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/712310853/large.jpg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / marcolivierbeausoleil', photoCreditUrl: 'https://www.inaturalist.org/observations/388893553',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Myrtales',
-           family: 'Lythraceae', genus: 'Lythrum', species: 'L. salicaria' } },
-  { tier: 'low', common: 'Water fern', sci: 'Salvinia spp.',
-    presence: 'Single observation', ban: false,
-    wiki: 'Salvinia',
-    desc: '<em>Salvinia</em>, a genus in the family Salviniaceae, is a floating fern named in honor of Anton Maria Salvini, a 17th-century Italian scientist. Watermoss is a common name for <em>Salvinia</em>.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/98552677/large.jpeg', photoCredit: 'Warsaw, Poland<br>iNaturalist / kingaanna', photoCreditUrl: 'https://www.inaturalist.org/observations/61579501',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', class: 'Polypodiopsida',
-           order: 'Salviniales', family: 'Salviniaceae',
-           genus: 'Salvinia', species: '' } },
-  { tier: 'low', common: 'Jerusalem artichoke', sci: 'Helianthus tuberosus',
-    presence: 'Established', ban: false,
-    wiki: 'Helianthus_tuberosus',
-    desc: 'The Jerusalem artichoke (<em>Helianthus tuberosus</em>), also called sunroot, sunchoke, earth apple, or topinambour, is a species of sunflower native to eastern North America, and found from eastern Canada and Maine west to North Dakota, and south to northern Florida and Texas.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/601508107/large.jpg', photoCredit: 'Côte-des-Neiges-Notre-Dame-de-Grâce, QC<br>iNaturalist / elacroix-carignan', photoCreditUrl: 'https://www.inaturalist.org/observations/331561485',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Asterales',
-           family: 'Asteraceae', genus: 'Helianthus', species: 'H. tuberosus' } },
-  { tier: 'low', common: 'Common valerian', sci: 'Valeriana officinalis',
-    presence: 'Established', ban: false,
-    wiki: 'Valeriana_officinalis',
-    desc: 'Valerian (<em>Valeriana officinalis</em>, Caprifoliaceae) is a perennial flowering plant native to Europe and Asia. In the summer when the mature plant may have a height of 1.5 metres, it bears sweetly scented pink or white flowers.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/661691110/large.jpg', photoCredit: 'Le Sud-Ouest, QC<br>iNaturalist / patrice_dupont', photoCreditUrl: 'https://www.inaturalist.org/observations/362534095',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Dipsacales',
-           family: 'Caprifoliaceae', genus: 'Valeriana', species: 'V. officinalis' } },
-  { tier: 'low', common: 'Virginia creeper', sci: 'Parthenocissus quinquefolia',
-    presence: 'Established', ban: false,
-    wiki: 'Parthenocissus_quinquefolia',
-    desc: '<em>Parthenocissus quinquefolia</em>, known as Virginia creeper, Victoria creeper, five-leaved ivy, or five-finger, is a species of flowering plant in the grape family, Vitaceae.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/431751697/large.jpeg', photoCredit: 'Rosemont-La Petite-Patrie, QC<br>iNaturalist / marcolivierbeausoleil', photoCreditUrl: 'https://www.inaturalist.org/observations/242193414',
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Vitales',
-           family: 'Vitaceae', genus: 'Parthenocissus', species: 'P. quinquefolia' } },
-
-  // ---------------- WATCH LIST (undetermined) ----------------
-  { tier: 'watch', common: 'Japanese chaff flower', sci: 'Achyranthes japonica',
-    presence: 'Absent', ban: false,
-    wiki: 'Achyranthes_japonica',
-    desc: '<em>Achyranthes japonica</em>, commonly known as Oriental chaff flower or Japanese chaff flower, is a perennial member of the genus <em>Achyranthes</em> in the family Amaranthaceae. It can be discovered on the roadside and its main distribution is in Korea and Japan.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/152493318/large.jpeg', photoCredit: 'Kentucky, US<br>iNaturalist / karounosofsparta', photoCreditUrl: 'https://www.inaturalist.org/observations/92130016',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Core eudicots', order: 'Caryophyllales',
-           family: 'Amaranthaceae', genus: 'Achyranthes', species: 'A. japonica' } },
-  { tier: 'watch', common: 'Wild angelica', sci: 'Angelica sylvestris',
-    presence: 'Established', ban: false,
-    wiki: 'Angelica_sylvestris',
-    desc: '<em>Angelica sylvestris</em> or wild angelica is a species of flowering plant, native to Europe and central Asia. An annual or short-lived perennial growing to a maximum of 2.5 m (8.2 ft), it has erect purplish stems and rounded umbels of minuscule white or pale pink flowers in late summer.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/415059696/large.jpeg', photoCredit: 'Québec, QC<br>iNaturalist / martine_lapointe', photoCreditUrl: 'https://www.inaturalist.org/observations/233544667',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Apiales',
-           family: 'Apiaceae', genus: 'Angelica', species: 'A. sylvestris' } },
-  { tier: 'watch', common: 'Mosquito fern', sci: 'Azolla spp.',
-    presence: 'Single observation', ban: false,
-    wiki: 'Azolla',
-    desc: '<em>Azolla</em> is a genus of seven species of aquatic ferns in the family Salviniaceae. They are extremely reduced in form and specialized, having a significantly different appearance to other ferns and more resembling some mosses or even duckweeds.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/177808218/large.jpeg', photoCredit: 'Kyiv, Ukraine<br>iNaturalist / ganna_boiko', photoCreditUrl: 'https://www.inaturalist.org/observations/105907603',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', class: 'Polypodiopsida',
-           order: 'Salviniales', family: 'Salviniaceae',
-           genus: 'Azolla', species: '' } },
-  { tier: 'watch', common: 'Japanese honeysuckle', sci: 'Lonicera japonica',
-    presence: 'Absent', ban: false,
-    wiki: 'Lonicera_japonica',
-    desc: '<em>Lonicera japonica</em>, known as Japanese honeysuckle and golden-and-silver honeysuckle, is a species of honeysuckle native to East Asia, including many parts of China. It is often grown as an ornamental plant, but has become an invasive species in a number of countries.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/527791846/large.jpg', photoCredit: 'Montréal, QC<br>iNaturalist / camelliasinensis', photoCreditUrl: 'https://www.inaturalist.org/observations/293245481',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Dipsacales',
-           family: 'Caprifoliaceae', genus: 'Lonicera', species: 'L. japonica' } },
-  { tier: 'watch', common: 'Common barberry', sci: 'Berberis vulgaris',
-    presence: 'Established', ban: false,
-    wiki: 'Berberis_vulgaris',
-    desc: '<em>Berberis vulgaris</em>, also known as common barberry, European barberry or simply barberry, is a shrub in the genus <em>Berberis</em> native to the Old World. It produces edible but sharply acidic berries, which people in many countries eat as a tart and refreshing fruit.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/671177179/large.jpg', photoCredit: 'Montréal, QC<br>iNaturalist / seraphinpoudrier', photoCreditUrl: 'https://www.inaturalist.org/observations/367521821',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', order: 'Ranunculales',
-           family: 'Berberidaceae', genus: 'Berberis', species: 'B. vulgaris' } },
-  { tier: 'watch', common: 'Burning bush', sci: 'Euonymus alatus',
-    presence: 'Established', ban: false,
-    wiki: 'Euonymus_alatus',
-    desc: '<em>Euonymus alatus</em>, known variously as burning bush, winged euonymus, winged spindle, and winged spindle-tree, is a species of flowering plant in the family Celastraceae, native to central and northern China, Japan, and Korea.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/55281009/large.jpeg', photoCredit: 'Ville-Marie, QC<br>iNaturalist / bleunvenn', photoCreditUrl: 'https://www.inaturalist.org/observations/35071718',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Celastrales',
-           family: 'Celastraceae', genus: 'Euonymus', species: 'E. alatus' } },
-  { tier: 'watch', common: 'Water primrose', sci: 'Ludwigia peploides',
-    presence: 'Absent', ban: false,
-    wiki: 'Ludwigia_peploides',
-    desc: '<em>Ludwigia peploides</em> is a species of flowering plant in the evening primrose family known by the common names floating primrose-willow and creeping water primrose. It is native to Australia, North America, and South America, but it can be found on many continents and spreads easily to become naturalized.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/87187307/large.jpeg', photoCredit: 'Pisco, Peru<br>iNaturalist / liliammorantetorres', photoCreditUrl: 'https://www.inaturalist.org/observations/54781625',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Rosids', order: 'Myrtales',
-           family: 'Onagraceae', genus: 'Ludwigia', species: 'L. peploides' } },
-  { tier: 'watch', common: 'Creeping jenny', sci: 'Lysimachia nummularia',
-    presence: 'Established', ban: false,
-    wiki: 'Lysimachia_nummularia',
-    desc: '<em>Lysimachia nummularia</em> is a species of flowering plant in the primrose family Primulaceae. Its common names include moneywort, creeping jenny, herb twopence and twopenny grass.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/299296795/large.jpeg', photoCredit: 'Montréal, QC<br>iNaturalist / fancy_pimpernel', photoCreditUrl: 'https://www.inaturalist.org/observations/172410017',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Angiosperms',
-           clade3: 'Eudicots', clade4: 'Asterids', order: 'Ericales',
-           family: 'Primulaceae', genus: 'Lysimachia', species: 'L. nummularia' } },
-  { tier: 'watch', common: 'Four-leaf clover fern', sci: 'Marsilea quadrifolia',
-    presence: 'Absent', ban: false,
-    wiki: 'Marsilea_quadrifolia',
-    desc: '<em>Marsilea quadrifolia</em> is a herbaceous plant found naturally in central and southern Europe, Caucasia, western Siberia, Afghanistan, south-west India, China, Japan, and Vietnam, though it is considered a weed in some parts of the United States, where it has been well established in the northeast for over 100 years. Its common names include four leaf clover and European waterclover (USA), even though it is not a species of clover.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/283184907/large.jpeg', photoCredit: 'Tulln, Austria<br>iNaturalist / helmling', photoCreditUrl: 'https://www.inaturalist.org/observations/163713994',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', class: 'Polypodiopsida',
-           order: 'Salviniales', family: 'Marsileaceae',
-           genus: 'Marsilea', species: 'M. quadrifolia' } },
-  { tier: 'watch', common: 'Mugo pine', sci: 'Pinus mugo',
-    presence: 'Established', ban: false,
-    wiki: 'Pinus_mugo',
-    desc: '<em>Pinus mugo</em>, known as mountain pine, dwarf mountain pine, scrub mountain pine, Swiss mountain pine, bog pine, creeping pine, or mugo pine, is a species of conifer, a pine native to high elevation habitats from southwestern to central and southeastern Europe.',
-    photo: 'https://inaturalist-open-data.s3.amazonaws.com/photos/452260300/large.jpeg', photoCredit: 'Saguenay, QC<br>iNaturalist / aramefall', photoCreditUrl: 'https://www.inaturalist.org/observations/252624251',
-    photoLicense: 'CC-BY-NC',   // set by hand: photo chosen for the catalog, license checked on iNaturalist
-    tax: { kingdom: 'Plantae', clade: 'Tracheophytes', clade2: 'Gymnosperms',
-           division: 'Pinophyta', class: 'Pinopsida', order: 'Pinales',
-           family: 'Pinaceae', genus: 'Pinus', species: 'P. mugo' } }
-];
+// ============================================================
+// A. SPECIES DATA — the species list (tier, names, photo, taxonomy) lives in
+//    species-data.js, loaded before this file; SPECIES is defined there.
+// ============================================================
 
 SPECIES.forEach(function (species) {
   species.priority = PRIORITY_SPECIES.has(species.sci);
+  // French page: French common name and description where we have them
+  species.common_en = species.common;
+  if (PAGE_LANG === 'fr') {
+    if (species.common_fr) species.common = species.common_fr;
+    if (species.desc_fr) species.desc = species.desc_fr;
+  }
 });
 
 
@@ -759,6 +234,10 @@ Promise.all([
     // Skip obscured-coordinate records, matching the map
     var obscured = f.properties.coordinates_obscured;
     if (obscured === true || obscured === 'true' || obscured === 'True') return;
+    // …and records whose license doesn't allow reuse, also matching the map
+    // (app.js hasReusableObservationLicense), so counts here equal dots there
+    var lic = String(f.properties.license || '').trim().toLowerCase();
+    if (lic === '' || lic === 'arr' || lic === 'all rights reserved') return;
     var raw = (f.properties.scientific_name || '').trim();
     // Records without a recorded accuracy are hidden on the map by default,
     // so count them separately from the normal iNaturalist count
@@ -784,10 +263,10 @@ Promise.all([
 // C. TIER METADATA + PROJECTS — tier labels and per-species projects
 // ============================================================
 const TIER_META = {
-  high:     { label: 'High risk',            className: 'tier-high' },
-  moderate: { label: 'Moderate risk',        className: 'tier-moderate' },
-  low:      { label: 'Low risk',             className: 'tier-low' },
-  watch:    { label: 'Undetermined risk — species to watch', className: 'tier-watch' }
+  high: { label: ct('tier.high'), className: 'tier-high' },
+  moderate: { label: ct('tier.moderate'), className: 'tier-moderate' },
+  low: { label: ct('tier.low'), className: 'tier-low' },
+  watch:    { label: ct('tier.watch'), className: 'tier-watch' }
 };
 
 let projectRecords = [];
@@ -882,7 +361,7 @@ function renderPhoto(s) {
     return (
       '<div class="species-photo species-photo-placeholder ' + meta.className + '">' +
         '<span class="spp-initials">' + initialsFor(s) + '</span>' +
-        '<span class="spp-hint">add photo</span>' +
+        '<span class="spp-hint">' + ct('card.addPhoto') + '</span>' +
         creditEl +
       '</div>'
     );
@@ -964,7 +443,7 @@ function render() {
       if (!ranks.has(r)) return false;
     }
     if (q) {
-      const hay = normalizeSearchText(s.common + ' ' + s.sci);
+      const hay = normalizeSearchText(s.common + ' ' + (s.common_en || '') + ' ' + (s.common_fr || '') + ' ' + s.sci);
       if (hay.indexOf(q) === -1) return false;
     }
     return true;
@@ -984,10 +463,10 @@ function render() {
     return d !== 0 ? d : a.common.localeCompare(b.common);
   });
 
-  countEl.textContent = filtered.length + ' of ' + SPECIES.length + ' species';
+  countEl.textContent = ct('list.count', filtered.length, SPECIES.length);
 
   if (!filtered.length) {
-    listEl.innerHTML = '<p class="species-empty">No species match these filters.</p>';
+    listEl.innerHTML = '<p class="species-empty">' + ct('list.empty') + '</p>';
     return;
   }
 
@@ -1026,24 +505,23 @@ function render() {
 // ============================================================
 function renderCard(s) {
   const idx     = SPECIES.indexOf(s);
-  const wikiUrl = 'https://en.wikipedia.org/wiki/' + s.wiki;
+  // French page: the French Wikipedia article when there is one
+  const wikiUrl = PAGE_LANG === 'fr' && s.wiki_fr
+    ? 'https://fr.wikipedia.org/wiki/' + encodeURIComponent(s.wiki_fr.replace(/ /g, '_'))
+    : 'https://en.wikipedia.org/wiki/' + s.wiki;
   const meta    = TIER_META[s.tier];
   const projs   = projectsFor(s);
   const hasProj = projs.length > 0;
 
-  const presenceLabel =
-    s.presence === 'Established'        ? 'Established' :
-    s.presence === 'Absent'             ? 'Absent' :
-    s.presence === 'Single observation' ? 'Occasional observation' :
-    s.presence;
+  const presenceLabel = ct('pres.' + s.presence);
 
   const banPill = s.ban
-    ? '<button type="button" class="pill pill-ban" data-info="refee">Cultivation &amp; sale prohibited (REFEE)</button>'
+    ? '<button type="button" class="pill pill-ban" data-info="refee">' + escapeHtml(ct('card.ban')) + '</button>'
     : '';
 
   const descHtml = s.desc
     ? '<p class="species-desc">' + s.desc + '</p>'
-    : '<p class="species-desc species-desc-empty">Description coming soon.</p>';
+    : '<p class="species-desc species-desc-empty">' + ct('card.noDesc') + '</p>';
 
   const counts = OBS_COUNTS[s.sci];
   const hasObs = counts && (counts.inat > 0 || counts.sentinel > 0 || counts.unknownAcc > 0);
@@ -1054,16 +532,16 @@ function renderCard(s) {
   const mapBtn = hasObs
     ? '<a class="species-map-btn" href="../map.html?species=' + encodeURIComponent(s.sci) +
         (onlyUnknown ? '&accuracy=all' : '') + (onlySentinel ? '&source=sentinel' : '') + '"' +
-        (onlyUnknown ? ' title="Unknown accuracy only"' : '') + '>View in map</a>'
-    : '<span class="species-map-btn is-empty" title="No records in Montréal">Not on map</span>';
+        (onlyUnknown ? ' title="' + escapeAttr(ct('card.unknownOnly')) + '"' : '') + '>' + ct('card.viewMap') + '</a>'
+    : '<span class="species-map-btn is-empty" title="' + escapeAttr(ct('card.noRecords')) + '">' + ct('card.notOnMap') + '</span>';
 
   const projectBtn = hasProj
     ? '<button class="species-project-btn" data-idx="' + idx + '" type="button">' +
-        'View projects &amp; initiatives <span class="spb-count">' + projs.length + '</span>' +
+        escapeHtml(ct('card.viewProjects')) + ' <span class="spb-count">' + projs.length + '</span>' +
       '</button>'
     : '<button class="species-project-btn is-empty" type="button" disabled ' +
-        'title="No projects yet">' +
-        'No projects recorded' +
+        'title="' + escapeAttr(ct('card.noProjectsTip')) + '">' +
+        ct('card.noProjects') +
       '</button>';
 
   return (
@@ -1077,18 +555,18 @@ function renderCard(s) {
         '</div>' +
         '<p class="species-sci"><em>' + s.sci + '</em></p>' +
         '<div class="species-pills">' +
-          '<button type="button" class="pill pill-status" data-info="presence">Québec: ' + presenceLabel + '</button>' +
+          '<button type="button" class="pill pill-status" data-info="presence">' + ct('card.qc') + presenceLabel + '</button>' +
           (s.priority
-            ? '<button type="button" class="pill pill-priority" data-info="priority" title="1 of Québec’s 26 priority species">Québec priority</button>'
+            ? '<button type="button" class="pill pill-priority" data-info="priority" title="' + escapeAttr(ct('card.priorityTip')) + '">' + ct('card.priority') + '</button>'
             : '') +
           banPill +
         '</div>' +
         descHtml +
         '<div class="species-actions">' +
           mapBtn +
-          '<button class="species-tax-btn" data-idx="' + idx + '" type="button">View scientific classification</button>' +
+          '<button class="species-tax-btn" data-idx="' + idx + '" type="button">' + ct('card.taxonomy') + '</button>' +
           projectBtn +
-          '<a class="species-wiki" href="' + wikiUrl + '" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>' +
+          '<a class="species-wiki" href="' + wikiUrl + '" target="_blank" rel="noopener noreferrer">' + ct('card.wiki') + '</a>' +
         '</div>' +
       '</div>' +
     '</article>'
@@ -1113,6 +591,29 @@ const TAX_ROWS = [
   ['Species',  'species']
 ];
 
+// Taxonomy rows that can open the map filtered to that whole group
+// (same groups as the map's species search; app.js applyRequestedTaxon).
+// Kingdom / Tracheophytes cover nearly everything, and the species row
+// already has "View in map", so those stay plain text.
+const TAX_MAP_LEVEL = { clade2: 'Group', clade3: 'Group', clade4: 'Group', class: 'Class', order: 'Order', family: 'Family', genus: 'Genus' };
+const TAX_NOT_LINKED = { 'Core eudicots': true, Commelinids: true };
+function inTaxon(sp, key, value) {
+  const t = sp.tax || {};
+  if (t[key] === value) return true;
+  // the map counts grasses and relatives ("Commelinids") as monocots
+  return key === 'clade3' && value === 'Monocots' && t.clade3 === 'Commelinids';
+}
+// iNaturalist records on the map for every catalog species in the taxon
+function taxonRecordCount(key, value) {
+  let n = 0;
+  SPECIES.forEach(function (sp) {
+    if (!inTaxon(sp, key, value)) return;
+    const c = OBS_COUNTS[sp.sci];
+    if (c) n += c.inat;
+  });
+  return n;
+}
+
 function showTaxonomy(s) {
   projPanel.hidden = true;
   const header = '<div class="tax-species">' +
@@ -1123,12 +624,22 @@ function showTaxonomy(s) {
   let rows = '';
   const t = s.tax || {};
   TAX_ROWS.forEach(function (pair) {
-    const label = pair[0];
+    const label = ct('tax.' + pair[0]);
     const key   = pair[1];
     const value = t[key];
     if (!value) return;
     const italic = (key === 'genus' || key === 'species');
-    const valueHtml = italic ? '<em>' + value + '</em>' : value;
+    const shown = ct('tax.values')[value] || value;   // clade names in French where they differ
+    let valueHtml = italic ? '<em>' + value + '</em>' : shown;
+    // Clickable when the group has records in Montréal: opens the map filtered to it
+    const level = TAX_MAP_LEVEL[key];
+    if (level && !TAX_NOT_LINKED[value]) {
+      const n = taxonRecordCount(key, value);
+      if (n > 0) {
+        valueHtml = '<a class="tax-link" href="../map.html?taxon=' + encodeURIComponent(level + ':' + value) + '" ' +
+          'title="' + escapeAttr(ct('tax.mapTip', pfmt(n))) + '">' + valueHtml + '</a>';   // count in the tooltip only
+      }
+    }
 
     rows += '<div class="tax-row">' +
               '<span class="tax-label">' + label + '</span>' +
@@ -1136,7 +647,8 @@ function showTaxonomy(s) {
             '</div>';
   });
 
-  taxBody.innerHTML = header + '<div class="tax-rows">' + rows + '</div>';
+  taxBody.innerHTML = header + '<div class="tax-rows">' + rows + '</div>' +
+    (rows.indexOf('tax-link') !== -1 ? '<p class="tax-hint">' + ct('tax.mapHint') + '</p>' : '');
   taxPanel.hidden = false;
 
   markActiveCard(s);
@@ -1156,36 +668,36 @@ function showProjects(s) {
     '</div>';
 
   if (!projs.length) {
-    html += '<p class="pp-empty">No projects or initiatives recorded for this species yet.</p>';
+    html += '<p class="pp-empty">' + ct('pp.none') + '</p>';
   } else {
     html += '<ul class="pp-list">';
     projs.forEach(function (project) {
-      const p = project.properties;
+      const p = localizedProject(project.properties, PAGE_LANG);   // French fields when in French
       const org = p.organization ? '<span class="pp-org">' + escapeHtml(p.organization) +
         (p.year ? ' · ' + escapeHtml(p.year) : '') + '</span>' : '';
       let links = '';
       if (p.project_url && /^https?:\/\//i.test(p.project_url)) {
         links += '<a class="pp-link" href="' + escapeAttr(p.project_url) +
-          '" target="_blank" rel="noopener noreferrer">Original project details ↗</a>';
+          '" target="_blank" rel="noopener noreferrer">' + ct('pp.details') + '</a>';
       }
       if (p.source_url && /^https?:\/\//i.test(p.source_url)) {
         links += '<a class="pp-link" href="' + escapeAttr(p.source_url) +
-          '" target="_blank" rel="noopener noreferrer">Project update ↗</a>';
+          '" target="_blank" rel="noopener noreferrer">' + ct('pp.update') + '</a>';
       }
       const details = [];
-      if (p.project_area) details.push('<div class="pp-detail"><strong>Sites:</strong> ' + escapeHtml(p.project_area) + '</div>');
+      if (p.project_area) details.push('<div class="pp-detail"><strong>' + ct('pp.sites') + '</strong> ' + escapeHtml(p.project_area) + '</div>');
       if (Array.isArray(p.actions) && p.actions.length) {
-        details.push('<div class="pp-detail"><strong>Work:</strong><ul>' +
+        details.push('<div class="pp-detail"><strong>' + ct('pp.work') + '</strong><ul>' +
           p.actions.map(function (action) { return '<li>' + escapeHtml(action) + '</li>'; }).join('') +
           '</ul></div>');
       }
       html += '<li class="pp-item">' +
                 '<div class="pp-item-head">' +
-                  '<span class="pp-item-name">' + escapeHtml(p.name || 'Untitled project') + '</span>' +
+                  '<span class="pp-item-name">' + escapeHtml(p.name || ct('pp.untitled')) + '</span>' +
                   org +
                 '</div>' +
                 (p.description ? '<p class="pp-description">' + escapeHtml(p.description) + '</p>' : '') +
-                (details.length ? '<details class="pp-more"><summary>Project details</summary>' + details.join('') + '</details>' : '') +
+                (details.length ? '<details class="pp-more"><summary>' + ct('pp.more') + '</summary>' + details.join('') + '</details>' : '') +
                 (links ? '<div class="pp-links">' + links + '</div>' : '') +
               '</li>';
     });
@@ -1398,19 +910,19 @@ function updateCatSummaries() {
   const tierSum = document.getElementById('cf-tier-summary');
   if (tierSum) {
     const n = catFilters.tier.size;
-    tierSum.textContent = n === 0 ? 'All' : n + ' selected';
+    tierSum.textContent = n === 0 ? ct('sum.all') : ct('sum.selected', n);
     tierSum.classList.toggle('is-set', n > 0);
   }
   const presSum = document.getElementById('cf-presence-summary');
   if (presSum) {
     const n = catFilters.presence.size;
-    presSum.textContent = n === 0 ? 'All' : n + ' selected';
+    presSum.textContent = n === 0 ? ct('sum.all') : ct('sum.selected', n);
     presSum.classList.toggle('is-set', n > 0);
   }
   const rankSum = document.getElementById('cf-rank-summary');
   if (rankSum) {
     const n = catFilters.rank.size;
-    rankSum.textContent = n === 0 ? 'All' : n + ' selected';
+    rankSum.textContent = n === 0 ? ct('sum.all') : ct('sum.selected', n);
     rankSum.classList.toggle('is-set', n > 0);
   }
 }
@@ -1469,11 +981,11 @@ function showSearchSuggest(query) {
   if (!q) { hideSearchSuggest(); return; }
 
   const matches = SPECIES.filter(function (s) {
-    return normalizeSearchText(s.common + ' ' + s.sci).indexOf(q) !== -1;
+    return normalizeSearchText(s.common + ' ' + (s.common_en || '') + ' ' + (s.common_fr || '') + ' ' + s.sci).indexOf(q) !== -1;
   }).slice(0, 8);
 
   if (!matches.length) {
-    suggestBox.innerHTML = '<div class="ss-empty">No matches</div>';
+    suggestBox.innerHTML = '<div class="ss-empty">' + ct('search.none') + '</div>';
     suggestBox.hidden = false;
     return;
   }
@@ -1605,7 +1117,7 @@ function openPhotoLightbox(img) {
   overlay.className = 'lightbox-overlay';
   overlay.innerHTML =
     '<div class="lightbox-content"><img src="' + escapeAttr(full) + '" alt="">' +
-    '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
+    '<button class="lightbox-close" type="button" aria-label="' + escapeAttr(ct('common.close')) + '">×</button>' +
     '<div class="lightbox-caption"></div></div>';
   const captionEl = overlay.querySelector('.lightbox-caption');
   captionEl.textContent = img.getAttribute('data-caption') || '';

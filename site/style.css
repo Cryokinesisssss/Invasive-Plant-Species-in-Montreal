@@ -172,6 +172,32 @@ body {
   color: #fff;
 }
 
+/* EN | FR switch on the map (app.js: I18N + localStorage) */
+.lang-toggle {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.lang-toggle button {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  color: #d5e2d9;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lang-toggle button + button { border-left: 1px solid rgba(255, 255, 255, 0.35); }
+.lang-toggle button:hover { color: #fff; }
+.lang-toggle button.is-active { background: var(--brand-accent); color: var(--ink-green); cursor: default; }
+.lang-toggle button:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; }
+
 
 /* ============================================================
    4. FILTER BAR — the white bar under the nav
@@ -2072,7 +2098,8 @@ a.species-credit:hover { text-decoration: underline; }
 .species-desc-empty { color: var(--text-faint); font-style: italic; }
 
 /* ---- 15g. Action buttons ---- */
-.species-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; align-items: center; }
+.species-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; align-items: center;
+  padding-right: 112px; }   /* room for the observation counts in the corner (longer French labels wrap instead of overlapping) */
 
 .species-tax-btn {
   font: inherit;
@@ -3747,6 +3774,9 @@ fieldset.suggest-field legend { padding: 0; margin-bottom: 3px; }
 .suggest-other-label { display: block; margin-top: 8px; font-weight: 400; }
 .suggest-sub { display: block; margin-top: 6px; font-weight: 400; }
 .legend-risk-grid { display: grid; grid-template-columns: auto auto; gap: 3px 12px; }
+.ss-group { border-bottom: 1px solid var(--paper-line); }      /* taxon group results */
+.ss-group-label { font-weight: 400; color: var(--text-muted); }
+.ss-group-common { font-weight: 400; color: var(--text-muted); font-size: 0.92em; }
 .sp-watch-tag {               /* marks undetermined-risk species in the species search */
   display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 8px;
   background: var(--risk-unknown-soft); color: var(--risk-unknown-text);
@@ -3754,7 +3784,8 @@ fieldset.suggest-field legend { padding: 0; margin-bottom: 3px; }
 }
 /* "learn more" links in the legend (open the explainer dialogs) */
 .legend-title-row, .legend-row-more { display: flex; align-items: baseline; gap: 10px; }
-.legend-row-more { white-space: nowrap; align-items: center; }
+.legend-row-more { flex-wrap: wrap; align-items: center; row-gap: 0; }   /* "learn more" drops below when the label is long (French) */
+.legend-row-more .legend-more { margin-left: auto; }
 .legend-more {
   margin-left: auto;
   padding: 0;
@@ -4016,3 +4047,64 @@ h1, h2, .home-feature h3, .home-risk h3, .home-source h3,
   font-size: 12.5px; color: var(--brand);
 }
 .bp-guidance:hover { color: var(--brand-dark); }
+
+/* Catalog classification panel: a group links to the map, filtered to it */
+.tax-link {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: var(--paper-line);
+  text-underline-offset: 2px;
+}
+.tax-link:hover { color: var(--brand-dark); text-decoration-color: currentColor; }
+.tax-hint { margin: 10px 0 0; font-size: 11.5px; color: var(--text-faint); }
+
+/* "Near me" button (under the zoom buttons) and its popup */
+.near-control { clear: both; }
+.near-me-btn { display: flex !important; align-items: center; justify-content: center; }
+.near-me-btn svg { width: 18px; height: 18px; fill: var(--ink-green); stroke: var(--ink-green); stroke-width: 1.8; }
+.near-me-btn svg circle:first-child { stroke: none; }
+.near-me-btn.is-busy svg { animation: near-spin 1.2s linear infinite; }
+@keyframes near-spin { to { transform: rotate(360deg); } }
+.near-message {
+  margin-top: 6px; max-width: 220px; padding: 6px 9px;
+  background: #FBF8F0; border: 1px solid var(--paper-line); border-radius: 3px;
+  box-shadow: 2px 3px 0 rgba(31, 58, 44, 0.12);
+  font-size: 12px; line-height: 1.35; color: var(--ink);
+}
+.near-summary { margin: 2px 0 6px; font-size: 12.5px; color: var(--text-muted); }
+.near-list { list-style: none; margin: 0; padding: 0; }
+.near-list li { display: flex; align-items: center; gap: 7px; padding: 3px 0; border-bottom: 1px solid var(--paper-line); font-size: 13px; }
+.near-list li:last-child { border-bottom: none; }
+.near-list .swatch { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid; flex: none; }
+.near-name { flex: 1; }
+.near-count { font-weight: 700; color: var(--text-muted); }
+.near-more { margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+.near-none { margin: 4px 0; font-size: 13px; }
+.near-note { margin-top: 6px; font-size: 11px; color: var(--text-faint); }
+.near-pick-btn {
+  margin-top: 6px; padding: 3px 9px;
+  border: 1px solid var(--brand); border-radius: 999px;
+  background: #fff; color: var(--brand-dark);
+  font: 600 12px/1.4 'Karla', system-ui, sans-serif; cursor: pointer;
+}
+.near-pick-btn:hover { background: var(--brand-tint); }
+.near-pick-other { display: block; margin-top: 8px; }
+.near-me-btn.is-active { background: var(--brand-tint) !important; }
+/* distance picker in the "near me" popup */
+.near-radius { display: flex; gap: 4px; margin: 4px 0 8px; flex-wrap: wrap; }
+.near-radius button {
+  padding: 2px 8px; border: 1px solid var(--paper-line); border-radius: 999px;
+  background: #fff; color: var(--text); font: 600 11.5px/1.5 'Karla', system-ui, sans-serif; cursor: pointer;
+}
+.near-radius button:hover { border-color: var(--brand); }
+.near-radius button.is-active { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; cursor: default; }
+.near-pick-map-btn svg path { stroke-width: 1.8; }
+/* "CSV" download button next to Reset: a small download arrow before the label */
+.filter-download::before {
+  content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 1h2v7.6l2.8-2.8 1.4 1.4L8 12.4 2.8 7.2l1.4-1.4L7 8.6zM2 13h12v2H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 1h2v7.6l2.8-2.8 1.4 1.4L8 12.4 2.8 7.2l1.4-1.4L7 8.6zM2 13h12v2H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.compact-filters .filter-download { color: var(--brand-dark); border-color: var(--line-strong); }
+

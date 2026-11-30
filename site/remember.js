@@ -84,6 +84,15 @@ window.ReaderProjects = (function () {
           .filter(function (a) { return typeof a === 'string' && a.trim(); })
           .slice(0, 10)
           .map(function (a) { return a.trim().slice(0, 150); }),
+        // Optional French versions, added by hand in the Firebase console when
+        // approving (name_fr, description_fr, project_area_fr, actions_fr)
+        name_fr: typeof d.name_fr === 'string' ? d.name_fr : '',
+        description_fr: typeof d.description_fr === 'string' ? d.description_fr : '',
+        project_area_fr: typeof d.project_area_fr === 'string' ? d.project_area_fr : '',
+        actions_fr: (Array.isArray(d.actions_fr) ? d.actions_fr : [])
+          .filter(function (a) { return typeof a === 'string' && a.trim(); })
+          .slice(0, 10)
+          .map(function (a) { return a.trim().slice(0, 150); }),
         reader_submitted: true
       },
       geometry: { type: 'Point', coordinates: [d.lng, d.lat] }

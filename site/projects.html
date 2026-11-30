@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
   <title>Projects — Invasive Plant Species in Montreal</title>
@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="style.css?v=76" />
+  <link rel="stylesheet" href="style.css?v=86" />
 </head>
 <body class="species-page projects-page compact-filters">
 
@@ -16,13 +16,16 @@
        1. TOP NAVIGATION
        ============================================================ -->
   <nav class="topnav">
-    <a href="../" class="topnav-brand">Invasive Plant Species in Montreal</a>
-    <a href="../" class="topnav-link">Home</a>
-    <a href="../map.html" class="topnav-link">Map</a>
-    <a href="species.html" class="topnav-link">Species Catalog</a>
-    <a href="projects.html" class="topnav-link active">Projects</a>
-    <a href="../#about" class="topnav-link">About</a>
-    <button type="button" class="topnav-lang" lang="fr" aria-disabled="true" aria-label="Français">FR</button>
+    <a href="../" class="topnav-brand" data-i18n="nav.brand">Invasive Plant Species in Montreal</a>
+    <a href="../" class="topnav-link" data-i18n="nav.home">Home</a>
+    <a href="../map.html" class="topnav-link" data-i18n="nav.map">Map</a>
+    <a href="species.html" class="topnav-link" data-i18n="nav.catalog">Species Catalog</a>
+    <a href="projects.html" class="topnav-link active" data-i18n="nav.projects">Projects</a>
+    <a href="../#about" class="topnav-link" data-i18n="nav.about">About</a>
+    <div class="lang-toggle" role="group" data-i18n-attr="aria-label:nav.lang">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    </div>
   </nav>
 
 
@@ -30,11 +33,11 @@
        2. PAGE HEADER
        ============================================================ -->
   <header class="species-header">
-    <h1>Projects &amp; initiatives</h1>
+    <h1 data-i18n="head.title">Projects &amp; initiatives</h1>
     <p class="species-source">
-      Local work to control invasive plants in the Montréal area, by the city, boroughs and
-      local organizations. Not a complete list.
-      <button type="button" class="projects-learn" data-info="projects">Learn more</button>
+      <span data-i18n="head.lede">Local work to control invasive plants in the Montréal area, by the city, boroughs and
+      local organizations. Not a complete list.</span>
+      <button type="button" class="projects-learn" data-info="projects" data-i18n="head.learn">Learn more</button>
     </p>
   </header>
 
@@ -42,30 +45,30 @@
   <!-- ============================================================
        3. FILTER BAR
        ============================================================ -->
-  <section class="filters" aria-label="Filter projects">
+  <section class="filters" aria-label="Filter projects" data-i18n-attr="aria-label:f.aria">
     <div class="filter-row">
       <div class="species-search-wrap">
         <input id="pj-search" type="search" class="fp-search species-search-input"
-               placeholder="Search projects…" autocomplete="off" />
+               placeholder="Search projects…" autocomplete="off" data-i18n-attr="placeholder:f.search" />
       </div>
       <div class="filter-chips">
         <label class="species-sort" for="pj-borough">
-          <span class="hide-phone">Borough / City</span>
-          <select id="pj-borough" aria-label="Borough or city"><option value="">All places</option></select>
+          <span class="hide-phone" data-i18n="f.place">Borough / City</span>
+          <select id="pj-borough" aria-label="Borough or city" data-i18n-attr="aria-label:f.placeAria"><option value="" data-i18n="f.allPlaces">All places</option></select>
         </label>
         <label class="species-sort" for="pj-species">
-          Species
-          <select id="pj-species" aria-label="Species"><option value="">All species</option></select>
+          <span data-i18n="f.species">Species</span>
+          <select id="pj-species" aria-label="Species" data-i18n-attr="aria-label:f.species"><option value="" data-i18n="f.allSpecies">All species</option></select>
         </label>
         <label class="species-sort" for="pj-status">
-          Status
-          <select id="pj-status" aria-label="Status">
-            <option value="">All</option>
-            <option value="ongoing">Ongoing</option>
-            <option value="past">Past</option>
+          <span data-i18n="f.status">Status</span>
+          <select id="pj-status" aria-label="Status" data-i18n-attr="aria-label:f.status">
+            <option value="" data-i18n="f.all">All</option>
+            <option value="ongoing" data-i18n="f.ongoing">Ongoing</option>
+            <option value="past" data-i18n="f.past">Past</option>
           </select>
         </label>
-        <button class="filter-reset" type="button" id="pj-reset">Reset</button>
+        <button class="filter-reset" type="button" id="pj-reset" data-i18n="f.reset">Reset</button>
       </div>
       <span id="pj-count" class="filter-count"></span>
     </div>
@@ -80,15 +83,17 @@
   </main>
 
 
-  <footer>
+  <footer data-i18n-html="footer">
     Projects checked by hand from their sources; reader suggestions appear after review.
     Know of one? Use “Suggest a project” on the <a href="../map.html">map</a>.
   </footer>
 
   <script src="https://unpkg.com/@turf/turf@7/turf.min.js"></script>
-  <script src="info-dialogs.js?v=31"></script>
+  <script src="info-dialogs.js?v=33"></script>
   <script src="tooltips.js?v=1"></script>
-  <script src="remember.js?v=2"></script>
-  <script src="projects.js?v=1"></script>
+  <script src="remember.js?v=3"></script>
+  <script src="lang.js?v=2"></script>
+  <script src="species-data.js?v=2"></script>
+  <script src="projects.js?v=4"></script>
 </body>
 </html>

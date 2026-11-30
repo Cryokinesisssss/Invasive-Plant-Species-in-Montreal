@@ -37,7 +37,7 @@ const SUBMIT = {
     onAdd: function () {
       const box = L.DomUtil.create('div', 'suggest-panel');
       box.innerHTML =
-        '<button type="button" class="suggest-btn" data-s="add">Suggest a project</button>' +
+        '<button type="button" class="suggest-btn" data-s="add">' + t('sug.button') + '</button>' +
         '<div class="suggest-status" data-s="status" role="status"></div>';
       L.DomEvent.disableClickPropagation(box);
       L.DomEvent.disableScrollPropagation(box);
@@ -53,7 +53,7 @@ const SUBMIT = {
   // ---------- "Suggest a project": the next click on the map picks the spot ----------
   function setAdding(on) {
     adding = on;
-    addBtn.textContent = on ? 'Click the map (or press to cancel)' : 'Suggest a project';
+    addBtn.textContent = on ? t('sug.picking') : t('sug.button');
     addBtn.classList.toggle('is-active', on);
     map.getContainer().style.cursor = on ? 'crosshair' : '';
     // Fade the observations so streets and parks show; project pins stay
@@ -72,7 +72,7 @@ const SUBMIT = {
     const ll = map.mouseEventToLatLng(ev);
     const b = SUBMIT.bounds;
     if (ll.lat < b.south || ll.lat > b.north || ll.lng < b.west || ll.lng > b.east) {
-      status('That spot is outside the Montréal area.');
+      status(t('sug.outside'));
       return;
     }
     openForm(ll);
@@ -86,58 +86,58 @@ const SUBMIT = {
   overlay.innerHTML =
     '<form class="risk-info suggest-form" role="dialog" aria-modal="true" aria-labelledby="suggest-title" novalidate>' +
       '<div class="risk-info-head">' +
-        '<h2 id="suggest-title">Suggest a project</h2>' +
-        '<button class="risk-info-close" type="button" data-s="close" aria-label="Close">×</button>' +
+        '<h2 id="suggest-title">' + t('sug.title') + '</h2>' +
+        '<button class="risk-info-close" type="button" data-s="close" aria-label="' + escapeAttr(t('common.close')) + '">×</button>' +
       '</div>' +
-      '<p class="suggest-intro">Know of work to control invasive plants in Montréal? Tell us about it. ' +
-        'Suggestions are reviewed before they appear on the map. ' +
-        '<span class="suggest-req-key"><span class="suggest-req">*</span> Required</span></p>' +
-      '<label class="suggest-field">Project name' + REQ +
+      '<p class="suggest-intro">' + t('sug.intro') +
+        '<span class="suggest-req-key"><span class="suggest-req">*</span> ' + t('sug.required') + '</span></p>' +
+      '<label class="suggest-field">' + t('sug.name') + REQ +
         '<input name="name" required maxlength="' + SUBMIT.max.name + '"></label>' +
-      '<label class="suggest-field">Organization' + REQ +
+      '<label class="suggest-field">' + t('sug.org') + REQ +
         '<input name="organization" required maxlength="' + SUBMIT.max.organization + '" list="suggest-orgs">' +
         '<datalist id="suggest-orgs"></datalist></label>' +
       '<div class="suggest-row">' +
-        '<label class="suggest-field">Start year' + REQ + '<input name="year_start" type="number" required min="1990" max="2100" inputmode="numeric"></label>' +
-        '<label class="suggest-field">End year<input name="year_end" type="number" min="1990" max="2100" inputmode="numeric" placeholder="Ongoing"></label>' +
+        '<label class="suggest-field">' + t('sug.start') + REQ + '<input name="year_start" type="number" required min="1990" max="2100" inputmode="numeric"></label>' +
+        '<label class="suggest-field">' + t('sug.end') + '<input name="year_end" type="number" min="1990" max="2100" inputmode="numeric" placeholder="' + escapeAttr(t('sug.ongoing')) + '"></label>' +
       '</div>' +
-      '<label class="suggest-field">What was done' + REQ +
+      '<label class="suggest-field">' + t('sug.done') + REQ +
         '<textarea name="description" required rows="3" maxlength="' + SUBMIT.max.description + '"></textarea></label>' +
       // Optional: fills the "Project sites and restoration work" dropdown in the popup
-      '<fieldset class="suggest-field suggest-details"><legend>Project sites and restoration work ' +
-          '<span class="suggest-hint">(optional)</span></legend>' +
-        '<label class="suggest-sub" for="suggest-area">Sites</label>' +
+      '<fieldset class="suggest-field suggest-details"><legend>' + t('sug.details') + ' ' +
+          '<span class="suggest-hint">' + t('sug.optional') + '</span></legend>' +
+        '<label class="suggest-sub" for="suggest-area">' + t('sug.sites') + '</label>' +
         '<input id="suggest-area" name="project_area" maxlength="' + SUBMIT.max.projectArea + '" ' +
-          'placeholder="e.g. Morgan Arboretum, Macdonald Campus">' +
-        '<label class="suggest-sub" for="suggest-actions">Restoration work ' +
-          '<span class="suggest-hint">(one step per line, up to ' + SUBMIT.max.actions + ')</span></label>' +
+          'placeholder="' + escapeAttr(t('sug.sitesPh')) + '">' +
+        '<label class="suggest-sub" for="suggest-actions">' + t('sug.work') + ' ' +
+          '<span class="suggest-hint">' + t('sug.workHint', SUBMIT.max.actions) + '</span></label>' +
         '<textarea id="suggest-actions" name="actions" rows="3" ' +
-          'placeholder="e.g. Pulled garlic mustard by hand&#10;Bagged and weighed the plants removed"></textarea>' +
+          'placeholder="' + escapeAttr(t('sug.workPh')).replace(/\n/g, '&#10;') + '"></textarea>' +
       '</fieldset>' +
-      '<fieldset class="suggest-field suggest-species"><legend>Species targeted' + REQ + '</legend>' +
+      '<fieldset class="suggest-field suggest-species"><legend>' + t('sug.species') + REQ + '</legend>' +
         '<label class="suggest-check suggest-species-none"><input type="checkbox" name="species_none"> ' +
-          'No specific species named <span class="suggest-hint">(the source talks about invasive plants in general)</span></label>' +
+          t('sug.noSpecies') + ' <span class="suggest-hint">' + t('sug.noSpeciesHint') + '</span></label>' +
         '<div class="suggest-species-list" data-s="species"></div>' +
-        '<label class="suggest-other-label" for="suggest-other">Other plant, if not listed: write its Latin name ' +
-          '<span class="suggest-hint">(a species, subspecies, hybrid, genus, family…, e.g. Rhamnus cathartica)</span></label>' +
+        '<label class="suggest-other-label" for="suggest-other">' + t('sug.other') +
+          '<span class="suggest-hint">' + t('sug.otherHint') + '</span></label>' +
         '<div class="taxon-combo">' +
-          '<input id="suggest-other" name="species_other" maxlength="' + SUBMIT.max.speciesOther + '" placeholder="Start typing a Latin name…" ' +
+          '<input id="suggest-other" name="species_other" maxlength="' + SUBMIT.max.speciesOther + '" placeholder="' + escapeAttr(t('sug.otherPh')) + '" ' +
             'autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="taxon-options">' +
           '<ul class="taxon-options" id="taxon-options" role="listbox" hidden></ul>' +
         '</div>' +
       '</fieldset>' +
-      '<fieldset class="suggest-field"><legend>The location you clicked is' + REQ + '</legend>' +
-        '<label class="suggest-radio"><input type="radio" name="marker_type" value="site" required> Where the work happens</label>' +
-        '<label class="suggest-radio"><input type="radio" name="marker_type" value="area"> Somewhere in the project area</label>' +
-        '<label class="suggest-radio"><input type="radio" name="marker_type" value="organization"> The organization’s office or meeting point</label>' +
+      '<fieldset class="suggest-field"><legend>' + t('sug.location') + REQ + '</legend>' +
+        '<label class="suggest-radio"><input type="radio" name="marker_type" value="site" required> ' + t('sug.locSite') + '</label>' +
+        '<label class="suggest-radio"><input type="radio" name="marker_type" value="area"> ' + t('sug.locArea') + '</label>' +
+        '<label class="suggest-radio"><input type="radio" name="marker_type" value="organization"> ' + t('sug.locOrg') + '</label>' +
       '</fieldset>' +
-      '<label class="suggest-field">Source link' + REQ +
+      '<label class="suggest-field">' + t('sug.source') + REQ +
         '<input name="source_url" type="url" required maxlength="' + SUBMIT.max.url + '" placeholder="https://"></label>' +
-      '<p class="suggest-note">Please don’t include people’s names or home addresses.</p>' +
+      '<p class="suggest-note">' + t('sug.editNote') + '</p>' +
+      '<p class="suggest-note">' + t('sug.privacy') + '</p>' +
       '<p class="suggest-error" data-s="error" role="alert" hidden></p>' +
       '<div class="suggest-actions">' +
-        '<button type="button" class="suggest-cancel" data-s="cancel">Cancel</button>' +
-        '<button type="submit" class="suggest-send" data-s="send">Send for review</button>' +
+        '<button type="button" class="suggest-cancel" data-s="cancel">' + t('sug.cancel') + '</button>' +
+        '<button type="submit" class="suggest-send" data-s="send">' + t('sug.send') + '</button>' +
       '</div>' +
     '</form>';
   document.body.appendChild(overlay);
@@ -167,12 +167,14 @@ const SUBMIT = {
   // tribes, genera, sections, complexes, species, hybrids, subspecies,
   // varieties... Typing freely still works if nothing matches or iNaturalist
   // can't be reached.
-  const TAXON_URL = 'https://api.inaturalist.org/v1/taxa/autocomplete?taxon_id=47126&min_rank=form&max_rank=family&per_page=10&locale=en&q=';
+  const TAXON_URL = 'https://api.inaturalist.org/v1/taxa/autocomplete?taxon_id=47126&min_rank=form&max_rank=family&per_page=10&locale=' + (typeof LANG === 'string' ? LANG : 'en') + '&q=';
   // How a rank reads in the list, when iNaturalist's own word isn't plain enough
-  const RANK_LABEL = { genushybrid: 'genus hybrid', infrahybrid: 'hybrid' };
+  const RANK_LABEL = t('sug.rank');   // rank names in the page language (app.js I18N)
   // Botanical abbreviations for names below species (iNaturalist leaves them out)
   const INFRA = { subspecies: 'subsp.', variety: 'var.', subvariety: 'subvar.', form: 'f.' };
   function rankLabel(rank) { return RANK_LABEL[rank] || rank; }
+  // What gets saved stays in English whatever the page language ("Rhamnus (genus)")
+  function rankLabelSaved(rank) { return (I18N.en['sug.rank'] || {})[rank] || rank; }
   function botanicalName(t) {
     const abbr = INFRA[t.rank];
     const parts = t.name.split(' ');
@@ -189,7 +191,7 @@ const SUBMIT = {
     // ("Reynoutria × bohemica", "Phragmites australis subsp. australis");
     // anything broader says what it is ("Rhamnus (genus)", "Rubus (complex)").
     if (t.rank_level <= 10) return botanicalName(t);
-    return t.name + ' (' + rankLabel(t.rank) + ')';
+    return t.name + ' (' + rankLabelSaved(t.rank) + ')';
   }
   function hideTaxa() {
     optionsEl.hidden = true;
@@ -288,7 +290,7 @@ const SUBMIT = {
       const label = document.createElement('label');
       label.className = 'suggest-check';
       const cb = document.createElement('input');
-      cb.type = 'checkbox'; cb.name = 'species'; cb.value = s.common + '|' + s.sci;
+      cb.type = 'checkbox'; cb.name = 'species'; cb.value = (s.commonEn || s.common) + '|' + s.sci;   // saved: the data's own name
       const em = document.createElement('em');
       em.textContent = s.sci;
       label.append(cb, document.createTextNode(' ' + s.common + ' '), em);
@@ -357,24 +359,24 @@ const SUBMIT = {
     const actions = v('actions').split(/\n+/)
       .map(function (line) { return line.replace(/^\s*[-•*·]\s*/, '').trim(); })
       .filter(Boolean);
-    if (actions.length > SUBMIT.max.actions) return 'List at most ' + SUBMIT.max.actions + ' restoration steps (one per line).';
+    if (actions.length > SUBMIT.max.actions) return t('sug.tooManySteps', SUBMIT.max.actions);
     if (actions.some(function (a) { return a.length > SUBMIT.max.action; })) {
-      return 'Keep each restoration step under ' + SUBMIT.max.action + ' characters.';
+      return t('sug.stepTooLong', SUBMIT.max.action);
     }
     if (projectArea) data.project_area = projectArea;
     if (actions.length) data.actions = actions;
 
-    if (!data.name) return 'Add the project name.';
-    if (!data.organization) return 'Add the organization.';
-    if (!(yearStart >= 1990 && yearStart <= 2100)) return 'Add a start year (1990 or later).';
-    if (yearEnd !== null && !(yearEnd >= yearStart && yearEnd <= 2100)) return 'The end year must be the start year or later.';
-    if (!data.description) return 'Say briefly what was done.';
+    if (!data.name) return t('sug.needName');
+    if (!data.organization) return t('sug.needOrg');
+    if (!(yearStart >= 1990 && yearStart <= 2100)) return t('sug.needStart');
+    if (yearEnd !== null && !(yearEnd >= yearStart && yearEnd <= 2100)) return t('sug.badEnd');
+    if (!data.description) return t('sug.needDone');
     if (!data.species.length && !data.species_other && !form.elements.species_none.checked) {
-      return 'Choose the species targeted, add one under “Other plant”, or tick “No specific species named”.';
+      return t('sug.needSpecies');
     }
-    if (data.species.length > SUBMIT.max.species) return 'Choose at most ' + SUBMIT.max.species + ' species.';
-    if (!data.marker_type) return 'Say what the location you clicked is.';
-    if (!/^https:\/\/\S+\.\S+/.test(data.source_url)) return 'Add a source link starting with https://';
+    if (data.species.length > SUBMIT.max.species) return t('sug.tooManySpecies', SUBMIT.max.species);
+    if (!data.marker_type) return t('sug.needLocation');
+    if (!/^https:\/\/\S+\.\S+/.test(data.source_url)) return t('sug.needSource');
     return data;
   }
 
@@ -384,7 +386,7 @@ const SUBMIT = {
     if (typeof data === 'string') { showError(data); return; }
     showError('');
     sendBtn.disabled = true;
-    sendBtn.textContent = 'Sending…';
+    sendBtn.textContent = t('sug.sending');
     try {
       fb = await connect();
       if (!fb) throw new Error('not-connected');
@@ -393,15 +395,15 @@ const SUBMIT = {
       data.ts = fb.fs.serverTimestamp();
       await fb.fs.addDoc(fb.fs.collection(fb.db, window.ReaderProjects.COLLECTION), data);
       closeForm();
-      status('Thanks! Your suggestion will appear once it has been reviewed.');
+      status(t('sug.thanks'));
     } catch (err) {
       console.error(err);
       showError(err && err.code === 'permission-denied'
-        ? 'That could not be saved. Check the details and try again.'
-        : 'Could not reach the database. Check your connection and try again.');
+        ? t('sug.saveFailed')
+        : t('sug.offline'));
     } finally {
       sendBtn.disabled = false;
-      sendBtn.textContent = 'Send for review';
+      sendBtn.textContent = t('sug.send');
     }
   });
 

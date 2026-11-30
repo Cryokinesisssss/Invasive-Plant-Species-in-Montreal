@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
   <title>Map — Invasive Plant Species in Montréal</title>
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;700&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-  <link rel="stylesheet" href="site/style.css?v=76" />
+  <link rel="stylesheet" href="site/style.css?v=86" />
 </head>
 <body class="map-page compact-filters">
 
@@ -20,20 +20,23 @@
        1. TOP NAVIGATION — brand + Map / Species Catalog links
        ============================================================ -->
   <nav class="topnav">
-    <a href="./" class="topnav-brand">Invasive Plant Species in Montreal</a>
-    <a href="./" class="topnav-link">Home</a>
-    <a href="map.html" class="topnav-link active">Map</a>
-    <a href="site/species.html" class="topnav-link">Species Catalog</a>
-    <a href="site/projects.html" class="topnav-link">Projects</a>
-    <a href="./#about" class="topnav-link">About</a>
-    <button type="button" class="topnav-lang" lang="fr" aria-disabled="true" aria-label="Français">FR</button>
+    <a href="./" class="topnav-brand" data-i18n="nav.brand">Invasive Plant Species in Montreal</a>
+    <a href="./" class="topnav-link" data-i18n="nav.home">Home</a>
+    <a href="map.html" class="topnav-link active" data-i18n="nav.map">Map</a>
+    <a href="site/species.html" class="topnav-link" data-i18n="nav.catalog">Species Catalog</a>
+    <a href="site/projects.html" class="topnav-link" data-i18n="nav.projects">Projects</a>
+    <a href="./#about" class="topnav-link" data-i18n="nav.about">About</a>
+    <div class="lang-toggle" role="group" data-i18n-attr="aria-label:nav.lang">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    </div>
   </nav>
 
 
   <!-- ============================================================
        2. FILTER BAR — everything the reader can turn on/off
        ============================================================ -->
-  <section class="filters" aria-label="Filter observations">
+  <section class="filters" aria-label="Filter observations" data-i18n-attr="aria-label:f.aria">
     <div class="filter-row">
       <!-- Chips row: becomes one compact scrollable row on phones -->
       <div class="filter-chips">
@@ -41,14 +44,14 @@
       <!-- ---- 2a. SPECIES filter (search + checkboxes) ---- -->
       <div class="fp">
         <button class="fp-btn" type="button" aria-expanded="false">
-          Species <span class="fp-summary" id="fp-species-summary">All</span>
+          <span data-i18n="f.species">Species</span> <span class="fp-summary" id="fp-species-summary">All</span>
         </button>
         <div class="fp-panel fp-panel-wide" hidden>
           <input type="search" id="f-species-search" class="fp-search"
-                 placeholder="Search by common or Latin name…" autocomplete="off">
+                 placeholder="Search by common or Latin name…" autocomplete="off" data-i18n-attr="placeholder:f.speciesSearch">
           <div class="species-suggest" id="f-species-suggest" hidden></div>
           <label class="fp-check fp-check-all">
-            <input type="checkbox" id="f-species-all"> <span>All species</span>
+            <input type="checkbox" id="f-species-all"> <span data-i18n="f.allSpecies">All species</span>
           </label>
           <div class="fp-divider"></div>
           <div class="fp-list" id="f-species-list"></div>
@@ -58,40 +61,40 @@
       <!-- ---- 2b. RISK filter (high / moderate / low / unknown) ---- -->
       <div class="fp" data-fp="risk">
         <button id="fp-risk-btn" class="fp-btn" type="button" aria-expanded="false">
-          Risk <span id="fp-risk-summary" class="fp-summary">All</span>
+          <span data-i18n="f.risk">Risk</span> <span id="fp-risk-summary" class="fp-summary">All</span>
         </button>
         <div id="fp-risk-panel" class="fp-panel" hidden>
           <label class="fp-check fp-check-all">
             <input id="f-risk-all" type="checkbox" checked />
-            <span>All risk levels</span>
+            <span data-i18n="f.allRisk">All risk levels</span>
           </label>
           <div class="fp-list">
-            <label class="fp-check"><input type="checkbox" data-risk="high" checked><span>High risk</span></label>
-            <label class="fp-check"><input type="checkbox" data-risk="moderate" checked><span>Moderate risk</span></label>
-            <label class="fp-check"><input type="checkbox" data-risk="low" checked><span>Low risk</span></label>
+            <label class="fp-check"><input type="checkbox" data-risk="high" checked><span data-i18n="risk.high">High risk</span></label>
+            <label class="fp-check"><input type="checkbox" data-risk="moderate" checked><span data-i18n="risk.moderate">Moderate risk</span></label>
+            <label class="fp-check"><input type="checkbox" data-risk="low" checked><span data-i18n="risk.low">Low risk</span></label>
           </div>
           <div class="fp-divider"></div>
           <div class="fp-list">
-            <label class="fp-check"><input type="checkbox" data-risk="unknown"><span>Undetermined risk <small>(species to watch)</small></span></label>
+            <label class="fp-check"><input type="checkbox" data-risk="unknown"><span><span data-i18n="risk.unknown">Undetermined risk</span> <small data-i18n="risk.unknownSub">(species to watch)</small></span></label>
           </div>
           <div class="fp-divider"></div>
-          <button type="button" class="fp-info-link" data-info="risk">What do these risk levels mean?</button>
+          <button type="button" class="fp-info-link" data-info="risk" data-i18n="f.riskInfo">What do these risk levels mean?</button>
         </div>
       </div>
 
       <!-- ---- 2c. BOROUGH / CITY filter ---- -->
       <div class="fp" data-fp="borough">
         <button id="fp-borough-btn" class="fp-btn" type="button" aria-expanded="false">
-          Borough<span class="hide-phone"> / City</span> <span id="fp-borough-summary" class="fp-summary">All</span>
+          <span data-i18n="f.borough">Borough</span><span class="hide-phone" data-i18n="f.boroughCity"> / City</span> <span id="fp-borough-summary" class="fp-summary">All</span>
         </button>
         <div id="fp-borough-panel" class="fp-panel fp-panel-wide" hidden>
           <label class="fp-check fp-check-all">
             <input id="f-borough-all" type="checkbox" checked />
-            <span>All</span>
+            <span data-i18n="f.boroughAll">All</span>
           </label>
           <label class="fp-check fp-check-special">
             <input id="f-borough-metro" type="checkbox" />
-            <span>Boroughs of Montreal</span>
+            <span data-i18n="f.boroughsMtl">Boroughs of Montreal</span>
           </label>
           <div class="fp-divider"></div>
           <div id="f-borough-list" class="fp-list"></div>
@@ -101,12 +104,12 @@
       <!-- ---- 2d. YEAR filter ---- -->
       <div class="fp" id="fp-year">
         <button class="fp-btn" aria-expanded="false">
-          Year <span class="fp-summary" id="fp-year-summary">All</span>
+          <span data-i18n="f.year">Year</span> <span class="fp-summary" id="fp-year-summary">All</span>
         </button>
         <div class="fp-panel" hidden>
           <label class="fp-check">
             <input type="checkbox" id="f-year-all" checked>
-            <span>All years</span>
+            <span data-i18n="f.allYears">All years</span>
           </label>
           <div id="f-year-list"></div>
         </div>
@@ -114,74 +117,75 @@
 
       <!-- ---- 2e. Compact filter and layer dropdowns ---- -->
       <label class="map-mode-control" for="f-map-mode">
-        <span class="hide-phone">Map view</span>
+        <span class="hide-phone" data-i18n="f.mapView">Map view</span>
         <select id="f-map-mode">
-          <option value="risk">Risk-colored points</option>
-          <option value="clusters">Grouped points</option>
-          <option value="density">Observation density</option>
-          <option value="boroughs">Species per borough</option>
+          <option value="risk" data-i18n="mode.risk">Risk-colored points</option>
+          <option value="clusters" data-i18n="mode.clusters">Grouped points</option>
+          <option value="density" data-i18n="mode.density">Observation density</option>
+          <option value="boroughs" data-i18n="mode.boroughs">Species per borough</option>
         </select>
       </label>
 
       <div class="fp" data-fp="observation-options">
         <button class="fp-btn" type="button" aria-expanded="false">
-          <span class="hide-phone">Observation filters</span><span class="show-phone">Filters</span> <span id="fp-observation-options-summary" class="fp-summary">All</span>
+          <span class="hide-phone" data-i18n="f.obsFilters">Observation filters</span><span class="show-phone" data-i18n="f.filtersShort">Filters</span> <span id="fp-observation-options-summary" class="fp-summary">All</span>
         </button>
         <div class="fp-panel" hidden>
-          <div class="fp-group-label">Location accuracy</div>
+          <div class="fp-group-label" data-i18n="f.accuracy">Location accuracy</div>
           <div id="f-accuracy-list">
-            <label class="fp-check"><input type="checkbox" data-accuracy="precise" checked><span>Precise (≤10 m)</span></label>
-            <label class="fp-check"><input type="checkbox" data-accuracy="approximate" checked><span>Approximate (10–100 m)</span></label>
-            <label class="fp-check"><input type="checkbox" data-accuracy="unknown"><span>Unknown (not recorded)</span></label>
+            <label class="fp-check"><input type="checkbox" data-accuracy="precise" checked><span data-i18n="acc.precise">Precise (≤10 m)</span></label>
+            <label class="fp-check"><input type="checkbox" data-accuracy="approximate" checked><span data-i18n="acc.approx">Approximate (10–100 m)</span></label>
+            <label class="fp-check"><input type="checkbox" data-accuracy="unknown"><span data-i18n="acc.unknown">Unknown (not recorded)</span></label>
           </div>
-          <div class="fp-note">Applies to iNaturalist records. Unknown-accuracy records are hidden by default.</div>
+          <div class="fp-note" data-i18n="f.accNote">Applies to iNaturalist records. Unknown-accuracy records are hidden by default.</div>
           <div class="fp-divider"></div>
           <label class="fp-check">
             <input id="f-photo" type="checkbox">
-            <span>With photo only</span>
+            <span data-i18n="f.photoOnly">With photo only</span>
           </label>
           <div class="fp-divider"></div>
-          <div class="fp-group-label">Québec status
-            <button type="button" class="fp-info-link fp-info-inline" data-info="presence">What's this?</button>
+          <div class="fp-group-label"><span data-i18n="f.qcStatus">Québec status</span>
+            <button type="button" class="fp-info-link fp-info-inline" data-info="presence" data-i18n="f.whatsThis">What's this?</button>
           </div>
           <div id="f-presence-list">
-            <label class="fp-check"><input type="checkbox" data-presence="Established"><span>Established</span></label>
-            <label class="fp-check"><input type="checkbox" data-presence="Absent"><span>Absent</span></label>
-            <label class="fp-check"><input type="checkbox" data-presence="Single observation"><span>Occasional observation</span></label>
+            <label class="fp-check"><input type="checkbox" data-presence="Established"><span data-i18n="pres.Established">Established</span></label>
+            <label class="fp-check"><input type="checkbox" data-presence="Absent"><span data-i18n="pres.Absent">Absent</span></label>
+            <label class="fp-check"><input type="checkbox" data-presence="Single observation"><span data-i18n="pres.Single observation">Occasional observation</span></label>
           </div>
-          <div class="fp-note">Sentinelle records do not include a Québec status and are hidden while this filter is active.</div>
+          <div class="fp-note" data-i18n="f.presNote">Sentinelle records do not include a Québec status and are hidden while this filter is active.</div>
           <div class="fp-divider"></div>
           <label class="fp-check">
             <input id="f-priority" type="checkbox">
-            <span>Québec priority species only</span>
+            <span data-i18n="f.priorityOnly">Québec priority species only</span>
           </label>
-          <button type="button" class="fp-info-link" data-info="priority">What is a priority species?</button>
+          <button type="button" class="fp-info-link" data-info="priority" data-i18n="f.priorityInfo">What is a priority species?</button>
         </div>
       </div>
 
       <div class="fp" data-fp="map-layers">
         <button class="fp-btn" type="button" aria-expanded="false">
-          <span class="hide-phone">Map layers</span><span class="show-phone">Layers</span> <span id="fp-map-layers-summary" class="fp-summary">2 on</span>
+          <span class="hide-phone" data-i18n="f.layers">Map layers</span><span class="show-phone" data-i18n="f.layersShort">Layers</span> <span id="fp-map-layers-summary" class="fp-summary">2 on</span>
         </button>
         <div class="fp-panel" hidden>
           <label class="fp-check">
             <input type="checkbox" id="f-inat" checked>
-            <span>iNaturalist observations</span>
+            <span data-i18n="layer.inat">iNaturalist observations</span>
           </label>
           <label class="fp-check">
             <input id="f-sentinel" type="checkbox">
-            <span>Sentinelle records</span>
+            <span data-i18n="layer.sentinel">Sentinelle records</span>
           </label>
           <label class="fp-check">
             <input id="f-projects" type="checkbox" checked>
-            <span>Projects &amp; initiatives</span>
+            <span data-i18n="layer.projects">Projects &amp; initiatives</span>
           </label>
         </div>
       </div>
 
 
       <!-- ---- 2f. Reset + live count ---- -->
-      <button id="f-reset" type="button" class="filter-reset">Reset</button>
+      <button id="f-reset" type="button" class="filter-reset" data-i18n="f.reset">Reset</button>
+      <button id="f-download" type="button" class="filter-reset filter-download" data-i18n="f.download" data-i18n-attr="title:f.downloadTitle;aria-label:f.downloadTitle">CSV</button>
       </div>
       <span id="f-count" class="filter-count"></span>
     </div>
@@ -193,7 +197,7 @@
        ============================================================ -->
   <main>
     <div id="map">
-      <button id="bp-reopen" class="bp-reopen" type="button" hidden>Show sidebar</button>
+      <button id="bp-reopen" class="bp-reopen" type="button" hidden data-i18n="sb.show">Show sidebar</button>
     </div>
 
     <!-- ============================================================
@@ -202,47 +206,47 @@
             Phone: display:contents — each part keeps its own phone layout.
          ============================================================ -->
     <div id="map-sidebar" class="map-sidebar" data-tab="summary">
-      <div id="status" class="map-status">Loading observations…</div>
+      <div id="status" class="map-status" data-i18n="status.loading">Loading observations…</div>
 
       <div class="sb-tabs" role="tablist">
-        <button id="sb-tab-summary" class="sb-tab is-active" type="button" role="tab" aria-selected="true">Summary</button>
+        <button id="sb-tab-summary" class="sb-tab is-active" type="button" role="tab" aria-selected="true" data-i18n="sb.summary">Summary</button>
         <button id="trend-open" class="trend-open sb-tab" type="button" aria-expanded="false" role="tab" aria-selected="false"
-                aria-controls="trend-panel">Observation trends</button>
-        <button id="sb-collapse" class="sb-collapse" type="button" aria-label="Hide sidebar">»</button>
+                aria-controls="trend-panel" data-i18n="sb.trends">Observation trends</button>
+        <button id="sb-collapse" class="sb-collapse" type="button" aria-label="Hide sidebar" data-i18n-attr="aria-label:sb.hide">»</button>
       </div>
 
       <aside id="borough-panel" class="borough-panel" hidden>
         <div class="bp-head">
           <span class="bp-title" id="bp-title"></span>
           <div class="bp-actions">
-            <button id="bp-toggle" class="bp-toggle" type="button" aria-label="Minimize panel" aria-expanded="true">▾</button>
-            <button id="bp-close" class="bp-close" type="button" aria-label="Close">×</button>
+            <button id="bp-toggle" class="bp-toggle" type="button" aria-label="Minimize panel" aria-expanded="true" data-i18n-attr="aria-label:bp.minimize">▾</button>
+            <button id="bp-close" class="bp-close" type="button" aria-label="Close" data-i18n-attr="aria-label:common.close">×</button>
           </div>
         </div>
         <div id="bp-body" class="bp-body"></div>
       </aside>
 
-      <aside id="trend-panel" class="trend-panel" aria-label="Observation records by year" hidden>
+      <aside id="trend-panel" class="trend-panel" aria-label="Observation records by year" hidden data-i18n-attr="aria-label:trend.year.title">
         <div class="trend-head">
           <div>
-            <h2 id="trend-title">Observation records by year</h2>
-            <p id="trend-subtitle">Click a year to filter the map.</p>
+            <h2 id="trend-title" data-i18n="trend.year.title">Observation records by year</h2>
+            <p id="trend-subtitle" data-i18n="trend.year.subtitle">Click a year to filter the map.</p>
           </div>
-          <button id="trend-close" class="trend-close" type="button" aria-label="Close chart">×</button>
+          <button id="trend-close" class="trend-close" type="button" aria-label="Close chart" data-i18n-attr="aria-label:trend.close">×</button>
         </div>
-        <div class="trend-view" role="group" aria-label="Chart view">
-          <button type="button" class="trend-view-btn is-active" data-view="year" aria-pressed="true">By year</button>
-          <button type="button" class="trend-view-btn" data-view="month" aria-pressed="false">By month</button>
+        <div class="trend-view" role="group" aria-label="Chart view" data-i18n-attr="aria-label:trend.view">
+          <button type="button" class="trend-view-btn is-active" data-view="year" aria-pressed="true" data-i18n="trend.byYear">By year</button>
+          <button type="button" class="trend-view-btn" data-view="month" aria-pressed="false" data-i18n="trend.byMonth">By month</button>
         </div>
-        <div class="trend-legend" aria-label="Chart sources">
+        <div class="trend-legend" aria-label="Chart sources" data-i18n-attr="aria-label:trend.sources">
           <span><i class="trend-swatch trend-swatch-inat"></i>iNaturalist</span>
           <span><i class="trend-swatch trend-swatch-sentinel"></i>Sentinelle</span>
         </div>
-        <p class="trend-context" id="trend-context">
+        <p class="trend-context" id="trend-context" data-i18n="trend.year.context">
           Counts include both sources and follow other filters; the selected year filter is excluded.
         </p>
         <div id="trend-chart" class="trend-chart" aria-live="polite"></div>
-        <p class="trend-caveat">
+        <p class="trend-caveat" data-i18n="trend.caveat">
           These are reported records, not a measure of plant abundance. Changes may reflect reporting
           effort as well as changes in where plants are found.
         </p>
@@ -262,13 +266,14 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
   <script src="site/priority-species.js"></script>
-  <script src="site/info-dialogs.js?v=31"></script>
+  <script src="site/info-dialogs.js?v=33"></script>
   <script src="site/tooltips.js?v=1"></script>
-  <script src="site/remember.js?v=2"></script>
+  <script src="site/remember.js?v=3"></script>
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
-  <script src="site/city-guidance.js?v=1"></script>
-  <script src="site/app.js?v=81"></script>
-  <script src="site/memory.js?v=3"></script>
+  <script src="site/species-data.js?v=1"></script>
+  <script src="site/city-guidance.js?v=3"></script>
+  <script src="site/app.js?v=95"></script>
+  <script src="site/memory.js?v=5"></script>
 </body>
 </html>

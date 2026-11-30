@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
   <title>Species Catalog — Invasive Species</title>
@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="style.css?v=76" />
+  <link rel="stylesheet" href="style.css?v=86" />
 </head>
 <body class="species-page compact-filters">
 
@@ -16,13 +16,16 @@
        1. TOP NAVIGATION — brand + Map / Species Catalog links
        ============================================================ -->
   <nav class="topnav">
-    <a href="../" class="topnav-brand">Invasive Plant Species in Montreal</a>
-    <a href="../" class="topnav-link">Home</a>
-    <a href="../map.html" class="topnav-link">Map</a>
-    <a href="species.html" class="topnav-link active">Species Catalog</a>
-    <a href="projects.html" class="topnav-link">Projects</a>
-    <a href="../#about" class="topnav-link">About</a>
-    <button type="button" class="topnav-lang" lang="fr" aria-disabled="true" aria-label="Français">FR</button>
+    <a href="../" class="topnav-brand" data-i18n="nav.brand">Invasive Plant Species in Montreal</a>
+    <a href="../" class="topnav-link" data-i18n="nav.home">Home</a>
+    <a href="../map.html" class="topnav-link" data-i18n="nav.map">Map</a>
+    <a href="species.html" class="topnav-link active" data-i18n="nav.catalog">Species Catalog</a>
+    <a href="projects.html" class="topnav-link" data-i18n="nav.projects">Projects</a>
+    <a href="../#about" class="topnav-link" data-i18n="nav.about">About</a>
+    <div class="lang-toggle" role="group" data-i18n-attr="aria-label:nav.lang">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    </div>
   </nav>
 
 
@@ -30,8 +33,8 @@
        2. PAGE HEADER — title + where the list comes from
        ============================================================ -->
   <header class="species-header">
-    <h1>Invasive species of Québec</h1>
-    <p class="species-source">
+    <h1 data-i18n="head.title">Invasive species of Québec</h1>
+    <p class="species-source" data-i18n-html="head.source">
       Species list from the
       <a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes-animales/liste-especes#note3"
          target="_blank" rel="noopener noreferrer">Québec Ministère de l'Environnement</a>.
@@ -46,13 +49,13 @@
   <!-- ============================================================
        3. FILTER BAR — search + Risk / Presence / Rank popovers
        ============================================================ -->
-  <section class="filters" aria-label="Filter species">
+  <section class="filters" aria-label="Filter species" data-i18n-attr="aria-label:f.aria">
     <div class="filter-row">
 
       <!-- ---- 3a. Search box + live suggestions ---- -->
       <div class="species-search-wrap">
         <input id="species-search" type="search" class="fp-search species-search-input"
-               placeholder="Search species…" autocomplete="off" />
+               placeholder="Search species…" autocomplete="off" data-i18n-attr="placeholder:f.search" />
         <div class="species-suggest" id="species-search-suggest" hidden></div>
       </div>
 
@@ -62,83 +65,83 @@
       <!-- ---- 3b. RISK popover ---- -->
       <div class="fp">
         <button class="fp-btn" type="button" aria-expanded="false">
-          Risk <span class="fp-summary" id="cf-tier-summary">All</span>
+          <span data-i18n="f.risk">Risk</span> <span class="fp-summary" id="cf-tier-summary">All</span>
         </button>
         <div class="fp-panel" hidden>
           <label class="fp-check fp-check-all">
-            <input type="checkbox" id="cf-tier-all" /> <span>All risk tiers</span>
+            <input type="checkbox" id="cf-tier-all" /> <span data-i18n="f.allRisk">All risk tiers</span>
           </label>
           <div class="fp-divider"></div>
           <div id="cf-tier-list">
-            <label class="fp-check"><input type="checkbox" data-value="high" />     <span>High risk</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="moderate" /> <span>Moderate risk</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="low" />      <span>Low risk</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="watch" />    <span>Undetermined risk (species to watch)</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="high" />     <span data-i18n="risk.high">High risk</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="moderate" /> <span data-i18n="risk.moderate">Moderate risk</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="low" />      <span data-i18n="risk.low">Low risk</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="watch" />    <span data-i18n="risk.watchFilter">Undetermined risk (species to watch)</span></label>
           </div>
           <div class="fp-divider"></div>
-          <button type="button" class="fp-info-link" data-info="risk">What do these risk levels mean?</button>
+          <button type="button" class="fp-info-link" data-info="risk" data-i18n="f.riskInfo">What do these risk levels mean?</button>
         </div>
       </div>
 
       <!-- ---- 3c. PRESENCE popover ---- -->
       <div class="fp">
         <button class="fp-btn" type="button" aria-expanded="false">
-          <span class="hide-phone">Québec </span>Status <span class="fp-summary" id="cf-presence-summary">All</span>
+          <span class="hide-phone" data-i18n="f.statusPrefix">Québec </span><span data-i18n="f.status">Status</span> <span class="fp-summary" id="cf-presence-summary">All</span>
         </button>
         <div class="fp-panel" hidden>
           <label class="fp-check fp-check-all">
-            <input type="checkbox" id="cf-presence-all" /> <span>All statuses</span>
+            <input type="checkbox" id="cf-presence-all" /> <span data-i18n="f.allStatus">All statuses</span>
           </label>
           <div class="fp-divider"></div>
           <div id="cf-presence-list">
-            <label class="fp-check"><input type="checkbox" data-value="Established" />        <span>Established</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="Absent" />             <span>Absent</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="Single observation" /> <span>Occasional observation</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="Established" />        <span data-i18n="pres.Established">Established</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="Absent" />             <span data-i18n="pres.Absent">Absent</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="Single observation" /> <span data-i18n="pres.Single observation">Occasional observation</span></label>
           </div>
           <div class="fp-divider"></div>
-          <button type="button" class="fp-info-link" data-info="presence">What does the Québec status mean?</button>
+          <button type="button" class="fp-info-link" data-info="presence" data-i18n="f.statusInfo">What does the Québec status mean?</button>
         </div>
       </div>
 
       <!-- ---- 3d. RANK popover ---- -->
       <div class="fp">
         <button class="fp-btn" type="button" aria-expanded="false">
-          Rank <span class="fp-summary" id="cf-rank-summary">All</span>
+          <span data-i18n="f.rank">Rank</span> <span class="fp-summary" id="cf-rank-summary">All</span>
         </button>
         <div class="fp-panel" hidden>
           <label class="fp-check fp-check-all">
-            <input type="checkbox" id="cf-rank-all" /> <span>All ranks</span>
+            <input type="checkbox" id="cf-rank-all" /> <span data-i18n="f.allRank">All ranks</span>
           </label>
           <div class="fp-divider"></div>
           <div id="cf-rank-list">
-            <label class="fp-check"><input type="checkbox" data-value="species" />    <span>Species</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="hybrid" />     <span>Hybrids</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="subspecies" /> <span>Subspecies</span></label>
-            <label class="fp-check"><input type="checkbox" data-value="genus" />      <span>Genus (spp.)</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="species" />    <span data-i18n="rank.species">Species</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="hybrid" />     <span data-i18n="rank.hybrid">Hybrids</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="subspecies" /> <span data-i18n="rank.subspecies">Subspecies</span></label>
+            <label class="fp-check"><input type="checkbox" data-value="genus" />      <span data-i18n="rank.genus">Genus (spp.)</span></label>
           </div>
         </div>
       </div>
 
       <!-- ---- 3e. Sort by observations or projects ---- -->
       <label class="species-sort" for="species-sort">
-        Sort
-        <select id="species-sort" aria-label="Sort species by">
-          <option value="default">Risk tier</option>
-          <option value="observations-desc">Observations: high to low</option>
-          <option value="observations-asc">Observations: low to high</option>
-          <option value="projects-desc">Projects: high to low</option>
-          <option value="projects-asc">Projects: low to high</option>
+        <span data-i18n="f.sort">Sort</span>
+        <select id="species-sort" aria-label="Sort species by" data-i18n-attr="aria-label:f.sortAria">
+          <option value="default" data-i18n="sort.default">Risk tier</option>
+          <option value="observations-desc" data-i18n="sort.obsDesc">Observations: high to low</option>
+          <option value="observations-asc" data-i18n="sort.obsAsc">Observations: low to high</option>
+          <option value="projects-desc" data-i18n="sort.projDesc">Projects: high to low</option>
+          <option value="projects-asc" data-i18n="sort.projAsc">Projects: low to high</option>
         </select>
       </label>
 
       <!-- ---- 3f. Priority species filter ---- -->
       <label class="species-priority-filter" for="cf-priority">
         <input id="cf-priority" type="checkbox" />
-        <span>Priority<span class="hide-phone"> species</span> only</span>
+        <span data-i18n-html="f.priority">Priority<span class="hide-phone"> species</span> only</span>
       </label>
 
       <!-- ---- 3g. Reset + live count ---- -->
-      <button class="filter-reset" type="button" id="cf-reset">Reset</button>
+      <button class="filter-reset" type="button" id="cf-reset" data-i18n="f.reset">Reset</button>
       </div>
       <span id="species-count" class="filter-count"></span>
     </div>
@@ -157,8 +160,8 @@
       <!-- ---- 4b. PROJECTS PANEL (right side, filled by showProjects) ---- -->
       <aside id="projects-panel" class="projects-panel" hidden>
         <div class="pp-head">
-          <span class="pp-title">Projects &amp; initiatives</span>
-          <button id="pp-close" class="pp-close" type="button" aria-label="Close">×</button>
+          <span class="pp-title" data-i18n="pp.title">Projects &amp; initiatives</span>
+          <button id="pp-close" class="pp-close" type="button" aria-label="Close" data-i18n-attr="aria-label:common.close">×</button>
         </div>
         <div id="pp-body" class="pp-body"></div>
       </aside>
@@ -166,8 +169,8 @@
       <!-- ---- 4c. TAXONOMY PANEL (right side, filled by showTaxonomy) ---- -->
       <aside id="taxonomy-panel" class="taxonomy-panel" hidden>
         <div class="tax-head">
-          <span class="tax-title">Scientific classification</span>
-          <button id="tax-close" class="tax-close" type="button" aria-label="Close">×</button>
+          <span class="tax-title" data-i18n="tax.title">Scientific classification</span>
+          <button id="tax-close" class="tax-close" type="button" aria-label="Close" data-i18n-attr="aria-label:common.close">×</button>
         </div>
         <div id="tax-body" class="tax-body"></div>
       </aside>
@@ -179,7 +182,7 @@
   <!-- ============================================================
        5. FOOTER
        ============================================================ -->
-  <footer>
+  <footer data-i18n-html="footer">
     Species list based on Québec's <em>Liste des espèces exotiques envahissantes</em>.
     Classifications and descriptions from Wikipedia.
   </footer>
@@ -189,8 +192,10 @@
        6. SCRIPT
        ============================================================ -->
   <script src="priority-species.js"></script>
-  <script src="info-dialogs.js?v=31"></script>
+  <script src="info-dialogs.js?v=33"></script>
   <script src="tooltips.js?v=1"></script>
-  <script src="species.js?v=35"></script>
+  <script src="lang.js?v=2"></script>
+  <script src="species-data.js?v=2"></script>
+  <script src="species.js?v=41"></script>
 </body>
 </html>

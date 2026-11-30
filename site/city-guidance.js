@@ -2,7 +2,8 @@
 // city-guidance.js — each municipality's own page about invasive plants
 // Used by the home page ("What you can do") and the map's borough / city
 // panel. Only pages that are actually about invasive plants are listed;
-// every link was opened and checked in November 2026.
+// every link was opened and checked in November 2026. url_fr / name_fr /
+// offers_fr are used when the page is in French.
 //
 // Keys are the municipality names exactly as in the boundary data
 // (limites-administratives-agglomeration NOM). The 19 boroughs are all
@@ -13,26 +14,37 @@ const GUIDANCE_CHECKED = 'November 2026';
 
 const MONTREAL_GUIDANCE = {
   name: 'Montréal (all 19 boroughs)',
+  name_fr: 'Montréal (les 19 arrondissements)',
   url: 'https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants-94413',
-  offers: 'Main species, how the city controls them, current park projects, volunteering'
+  url_fr: 'https://montreal.ca/articles/lutter-contre-les-especes-vegetales-exotiques-envahissantes-94413',
+  offers: 'Main species, how the city controls them, current park projects, volunteering',
+  offers_fr: 'Principales espèces, méthodes de lutte de la Ville, projets en cours dans les parcs, bénévolat'
 };
 
 const CITY_GUIDANCE = {
   'Côte-Saint-Luc': {
     url: 'https://cotesaintluc.org/en/urban-greening/removing-invasive-species',
-    offers: 'Identifying, removing and disposing of invasive plants; reporting them on public land'
+    url_fr: 'https://cotesaintluc.org/fr/verdissement/especes-envahissantes/',
+    offers: 'Identifying, removing and disposing of invasive plants; reporting them on public land',
+    offers_fr: 'Reconnaître, enlever et jeter les plantes envahissantes; les signaler sur les terrains publics'
   },
   'Dorval': {
     url: 'https://www.ville.dorval.qc.ca/en/environment-and-road-maintenance/environment/invasive-exotic-plants-iep',
-    offers: 'Identifying garden invasives, removal methods and disposal'
+    url_fr: 'https://www.ville.dorval.qc.ca/fr/environnement-et-voirie/environnement/plantes-exotiques-envahissantes-pee',
+    offers: 'Identifying garden invasives, removal methods and disposal',
+    offers_fr: 'Reconnaître les envahissantes au jardin, méthodes d’enlèvement et élimination'
   },
   'Pointe-Claire': {
     url: 'https://www.pointe-claire.ca/en/wildlife-flora-and-species/urban-flora/invasive-harmful-species',
-    offers: 'Pages on buckthorn, wild parsnip, ragweed and poison ivy'
+    url_fr: 'https://www.pointe-claire.ca/faune-flore-et-especes/flore-urbaine/espece-nocives-envahissantes',
+    offers: 'Pages on buckthorn, wild parsnip, ragweed and poison ivy',
+    offers_fr: 'Pages sur le nerprun, le panais sauvage, l’herbe à poux et l’herbe à la puce'
   },
   "Baie-D'Urfé": {
     url: 'https://www.baie-durfe.qc.ca/en/our-departments/page/invasive-species',
-    offers: 'Identifying buckthorn, common reed and giant hogweed'
+    url_fr: 'https://www.baie-durfe.qc.ca/fr/nos-departements/page/especes-exotiques-envahissantes',
+    offers: 'Identifying buckthorn, common reed and giant hogweed',
+    offers_fr: 'Reconnaître le nerprun, le roseau commun et la berce du Caucase'
   }
 };
 
@@ -46,7 +58,8 @@ const CITIES_WITHOUT_GUIDANCE = [
 const QUEBEC_GUIDANCE = {
   name: 'Gouvernement du Québec',
   url: 'https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes/propos-especes',
-  offers: 'About invasive species, the provincial list and rules (in French)'
+  offers: 'About invasive species, the provincial list and rules (in French)',
+  offers_fr: 'À propos des espèces envahissantes, la liste et les règles provinciales'
 };
 
 // Guidance for one boundary feature's municipality, or null if it has none
@@ -63,13 +76,16 @@ function guidanceForPlace(nom, type) {
   const esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   const rows = [MONTREAL_GUIDANCE].concat(Object.keys(CITY_GUIDANCE).sort(function (a, b) { return a.localeCompare(b, 'fr'); })
     .map(function (k) { return Object.assign({ name: k }, CITY_GUIDANCE[k]); }), [QUEBEC_GUIDANCE]);
+  const fr = typeof PAGE_LANG === 'string' && PAGE_LANG === 'fr';   // set by site/home.js
   list.innerHTML = rows.map(function (g) {
-    return '<li><a href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(g.name) + '</a>' +
-      '<span>' + esc(g.offers) + '</span></li>';
+    return '<li><a href="' + esc(fr && g.url_fr ? g.url_fr : g.url) + '" target="_blank" rel="noopener">' + esc(fr && g.name_fr ? g.name_fr : g.name) + '</a>' +
+      '<span>' + esc(fr && g.offers_fr ? g.offers_fr : g.offers) + '</span></li>';
   }).join('');
   const none = document.getElementById('city-guidance-none');
   if (none) {
-    none.textContent = CITIES_WITHOUT_GUIDANCE.join(', ') + ' don’t have a page on invasive plants yet; ' +
-      'their environment or public works department can help. Links checked ' + GUIDANCE_CHECKED + '.';
+    none.textContent = typeof ht === 'function'
+      ? ht('do.none', CITIES_WITHOUT_GUIDANCE.join(', '), ht('do.checked'))
+      : CITIES_WITHOUT_GUIDANCE.join(', ') + ' don’t have a page on invasive plants yet; ' +
+        'their environment or public works department can help. Links checked ' + GUIDANCE_CHECKED + '.';
   }
 })();

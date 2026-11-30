@@ -8,9 +8,12 @@
       "type": "Feature",
       "properties": {
         "name": "Pilot - Eradication of buckthorn",
+        "name_fr": "Projet pilote – Éradication du nerprun",
         "organization": "Ville de Pointe-Claire",
         "year": "2021-2022",
+        "year_fr": "2021-2022",
         "description": "A pilot project to eliminate buckthorn from natural areas in Pointe-Claire parks.",
+        "description_fr": "Un projet pilote pour éliminer le nerprun des milieux naturels des parcs de Pointe-Claire.",
         "species": [
           {
             "common": "Glossy buckthorn",
@@ -22,12 +25,20 @@
           }
         ],
         "project_area": "Terra Cotta Park, Tony-Proudfoot Park, Cedar Park Heights Park, David-W-Beck Park, and the green space between Kings and Queens Avenues",
+        "project_area_fr": "Parc Terra-Cotta, parc Tony-Proudfoot, parc Cedar Park Heights, parc David-W.-Beck et l’espace vert entre les avenues Kings et Queens",
         "actions": [
           "Cutting buckthorn plants.",
           "Treating stumps with a naturally occurring pathogenic fungus to prevent regrowth.",
           "Manually removing and sterilizing stumps, then installing a plastic membrane to block regrowth.",
           "Inspecting the sites annually and manually removing remaining shoots.",
           "Planting a diversity of native trees and plants to restore the area."
+        ],
+        "actions_fr": [
+          "Couper les plants de nerprun.",
+          "Traiter les souches avec un champignon pathogène présent naturellement pour empêcher la repousse.",
+          "Enlever et stériliser les souches à la main, puis installer une membrane de plastique pour bloquer la repousse.",
+          "Inspecter les sites chaque année et arracher à la main les pousses restantes.",
+          "Planter une diversité d’arbres et de plantes indigènes pour restaurer le milieu."
         ],
         "marker_type": "organization",
         "project_url": "https://www.pointe-claire.ca/en/wildlife-flora-and-species/urban-flora/invasive-harmful-species/buckthorn#:~:text=Pilot%20eradication%20project%20in%20Terra%20Cotta%20Park",
@@ -42,14 +53,23 @@
       "type": "Feature",
       "properties": {
         "name": "Phytotechnology station for invasive plant management",
+        "name_fr": "Station de phytotechnologie pour la gestion des plantes envahissantes",
         "organization": "Space for Life",
+        "organization_fr": "Espace pour la vie",
         "year": "2021",
+        "year_fr": "2021",
         "description": "A phytotechnology station uses native plants and floating islands to help limit the establishment of invasive plants.",
+        "description_fr": "Une station de phytotechnologie utilise des plantes indigènes et des îlots flottants pour limiter l’établissement des plantes envahissantes.",
         "species": [],
         "project_area": "Montréal Botanical Garden",
+        "project_area_fr": "Jardin botanique de Montréal",
         "actions": [
           "Established a riparian strip with diverse native plants to compete with invasive plants and filter runoff.",
           "Installed floating plant islands to make it harder for invasive plants that need sunlight to establish."
+        ],
+        "actions_fr": [
+          "Aménagement d’une bande riveraine de plantes indigènes variées pour concurrencer les plantes envahissantes et filtrer le ruissellement.",
+          "Installation d’îlots de plantes flottants pour nuire à l’établissement des plantes envahissantes qui ont besoin de soleil."
         ],
         "marker_type": "site",
         "project_url": "https://aiph.org/green-city-case-studies/montreal-canada-botanical-garden/"
@@ -63,9 +83,12 @@
       "type": "Feature",
       "properties": {
         "name": "Invasive plant control — Parc-nature du Cap-Saint-Jacques",
+        "name_fr": "Lutte contre les plantes envahissantes — Parc-nature du Cap-Saint-Jacques",
         "organization": "Ville de Montréal",
         "year": "Active (updated March, 2026)",
+        "year_fr": "En cours (mise à jour en mars 2026)",
         "description": "The City is controlling invasive alien plants in the Embouchure sector using tarps and annual follow-ups.",
+        "description_fr": "La Ville lutte contre les plantes exotiques envahissantes dans le secteur de l’Embouchure à l’aide de bâches et de suivis annuels.",
         "species": [
           {
             "common": "Periwinkle",
@@ -73,9 +96,14 @@
           }
         ],
         "project_area": "Parc-nature du Cap-Saint-Jacques — Embouchure sector",
+        "project_area_fr": "Parc-nature du Cap-Saint-Jacques — secteur de l’Embouchure",
         "actions": [
           "Tarps are installed over periwinkle colonies.",
           "Annual monitoring maintains the tarps and removes regrowth; tarps are planned to remain for two years."
+        ],
+        "actions_fr": [
+          "Des bâches sont installées sur les colonies de pervenche.",
+          "Un suivi annuel entretient les bâches et élimine la repousse; les bâches doivent rester en place deux ans."
         ],
         "marker_type": "area",
         "project_url": "https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants-94413"
@@ -89,9 +117,12 @@
       "type": "Feature",
       "properties": {
         "name": "Buckthorn control — Parc-nature du Bois-de-Liesse",
+        "name_fr": "Lutte contre le nerprun — Parc-nature du Bois-de-Liesse",
         "organization": "Ville de Montréal",
         "year": "Active (updated March, 2026)",
+        "year_fr": "En cours (mise à jour en mars 2026)",
         "description": "A pilot project in the Champs sector tests a specific cutting technique to control buckthorn.",
+        "description_fr": "Un projet pilote dans le secteur des Champs teste une technique de coupe particulière pour lutter contre le nerprun.",
         "species": [
           {
             "common": "Buckthorn",
@@ -99,8 +130,12 @@
           }
         ],
         "project_area": "Parc-nature du Bois-de-Liesse — Champs sector",
+        "project_area_fr": "Parc-nature du Bois-de-Liesse — secteur des Champs",
         "actions": [
           "Control buckthorn using a specific cutting technique."
+        ],
+        "actions_fr": [
+          "Lutter contre le nerprun à l’aide d’une technique de coupe particulière."
         ],
         "marker_type": "area",
         "project_url": "https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants-94413"
@@ -114,10 +149,13 @@
       "type": "Feature",
       "properties": {
         "name": "Japanese knotweed control — Parc-nature du Bois-de-Saraguay",
+        "name_fr": "Lutte contre la renouée du Japon — Parc-nature du Bois-de-Saraguay",
         "cluster_group": "bois-de-saraguay",
         "organization": "Ville de Montréal",
         "year": "Active (updated March, 2026)",
+        "year_fr": "En cours (mise à jour en mars 2026)",
         "description": "Tarps and annual follow-ups are used to control Japanese knotweed in the Sentier Polo sector.",
+        "description_fr": "Des bâches et des suivis annuels servent à lutter contre la renouée du Japon dans le secteur du sentier Polo.",
         "species": [
           {
             "common": "Japanese knotweed",
@@ -125,9 +163,14 @@
           }
         ],
         "project_area": "Parc-nature du Bois-de-Saraguay — Sentier Polo sector",
+        "project_area_fr": "Parc-nature du Bois-de-Saraguay — secteur du sentier Polo",
         "actions": [
           "Tarps are installed over Japanese knotweed colonies.",
           "Annual monitoring maintains the tarps and controls regrowth; tarps are planned to remain for at least six years."
+        ],
+        "actions_fr": [
+          "Des bâches sont installées sur les colonies de renouée du Japon.",
+          "Un suivi annuel entretient les bâches et contrôle la repousse; les bâches doivent rester en place au moins six ans."
         ],
         "marker_type": "area",
         "project_url": "https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants-94413"
@@ -141,9 +184,12 @@
       "type": "Feature",
       "properties": {
         "name": "Invasive plant control — Parc-nature de la Pointe-aux-Prairies",
+        "name_fr": "Lutte contre les plantes envahissantes — Parc-nature de la Pointe-aux-Prairies",
         "organization": "Ville de Montréal",
         "year": "Active (updated March, 2026)",
+        "year_fr": "En cours (mise à jour en mars 2026)",
         "description": "The City is carrying out invasive plant control in the Bois-de-la-Réparation, River, and Marais sectors.",
+        "description_fr": "La Ville mène des travaux de lutte contre les plantes envahissantes dans les secteurs du Bois-de-la-Réparation, de la Rivière et du Marais.",
         "species": [
           {
             "common": "Garlic mustard",
@@ -163,9 +209,14 @@
           }
         ],
         "project_area": "Bois-de-la-Réparation, River, and Marais sectors",
+        "project_area_fr": "Secteurs du Bois-de-la-Réparation, de la Rivière et du Marais",
         "actions": [
           "Bois-de-la-Réparation: manually remove buckthorn plants, cut and encapsulate large specimens, manually remove garlic mustard from April to June, and bend common reed plants.",
           "River and Marais: install tarps over Japanese knotweed colonies and monitor annually to maintain tarps and control regrowth; tarps are planned to remain for at least six years."
+        ],
+        "actions_fr": [
+          "Bois-de-la-Réparation : arracher à la main les plants de nerprun, couper et encapsuler les gros spécimens, arracher à la main l’alliaire officinale d’avril à juin, et plier les tiges de roseau commun.",
+          "Rivière et Marais : installer des bâches sur les colonies de renouée du Japon et faire un suivi annuel pour entretenir les bâches et contrôler la repousse; les bâches doivent rester en place au moins six ans."
         ],
         "marker_type": "area",
         "project_url": "https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants"
@@ -179,9 +230,12 @@
       "type": "Feature",
       "properties": {
         "name": "Common reed control — Parc Frédéric-Back",
+        "name_fr": "Lutte contre le roseau commun — Parc Frédéric-Back",
         "organization": "Ville de Montréal",
         "year": "Active (updated March, 2026)",
+        "year_fr": "En cours (mise à jour en mars 2026)",
         "description": "The City is controlling common reed in the Boisé and Plaine sectors and restoring treated areas with native plants.",
+        "description_fr": "La Ville lutte contre le roseau commun dans les secteurs du Boisé et de la Plaine et restaure les zones traitées avec des plantes indigènes.",
         "species": [
           {
             "common": "Common reed",
@@ -189,10 +243,16 @@
           }
         ],
         "project_area": "Parc Frédéric-Back — Boisé and Plaine sectors",
+        "project_area_fr": "Parc Frédéric-Back — secteurs du Boisé et de la Plaine",
         "actions": [
           "Install tarps over common reed colonies and inspect them annually.",
           "Maintain tarps and control regrowth around their perimeter for two to three years.",
           "Seed and plant native species in treated areas."
+        ],
+        "actions_fr": [
+          "Installer des bâches sur les colonies de roseau commun et les inspecter chaque année.",
+          "Entretenir les bâches et contrôler la repousse autour de leur périmètre pendant deux à trois ans.",
+          "Semer et planter des espèces indigènes dans les zones traitées."
         ],
         "marker_type": "area",
         "project_url": "https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants-94413"
@@ -206,10 +266,13 @@
       "type": "Feature",
       "properties": {
         "name": "Invasive plant control — Parc du Mont-Royal",
+        "name_fr": "Lutte contre les plantes envahissantes — Parc du Mont-Royal",
         "cluster_group": "mont-royal",
         "organization": "Ville de Montréal",
         "year": "Active (updated March, 2026)",
+        "year_fr": "En cours (mise à jour en mars 2026)",
         "description": "The City is controlling several invasive plants in the Flanc Sud and Sommet sectors.",
+        "description_fr": "La Ville lutte contre plusieurs plantes envahissantes dans les secteurs du Flanc sud et du Sommet.",
         "species": [
           {
             "common": "Common buckthorn",
@@ -229,10 +292,16 @@
           }
         ],
         "project_area": "Parc du Mont-Royal — Flanc Sud and Sommet sectors",
+        "project_area_fr": "Parc du Mont-Royal — secteurs du Flanc sud et du Sommet",
         "actions": [
           "Manually remove buckthorn and alder buckthorn; cut and encapsulate large specimens.",
           "Manually remove young Norway maples and cut large specimens.",
           "Cover Virginia creeper plants with tarps."
+        ],
+        "actions_fr": [
+          "Arracher à la main le nerprun cathartique et le nerprun bourdaine; couper et encapsuler les gros spécimens.",
+          "Arracher à la main les jeunes érables de Norvège et couper les gros spécimens.",
+          "Couvrir de bâches les plants de vigne vierge."
         ],
         "marker_type": "area",
         "project_url": "https://montreal.ca/en/articles/controlling-invasive-alien-plant-species-to-protect-native-plants-94413"
@@ -246,10 +315,13 @@
       "type": "Feature",
       "properties": {
         "name": "Bringing Resilient and Biodiversity-Rich Forests Back — Bois-de-Saraguay",
+        "name_fr": "Ramener des forêts résilientes et riches en biodiversité — Bois-de-Saraguay",
         "cluster_group": "bois-de-saraguay",
         "organization": "Ville de Montréal / Nature-Action Québec / Collège Saint-Laurent / Centre d'étude de la forêt / MELCCFP",
         "year": "Active",
+        "year_fr": "En cours",
         "description": "One of two sites in Montréal's forest-restoration initiative, which addresses buckthorn invasion and restores diverse, resilient forest ecosystems.",
+        "description_fr": "L’un des deux sites de l’initiative de restauration forestière de Montréal, qui s’attaque à l’envahissement par le nerprun et restaure des écosystèmes forestiers diversifiés et résilients.",
         "species": [
           {
             "common": "Glossy buckthorn",
@@ -261,10 +333,16 @@
           }
         ],
         "project_area": "Parc-nature du Bois-de-Saraguay",
+        "project_area_fr": "Parc-nature du Bois-de-Saraguay",
         "actions": [
           "The forest-restoration initiative controlled buckthorn rather than aiming for eradication.",
           "Across the initiative, a forestry mulcher crushed and dislodged stumps and buckthorn root systems; site-specific use is not identified.",
           "Diverse native species were planted to restore forest structure and resilience."
+        ],
+        "actions_fr": [
+          "L’initiative de restauration forestière a visé à contrôler le nerprun plutôt qu’à l’éradiquer.",
+          "Dans l’ensemble de l’initiative, un broyeur forestier a broyé et déraciné les souches et les racines de nerprun; l’usage propre à chaque site n’est pas précisé.",
+          "Des espèces indigènes variées ont été plantées pour restaurer la structure et la résilience de la forêt."
         ],
         "marker_type": "area",
         "project_url": "https://aiph.org/green-city-case-studies/montreal-canada-forests/"
@@ -278,9 +356,12 @@
       "type": "Feature",
       "properties": {
         "name": "Bringing Resilient and Biodiversity-Rich Forests Back — Grand parc de l’Est",
+        "name_fr": "Ramener des forêts résilientes et riches en biodiversité — Grand parc de l’Est",
         "organization": "Ville de Montréal / Nature-Action Québec / Collège Saint-Laurent / Centre d'étude de la forêt / MELCCFP",
         "year": "Active",
+        "year_fr": "En cours",
         "description": "One of two sites in Montréal's forest-restoration initiative, which addresses buckthorn invasion and restores diverse, resilient forest ecosystems.",
+        "description_fr": "L’un des deux sites de l’initiative de restauration forestière de Montréal, qui s’attaque à l’envahissement par le nerprun et restaure des écosystèmes forestiers diversifiés et résilients.",
         "species": [
           {
             "common": "Glossy buckthorn",
@@ -292,10 +373,16 @@
           }
         ],
         "project_area": "Grand parc de l’Est",
+        "project_area_fr": "Grand parc de l’Est",
         "actions": [
           "The forest-restoration initiative controlled buckthorn rather than aiming for eradication.",
           "Across the initiative, a forestry mulcher crushed and dislodged stumps and buckthorn root systems; site-specific use is not identified.",
           "Diverse native species were planted to restore forest structure and resilience."
+        ],
+        "actions_fr": [
+          "L’initiative de restauration forestière a visé à contrôler le nerprun plutôt qu’à l’éradiquer.",
+          "Dans l’ensemble de l’initiative, un broyeur forestier a broyé et déraciné les souches et les racines de nerprun; l’usage propre à chaque site n’est pas précisé.",
+          "Des espèces indigènes variées ont été plantées pour restaurer la structure et la résilience de la forêt."
         ],
         "marker_type": "area",
         "project_url": "https://aiph.org/green-city-case-studies/montreal-canada-forests/"
@@ -309,10 +396,13 @@
       "type": "Feature",
       "properties": {
         "name": "Domaine Saint-Paul forest rehabilitation",
+        "name_fr": "Réhabilitation forestière du Domaine Saint-Paul",
         "cluster_group": "ile-des-soeurs",
         "organization": "Ville de Montréal / Nature-Action Québec",
         "year": "2025–2028",
+        "year_fr": "2025–2028",
         "description": "A forest rehabilitation project following ash-tree removals at Domaine Saint-Paul. The 2025 update reports more than 1,500 buckthorn plants removed and 58% of planned trees and shrubs planted.",
+        "description_fr": "Un projet de réhabilitation forestière après l’abattage de frênes au Domaine Saint-Paul. La mise à jour de 2025 fait état de plus de 1 500 plants de nerprun arrachés et de 58 % des arbres et arbustes prévus plantés.",
         "species": [
           {
             "common": "Buckthorn",
@@ -320,11 +410,18 @@
           }
         ],
         "project_area": "Boisé Saint-Paul, Domaine Saint-Paul, L’Île-des-Sœurs",
+        "project_area_fr": "Boisé Saint-Paul, Domaine Saint-Paul, L’Île-des-Sœurs",
         "actions": [
           "Remove invasive buckthorn plants as part of forest rehabilitation.",
           "Plant trees and shrubs to restore the site; the 2025 update reported 58% of planned planting complete.",
           "Carry out habitat improvements, including wildlife structures, and renovate boardwalks.",
           "The related forestry intervention removed dead or declining ash trees near trails and infrastructure during winter 2024–2025."
+        ],
+        "actions_fr": [
+          "Arracher les plants de nerprun envahissant dans le cadre de la réhabilitation forestière.",
+          "Planter des arbres et des arbustes pour restaurer le site; la mise à jour de 2025 indique que 58 % des plantations prévues sont faites.",
+          "Améliorer les habitats, notamment avec des structures fauniques, et rénover les trottoirs de bois.",
+          "L’intervention forestière connexe a retiré, à l’hiver 2024-2025, des frênes morts ou en déclin près des sentiers et des infrastructures."
         ],
         "marker_type": "area",
         "project_url": "https://montreal.ca/articles/intervention-forestiere-dans-le-boise-saint-paul-74943",
@@ -339,10 +436,14 @@
       "type": "Feature",
       "properties": {
         "name": "Phragmites removal at Lac des Battures",
+        "name_fr": "Arrachage du roseau commun au lac des Battures",
         "cluster_group": "ile-des-soeurs",
         "organization": "L’Île des fleurs / Nature-Action Québec / Borough of Verdun",
+        "organization_fr": "L’Île des fleurs / Nature-Action Québec / Arrondissement de Verdun",
         "year": "2024-present",
+        "year_fr": "2024 à aujourd’hui",
         "description": "A volunteer phragmites-removal activity supporting shoreline biodiversity zones established by Nature-Action Québec. The activity also helped maintain trees and shrubs planted in fall 2024.",
+        "description_fr": "Une activité bénévole d’arrachage du roseau commun en appui aux zones de biodiversité riveraines aménagées par Nature-Action Québec. L’activité a aussi permis d’entretenir les arbres et arbustes plantés à l’automne 2024.",
         "species": [
           {
             "common": "Common reed",
@@ -350,9 +451,14 @@
           }
         ],
         "project_area": "Lac des Battures shoreline, L’Île-des-Sœurs",
+        "project_area_fr": "Rive du lac des Battures, L’Île-des-Sœurs",
         "actions": [
           "Manually remove invasive phragmites, then bag and carry away the removed plant material.",
           "Maintain trees and shrubs planted along the lakeshore in fall 2024."
+        ],
+        "actions_fr": [
+          "Arracher à la main le roseau commun envahissant, puis ensacher et emporter les plantes retirées.",
+          "Entretenir les arbres et arbustes plantés en bordure du lac à l’automne 2024."
         ],
         "marker_type": "area",
         "project_url": "https://www.idssocial.ca/en/events/403e9b51-20ae-4655-8607-0828a50596d6"
@@ -366,9 +472,12 @@
       "type": "Feature",
       "properties": {
         "name": "Asian knotweed control - Ile Haynes",
+        "name_fr": "Travaux de contrôle des renouées asiatiques – Île Haynes",
         "organization": "Comité ZIP Jacques-Cartier / Ville de Montréal",
         "year": "2024-2029",
+        "year_fr": "2024-2029",
         "description": "A multi-year project to control invasive knotweeds and restore natural areas in the Ile Haynes sector.",
+        "description_fr": "Un projet pluriannuel pour contrôler les renouées envahissantes et restaurer les milieux naturels du secteur de l’île Haynes.",
         "species": [
           {
             "common": "Japanese knotweed",
@@ -380,10 +489,16 @@
           }
         ],
         "project_area": "Ile Haynes, Riviere-des-Prairies - Pointe-aux-Trembles",
+        "project_area_fr": "Île Haynes, Rivière-des-Prairies–Pointe-aux-Trembles",
         "actions": [
           "Cut knotweed above ground and remove roots and rhizomes.",
           "Cover treated ground with a tarp to limit regrowth.",
           "Monitor the sites for three years and plant native species during the final project phases."
+        ],
+        "actions_fr": [
+          "Couper la renouée au-dessus du sol et retirer les racines et les rhizomes.",
+          "Couvrir le sol traité d’une bâche pour limiter la repousse.",
+          "Faire le suivi des sites pendant trois ans et planter des espèces indigènes lors des dernières phases du projet."
         ],
         "marker_type": "area",
         "project_url": "https://www.zipjc.org/fr/projets-actuels/travaux-de-controle-de-renouees-asiatiques-dans-le-secteur-de-lile-haynes"
@@ -397,9 +512,13 @@
       "type": "Feature",
       "properties": {
         "name": "Woodland Guardians - Volunteer Thursdays",
+        "name_fr": "Gardiens des boisés – Jeudis bénévoles",
         "organization": "Comite de surveillance Louis-Riel (CSLR)",
+        "organization_fr": "Comité de surveillance Louis-Riel (CSLR)",
         "year": "2026",
+        "year_fr": "2026",
         "description": "Weekly volunteer activities supporting biodiversity in a Mercier-Ouest woodland, including invasive-plant removal, trail maintenance, planting, and site cleanups.",
+        "description_fr": "Des activités bénévoles hebdomadaires en appui à la biodiversité d’un boisé de Mercier-Ouest, dont l’arrachage de plantes envahissantes, l’entretien des sentiers, la plantation et le nettoyage du site.",
         "species": [
           {
             "common": "Garlic mustard",
@@ -419,9 +538,14 @@
           }
         ],
         "project_area": "Mercier-Ouest, Montreal",
+        "project_area_fr": "Mercier-Ouest, Montréal",
         "actions": [
           "Remove invasive plants, including buckthorn, vine, garlic mustard, and Anthriscus.",
           "Maintain trails, prune trees and shrubs, clean the site, and plant perennials and shrubs as needed."
+        ],
+        "actions_fr": [
+          "Arracher des plantes envahissantes, dont le nerprun, des plantes grimpantes, l’alliaire officinale et l’anthrisque.",
+          "Entretenir les sentiers, tailler les arbres et arbustes, nettoyer le site et planter des vivaces et des arbustes au besoin."
         ],
         "marker_type": "area",
         "project_url": "https://volonterre.quebec/en/get-involved/jeudi-benevole/"
@@ -435,15 +559,23 @@
       "type": "Feature",
       "properties": {
         "name": "Invasive species control - Mount Royal volunteer activities",
+        "name_fr": "Contrôle des espèces envahissantes – Activités bénévoles au mont Royal",
         "cluster_group": "mont-royal",
         "organization": "Les Amis de la Montagne",
         "year": "2026",
+        "year_fr": "2026",
         "description": "Volunteer activities supervised by the conservation team to control invasive plants and improve ecological balance in targeted areas on Mount Royal.",
+        "description_fr": "Des activités bénévoles encadrées par l’équipe de conservation pour lutter contre les plantes envahissantes et améliorer l’équilibre écologique de secteurs ciblés du mont Royal.",
         "species": [],
         "project_area": "Mount Royal",
+        "project_area_fr": "Mont Royal",
         "actions": [
           "Participate in supervised invasive-plant control activities.",
           "The target species and meeting point are confirmed before each activity."
+        ],
+        "actions_fr": [
+          "Participer à des activités encadrées de lutte contre les plantes envahissantes.",
+          "Les espèces visées et le point de rencontre sont confirmés avant chaque activité."
         ],
         "marker_type": "organization",
         "project_url": "https://volonterre.quebec/en/get-involved/controle-despeces-envahissantes/"
@@ -457,14 +589,23 @@
       "type": "Feature",
       "properties": {
         "name": "Green Line - invasive species information service",
+        "name_fr": "Ligne verte – Service d’information sur les espèces envahissantes",
         "organization": "City of Dollard-des-Ormeaux",
+        "organization_fr": "Ville de Dollard-des-Ormeaux",
         "year": "Seasonal (Apr. - Oct.)",
+        "year_fr": "Saisonnier (avril à octobre)",
         "description": "A free seasonal service offering assistance with questions about invasive alien species and help identifying them.",
+        "description_fr": "Un service saisonnier gratuit qui répond aux questions sur les espèces exotiques envahissantes et aide à les identifier.",
         "species": [],
         "project_area": "Service location: DDO Public Works building, 100 Rue Glenmore, Dollard-des-Ormeaux",
+        "project_area_fr": "Lieu du service : édifice des Travaux publics de DDO, 100, rue Glenmore, Dollard-des-Ormeaux",
         "actions": [
           "Provide information and assistance identifying invasive alien species.",
           "Contact the Green Line at 514-684-3114 or LigneVerte@DDO.qc.ca."
+        ],
+        "actions_fr": [
+          "Fournir de l’information et de l’aide pour identifier les espèces exotiques envahissantes.",
+          "Joindre la Ligne verte au 514 684-3114 ou à LigneVerte@DDO.qc.ca."
         ],
         "marker_type": "organization",
         "project_url": "https://ville.ddo.qc.ca/en/live/environment/green-line/invasive-alien-species/",
@@ -479,9 +620,12 @@
       "type": "Feature",
       "properties": {
         "name": "Bateliers and de la Merci parks - invasive plant removal",
+        "name_fr": "Parcs des Bateliers et de la Merci – Arrachage de plantes envahissantes",
         "organization": "Comité écologique du grand Montréal (CEGM)",
         "year": "2016-2017 (maintenance planned to 2021)",
+        "year_fr": "2016-2017 (entretien prévu jusqu’en 2021)",
         "description": "A borough contract to restore the wooded areas of two riverside parks: removing invasive plants, planting native trees and shrubs, and working toward protected-area status for Bateliers Park.",
+        "description_fr": "Un contrat de l’arrondissement pour restaurer les boisés de deux parcs riverains : arracher les plantes envahissantes, planter des arbres et arbustes indigènes et viser le statut d’aire protégée pour le parc des Bateliers.",
         "species": [
           {
             "common": "Common buckthorn",
@@ -502,11 +646,18 @@
           }
         ],
         "project_area": "Parc des Bateliers and Parc de la Merci, Ahuntsic-Cartierville, Montreal",
+        "project_area_fr": "Parc des Bateliers et parc de la Merci, Ahuntsic-Cartierville, Montréal",
         "actions": [
           "Removing invasive plants (about 90,000 stems over almost two hectares in 2016).",
           "Planting native species (nearly 185 trees and over 500 shrubs in 2016).",
           "Adding interpretive panels, bird nesting boxes and feeders, and bat roosts.",
           "Maintaining the sites over five years, with Bateliers Park to become a protected area."
+        ],
+        "actions_fr": [
+          "Arracher les plantes envahissantes (environ 90 000 tiges sur près de deux hectares en 2016).",
+          "Planter des espèces indigènes (près de 185 arbres et plus de 500 arbustes en 2016).",
+          "Ajouter des panneaux d’interprétation, des nichoirs et mangeoires pour oiseaux et des abris pour chauves-souris.",
+          "Entretenir les sites pendant cinq ans, le parc des Bateliers devant devenir une aire protégée."
         ],
         "marker_type": "area",
         "project_url": "https://journaldesvoisins.com/en/cegm-sactive-deuxieme-annee-consecutive/",

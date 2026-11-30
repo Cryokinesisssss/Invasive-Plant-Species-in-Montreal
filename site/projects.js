@@ -5,6 +5,83 @@
 // reader suggestions (site/remember.js). Each project's borough
 // or city comes from its point (Turf point-in-polygon).
 // ============================================================
+// ============================================================
+// LANGUAGE — this page's text in French and English (site/lang.js picks
+// the language: French by default, same saved choice as the map).
+// Species names in French come from species-data.js (common_fr).
+// Project names, descriptions and sites are source data and stay as written.
+// ============================================================
+const PROJECTS_TEXT = {
+  fr: {
+    'page.title': 'Projets et initiatives — Plantes envahissantes à Montréal',
+    'nav.brand': 'Plantes envahissantes à Montréal', 'nav.home': 'Accueil', 'nav.map': 'Carte',
+    'nav.catalog': 'Catalogue des espèces', 'nav.projects': 'Projets', 'nav.about': 'À propos', 'nav.lang': 'Langue',
+    'head.title': 'Projets et initiatives',
+    'head.lede': 'Actions locales contre les plantes envahissantes dans la région de Montréal, menées par la Ville, les arrondissements et des organismes locaux. Liste non exhaustive.',
+    'head.learn': 'En savoir plus',
+    'f.aria': 'Filtrer les projets', 'f.search': 'Rechercher un projet…',
+    'f.place': 'Arrondissement / ville', 'f.placeAria': 'Arrondissement ou ville', 'f.allPlaces': 'Tous les secteurs',
+    'f.species': 'Espèces', 'f.allSpecies': 'Toutes les espèces',
+    'f.status': 'Statut', 'f.all': 'Tous', 'f.ongoing': 'En cours', 'f.past': 'Terminés',
+    'f.reset': 'Réinitialiser',
+    'footer': 'Projets vérifiés à la main à partir de leurs sources; les suggestions des lecteurs apparaissent après vérification. ' +
+      'Vous en connaissez un? Utilisez « Suggérer un projet » sur la <a href="../map.html">carte</a>.',
+    'marker.site': 'Site du projet', 'marker.area': 'Secteur du projet (approximatif)', 'marker.organization': 'Adresse de l’organisme',
+    'place.Arrondissement': 'Arrondissement', 'place.Ville liée': 'Ville', 'place.outside': 'Hors de l’agglomération',
+    'card.untitled': 'Projet sans titre', 'card.ongoing': 'En cours', 'card.past': 'Terminé',
+    'card.community': 'Projet communautaire', 'card.species': 'Espèces visées', 'card.notSpecified': 'Non précisé',
+    'card.speciesNotSpecified': '(espèce non précisée)', 'card.more': 'Sites du projet et travaux de restauration',
+    'card.sites': 'Sites :', 'card.work': 'Travaux :', 'card.marker': 'Repère :',
+    'card.reader': 'Suggéré par un lecteur et vérifié', 'card.map': 'Voir sur la carte',
+    'card.details': 'Détails du projet ↗', 'card.update': 'Mise à jour du projet ↗',
+    'count.all': function (n) { return n + ' projets'; },
+    'count.some': function (n, total) { return n + ' sur ' + total + ' projets'; },
+    'list.empty': 'Aucun projet ne correspond à ces filtres.', 'list.loading': 'Chargement des projets…',
+    'list.error': 'Impossible de charger les projets. Réessayez plus tard.'
+  },
+  en: {
+    'page.title': 'Projects & initiatives — Invasive Plant Species in Montreal',
+    'nav.brand': 'Invasive Plant Species in Montreal', 'nav.home': 'Home', 'nav.map': 'Map',
+    'nav.catalog': 'Species Catalog', 'nav.projects': 'Projects', 'nav.about': 'About', 'nav.lang': 'Language',
+    'head.title': 'Projects & initiatives',
+    'head.lede': 'Local work to control invasive plants in the Montréal area, by the city, boroughs and local organizations. Not a complete list.',
+    'head.learn': 'Learn more',
+    'f.aria': 'Filter projects', 'f.search': 'Search projects…',
+    'f.place': 'Borough / City', 'f.placeAria': 'Borough or city', 'f.allPlaces': 'All places',
+    'f.species': 'Species', 'f.allSpecies': 'All species',
+    'f.status': 'Status', 'f.all': 'All', 'f.ongoing': 'Ongoing', 'f.past': 'Past',
+    'f.reset': 'Reset',
+    'footer': 'Projects checked by hand from their sources; reader suggestions appear after review. ' +
+      'Know of one? Use “Suggest a project” on the <a href="../map.html">map</a>.',
+    'marker.site': 'Project site', 'marker.area': 'Project area (approximate)', 'marker.organization': 'Organization address',
+    'place.Arrondissement': 'Borough', 'place.Ville liée': 'City', 'place.outside': 'Outside the agglomeration',
+    'card.untitled': 'Untitled project', 'card.ongoing': 'Ongoing', 'card.past': 'Past',
+    'card.community': 'Community project', 'card.species': 'Associated species', 'card.notSpecified': 'Not specified',
+    'card.speciesNotSpecified': '(species not specified)', 'card.more': 'Project sites and restoration work',
+    'card.sites': 'Sites:', 'card.work': 'Work:', 'card.marker': 'Marker:',
+    'card.reader': 'Suggested by a reader and reviewed', 'card.map': 'Show on map',
+    'card.details': 'Original project details ↗', 'card.update': 'Project update ↗',
+    'count.all': function (n) { return n + ' projects'; },
+    'count.some': function (n, total) { return n + ' of ' + total + ' projects'; },
+    'list.empty': 'No projects match these filters.', 'list.loading': 'Loading projects…',
+    'list.error': 'Could not load the projects. Please try again later.'
+  }
+};
+function pjt(key) { return pt.apply(null, [PROJECTS_TEXT].concat(Array.prototype.slice.call(arguments))); }
+applyPageText(PROJECTS_TEXT);
+// French species names by Latin name (from species-data.js)
+const FR_NAME_BY_SCI = {};
+if (typeof SPECIES !== 'undefined') SPECIES.forEach(function (s) {
+  if (s.common_fr) FR_NAME_BY_SCI[String(s.sci).toLowerCase().split(' ').slice(0, 2).join(' ')] = s.common_fr;
+});
+function projectSpeciesName(s) {
+  if (PAGE_LANG === 'fr' && s && s.scientific) {
+    const fr = FR_NAME_BY_SCI[String(s.scientific).toLowerCase().split(' ').slice(0, 2).join(' ')];
+    if (fr) return fr;
+  }
+  return s ? s.common : '';
+}
+
 (function () {
   const listEl = document.getElementById('pj-list');
   const countEl = document.getElementById('pj-count');
@@ -14,9 +91,9 @@
   const statusEl = document.getElementById('pj-status');
 
   const MARKER_LABEL = {
-    site: 'Project site',
-    area: 'Project area (approximate)',
-    organization: 'Organization address'
+    site: pjt('marker.site'),
+    area: pjt('marker.area'),
+    organization: pjt('marker.organization')
   };
   const TYPE_LABEL = { 'Arrondissement': 'Borough', 'Ville liée': 'City' };
   const NAME_EN = { 'Montréal': 'Montreal', 'Montréal-Est': 'Montreal East', 'Montréal-Ouest': 'Montreal West', 'Mont-Royal': 'Mount Royal' };
@@ -54,9 +131,10 @@
     if (!boundaries || !window.turf || !g || g.type !== 'Point') return null;
     const pt = turf.point(g.coordinates);
     const b = boundaries.features.find(function (f) { return turf.booleanPointInPolygon(pt, f); });
-    if (!b) return { name: 'Outside the agglomeration', type: '' };
+    if (!b) return { name: pjt('place.outside'), type: '' };
     const nom = (b.properties.NOM || '').trim();
-    return { name: NAME_EN[nom] || nom, type: TYPE_LABEL[(b.properties.TYPE || '').trim()] || '' };
+    // French: official French names; English: the usual English ones
+    return { name: PAGE_LANG === 'fr' ? nom : (NAME_EN[nom] || nom), type: (b.properties.TYPE || '').trim() ? pjt('place.' + (b.properties.TYPE || '').trim()) : '' };
   }
 
   function speciesKey(s) {
@@ -94,7 +172,7 @@
       ((f.properties && f.properties.species) || []).forEach(function (s) {
         const key = speciesKey(s);
         if (!key || species.has(key)) return;
-        species.set(key, s.unspecified ? s.common + ' (species not specified)' : s.common);
+        species.set(key, s.unspecified ? s.common + ' ' + pjt('card.speciesNotSpecified') : projectSpeciesName(s));
       });
     });
     speciesEl.length = 1;
@@ -108,14 +186,15 @@
 
   // ---------- one card ----------
   function cardHtml(f) {
-    const p = f.properties || {};
-    const status = statusOf(p.year);
+    const p0 = f.properties || {};
+    const status = statusOf(p0.year);                 // worked out from the English year text
+    const p = localizedProject(p0, PAGE_LANG);         // French fields when in French
     let html = '<article class="project-card">';
-    html += '<div class="project-card-head"><h2>' + escapeHtml(p.name || 'Untitled project') + '</h2>' +
-      (status ? '<span class="project-status project-status-' + status + '">' + (status === 'ongoing' ? 'Ongoing' : 'Past') + '</span>' : '') +
+    html += '<div class="project-card-head"><h2>' + escapeHtml(p.name || pjt('card.untitled')) + '</h2>' +
+      (status ? '<span class="project-status project-status-' + status + '">' + (status === 'ongoing' ? pjt('card.ongoing') : pjt('card.past')) + '</span>' : '') +
       '</div>';
     html += '<div class="project-card-meta">' +
-      escapeHtml(p.organization || 'Community project') + (p.year ? ' · ' + escapeHtml(p.year) : '') + '</div>';
+      escapeHtml(p.organization || pjt('card.community')) + (p.year ? ' · ' + escapeHtml(p.year) : '') + '</div>';
     if (f._place) {
       html += '<div class="project-card-place">' + escapeHtml(f._place.name) +
         (f._place.type ? ' <span>(' + escapeHtml(f._place.type) + ')</span>' : '') + '</div>';
@@ -123,21 +202,21 @@
     if (p.description) html += '<p class="project-card-desc">' + escapeHtml(p.description) + '</p>';
 
     const species = Array.isArray(p.species) ? p.species : [];
-    html += '<div class="project-species"><strong>Associated species</strong>';
+    html += '<div class="project-species"><strong>' + pjt('card.species') + '</strong>';
     if (!species.length) {
-      html += '<div class="project-species-none">Not specified</div>';
+      html += '<div class="project-species-none">' + pjt('card.notSpecified') + '</div>';
     } else {
       html += '<ul>';
       species.forEach(function (s) {
         if (!s || !s.common) return;
         if (s.unspecified) {
-          html += '<li class="project-species-other">' + escapeHtml(s.common) + ' <em>(species not specified)</em></li>';
+          html += '<li class="project-species-other">' + escapeHtml(s.common) + ' <em>' + pjt('card.speciesNotSpecified') + '</em></li>';
         } else if (s.in_catalog === false || !s.scientific) {
-          html += '<li class="project-species-other">' + escapeHtml(s.common) +
+          html += '<li class="project-species-other">' + escapeHtml(projectSpeciesName(s)) +
             (s.scientific ? ' <em>(' + escapeHtml(s.scientific) + ')</em>' : '') + '</li>';
         } else {
           html += '<li><a class="project-species-link" href="species.html?species=' + encodeURIComponent(s.scientific) + '">' +
-            escapeHtml(s.common) + ' <em>(' + escapeHtml(s.scientific) + ')</em></a></li>';
+            escapeHtml(projectSpeciesName(s)) + ' <em>(' + escapeHtml(s.scientific) + ')</em></a></li>';
         }
       });
       html += '</ul>';
@@ -146,28 +225,28 @@
 
     const actions = Array.isArray(p.actions) ? p.actions : [];
     if (p.project_area || actions.length) {
-      html += '<details class="project-more"><summary>Project sites and restoration work</summary>';
-      if (p.project_area) html += '<div class="project-detail"><strong>Sites:</strong> ' + escapeHtml(p.project_area) + '</div>';
+      html += '<details class="project-more"><summary>' + pjt('card.more') + '</summary>';
+      if (p.project_area) html += '<div class="project-detail"><strong>' + pjt('card.sites') + '</strong> ' + escapeHtml(p.project_area) + '</div>';
       if (actions.length) {
-        html += '<div class="project-detail"><strong>Work:</strong><ul>' +
+        html += '<div class="project-detail"><strong>' + pjt('card.work') + '</strong><ul>' +
           actions.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') + '</ul></div>';
       }
       html += '</details>';
     }
     if (MARKER_LABEL[p.marker_type]) {
-      html += '<div class="project-location-note"><strong>Marker:</strong> ' + MARKER_LABEL[p.marker_type] + '</div>';
+      html += '<div class="project-location-note"><strong>' + pjt('card.marker') + '</strong> ' + MARKER_LABEL[p.marker_type] + '</div>';
     }
-    if (p.reader_submitted) html += '<div class="project-reader-note">Suggested by a reader and reviewed</div>';
+    if (p.reader_submitted) html += '<div class="project-reader-note">' + pjt('card.reader') + '</div>';
 
     html += '<div class="project-card-links">';
     if (f.geometry && f.geometry.type === 'Point') {
-      html += '<a class="species-map-btn" href="../map.html?project=' + encodeURIComponent(p.name || '') + '">Show on map</a>';
+      html += '<a class="species-map-btn" href="../map.html?project=' + encodeURIComponent(p0.name || '') + '">' + pjt('card.map') + '</a>';
     }
     if (isWebLink(p.project_url)) {
-      html += '<a class="pp-link" href="' + escapeAttr(p.project_url) + '" target="_blank" rel="noopener noreferrer">Original project details ↗</a>';
+      html += '<a class="pp-link" href="' + escapeAttr(p.project_url) + '" target="_blank" rel="noopener noreferrer">' + pjt('card.details') + '</a>';
     }
     if (isWebLink(p.source_url)) {
-      html += '<a class="pp-link" href="' + escapeAttr(p.source_url) + '" target="_blank" rel="noopener noreferrer">Project update ↗</a>';
+      html += '<a class="pp-link" href="' + escapeAttr(p.source_url) + '" target="_blank" rel="noopener noreferrer">' + pjt('card.update') + '</a>';
     }
     html += '</div></article>';
     return html;
@@ -188,7 +267,8 @@
       if (status && statusOf(p.year) !== status) return false;
       if (q) {
         const text = [p.name, p.organization, p.description, p.project_area,
-          f._place && f._place.name].concat((p.species || []).map(function (s) { return s && (s.common + ' ' + (s.scientific || '')); }))
+          p.name_fr, p.organization_fr, p.description_fr, p.project_area_fr,
+          f._place && f._place.name].concat((p.species || []).map(function (s) { return s && (s.common + ' ' + projectSpeciesName(s) + ' ' + (s.scientific || '')); }))
           .join(' ').toLowerCase();
         if (text.indexOf(q) === -1) return false;
       }
@@ -201,11 +281,11 @@
     });
 
     countEl.textContent = shown.length === all.length
-      ? all.length + ' projects'
-      : shown.length + ' of ' + all.length + ' projects';
+      ? pjt('count.all', all.length)
+      : pjt('count.some', shown.length, all.length);
     listEl.innerHTML = shown.length
       ? shown.map(cardHtml).join('')
-      : '<p class="projects-empty">No projects match these filters.</p>';
+      : '<p class="projects-empty">' + pjt('list.empty') + '</p>';
   }
 
   [boroughEl, speciesEl, statusEl].forEach(function (el) { el.addEventListener('change', render); });
@@ -218,7 +298,7 @@
   function refresh() { fillOptions(); render(); }
 
   // ---------- load ----------
-  listEl.innerHTML = '<p class="projects-empty">Loading projects…</p>';
+  listEl.innerHTML = '<p class="projects-empty">' + pjt('list.loading') + '</p>';
   Promise.all([
     fetch('../data/projects.geojson').then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' loading projects.geojson');
@@ -233,7 +313,7 @@
     refresh();
   }).catch(function (err) {
     console.error(err);
-    listEl.innerHTML = '<p class="projects-empty">Could not load the projects. Please try again later.</p>';
+    listEl.innerHTML = '<p class="projects-empty">' + pjt('list.error') + '</p>';
   });
 
   if (window.ReaderProjects) {

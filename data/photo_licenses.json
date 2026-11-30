@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-11-29T15:36:52.486405+00:00",
+  "checked_at": "2026-11-30T19:17:24.150073+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -20552,6 +20552,13 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/276674351/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) medea_, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "160177290": {
+      "photo_id": "276777838",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/276777838/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) D. Marullo-Masson, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "160177709": {
@@ -60060,6 +60067,13 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768317486/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) kelly3006, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "417586450": {
+      "photo_id": "769241848",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/769241848/medium.jpg",
+      "license_code": "cc-by",
+      "attribution": "(c) Patrice Dupont, some rights reserved (CC BY)",
       "verified": true
     },
     "417659718": {

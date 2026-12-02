@@ -40,6 +40,24 @@ const CITY_GUIDANCE = {
     offers: 'Pages on buckthorn, wild parsnip, ragweed and poison ivy',
     offers_fr: 'Pages sur le nerprun, le panais sauvage, l’herbe à poux et l’herbe à la puce'
   },
+  'Dollard-des-Ormeaux': {
+    url: 'https://ville.ddo.qc.ca/en/live/environment/green-line/invasive-alien-species/',
+    url_fr: 'https://ville.ddo.qc.ca/vivre/environnement/les-especes-exotiques-envahissantes/',
+    offers: 'Green Line: free advice from an eco-technician (April to October) on buckthorn, Japanese knotweed and other invasives',
+    offers_fr: 'Ligne verte : conseils gratuits d’un écotechnicien (d’avril à octobre) sur le nerprun, la renouée du Japon et d’autres envahissantes'
+  },
+  'Kirkland': {
+    // English only: the French version of this page couldn't be confirmed
+    url: 'https://www.ville.kirkland.qc.ca/sustainable-development-/the-undesirable',
+    offers: '"The undesirable" section: giant hogweed, alongside other pests (emerald ash borer, ragweed…)',
+    offers_fr: 'Section « The undesirable » (en anglais) : la berce du Caucase, parmi d’autres nuisibles (agrile du frêne, herbe à poux…)'
+  },
+  'Westmount': {
+    // English only: the French version of this page couldn't be confirmed
+    url: 'https://westmount.org/en/services/municipal-services/parks-and-public-trees#invasive-plants',
+    offers: 'Invasive Plants section: preventing their spread, controlling Japanese knotweed, disposal',
+    offers_fr: 'Section « Invasive Plants » (en anglais) : prévenir la propagation, lutter contre la renouée du Japon, élimination'
+  },
   "Baie-D'Urfé": {
     url: 'https://www.baie-durfe.qc.ca/en/our-departments/page/invasive-species',
     url_fr: 'https://www.baie-durfe.qc.ca/fr/nos-departements/page/especes-exotiques-envahissantes',
@@ -50,9 +68,9 @@ const CITY_GUIDANCE = {
 
 // Linked cities with no dedicated page (checked November 2026)
 const CITIES_WITHOUT_GUIDANCE = [
-  'Beaconsfield', 'Dollard-des-Ormeaux', 'Hampstead', 'Kirkland', "L'Île-Dorval",
+  'Beaconsfield', 'Hampstead', "L'Île-Dorval",
   'Mont-Royal', 'Montréal-Est', 'Montréal-Ouest', 'Sainte-Anne-de-Bellevue',
-  'Senneville', 'Westmount'
+  'Senneville'
 ];
 
 const QUEBEC_GUIDANCE = {

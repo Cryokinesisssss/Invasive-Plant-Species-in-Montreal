@@ -1,138 +1,276 @@
-# Invasive-Plant-Species-in-Montreal
-Mapping invasive plant species observations in Montreal boroughs and cities using risk tiers according to Ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Faune et des Parcs (Québec).
+# Invasive Plants in Montréal · Plantes envahissantes à Montréal
 
-# Invasive species observations — Montréal
+A bilingual (French first, English) web map of invasive plant observations on
+the island of Montréal. Each observation is coloured by the risk level that
+Québec's environment ministry (MELCCFP) gives the species.
 
-## The five sentences
-1. This project maps research-grade iNaturalist observations of invasive
-   plant species in Montréal, classified by the risk tier assigned by
-   Québec's Ministère de l'Environnement.
-2. It is for nature enthusiasts, students, and researchers who are interested in Montreal's invasive fauna
-   and want to know what is growing there and how serious it is.
-3. On this map you can filter observations by risk tier, species, borough,
-   year, Québec presence, Québec priority status, location precision, and
-   photo availability, and click a borough to see which species were recorded there.
-4. The data comes from iNaturalist, the Québec
-   invasive-species list (REFEE), the Sentinelle dataset (CC-BY 4.0), and
-   Ville de Montréal administrative boundaries.
-5. iNaturalist observations and photo-license metadata are scheduled for
-   daily refresh; other reference datasets are updated manually.
+**Live site:** https://cryokinesisssss.github.io/Invasive-Plant-Species-in-Montreal/
 
-## Core action
-"Nature enthusiasts, students, and researchers in Montréal can filter iNaturalist observations by
-risk tier and borough to see which invasive species are recorded where."
+| Page | File | What it shows |
+| --- | --- | --- |
+| Home | [`index.html`](index.html) | What the map is for, risk levels, what you can do, limitations, sources |
+| Map | [`map.html`](map.html) | Observations, borough summaries, trends, projects, "near me", CSV download |
+| Species catalog | [`site/species.html`](site/species.html) | Photo, description and classification for each species |
+| Projects | [`site/projects.html`](site/projects.html) | Every mapped project and approved reader suggestion |
 
-## Data sources and licences
-- iNaturalist observations — iNaturalist / user — observation license shown per record — Accessed October 19, 2026
-  https://www.inaturalist.org/
-  Photo licenses are looked up separately through the iNaturalist API; photos
-  are shown only when their own license permits reuse and required attribution is available.
-- Liste des espèces exotiques envahissantes (MELCCFP) —
-https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes-animales/liste-especes#note3
-- Sentinelle — Espèces exotiques envahissantes — MINISTÈRE DE L’ENVIRONNEMENT, DE LA LUTTE CONTRE LES CHANGEMENTS CLIMATIQUES, DE LA FAUNE ET DES PARCS — CC-BY 4.0 — Accessed October 20, 2026
-https://www.donneesquebec.ca/recherche/dataset/especes-exotiques-envahissantes
-      - LAB 5: The Sentinelle records were reprojected from EPSG:32198 to WGS 84 (EPSG:4326), filtered to Montréal’s administrative region, and matched to the project’s invasive-species list to assign high, moderate, or low risk classifications. 
-         - Red = High risk; Orange = Moderate risk; Yellow = Low risk; Grey = Unclassified
-- Limites administratives de l'agglomération de Montréal — CC-BY 4.0 —
-  https://www.app.geo.ca/en-ca/map-browser/record/9797a946-9da8-41ec-8815-f6b276dec7e9
+---
 
-## How to run
-1. Open the project folder in VS Code.
-2. Right-click `index.html` (the home page), Open with Live Server
-   (**rooted at the project folder**, so `data/` resolves). The map itself
-   is `map.html`; the species catalog is `site/species.html`.
-3. Run `notebooks/ChecksPassed.ipynb` top-to-bottom to regenerate
-   `data/places.geojson`; observations outside the Montréal borough/city
-   boundaries are excluded, and the final check cell verifies the result.
-   To refresh from iNaturalist first, run `python scripts/update_observations.py`,
-   then run `python scripts/run_data_pipeline.py`. The refresh makes two
-   iNaturalist queries: research-grade records with positional accuracy under
-   100 m, and records with no accuracy recorded. The second group is hidden on
-   the map unless "Include records with unknown accuracy" is turned on.
-   Records whose coordinates iNaturalist obscures are always excluded. Both commands need internet
-   access; the full refresh may take a few minutes.
-   The map excludes observations whose observation license is blank or
-   All Rights Reserved; the source GeoJSON and CSV remain unchanged by that
-   display filter.
-4. GitHub Actions is configured to refresh and publish changed map data daily
-   at 06:17 UTC. It can also be started manually from the repository's Actions tab.
-   The workflow becomes active after these changes are committed and pushed to GitHub.
-   The map's upper-right status badge displays the last successful observation refresh.
-   It also reports how many newly qualifying observation IDs were added compared
-   with the CSV from the previous refresh; this is not necessarily the number
-   observed during that calendar day.
-   Organization project source links are reviewed manually; update the
-   `sources_last_checked` date in `data/projects.geojson` when reviewing them.
+## 1. Purpose
 
-## Adding projects to the map
-- Every project is also listed on the projects page (`site/projects.html`),
-  with filters for borough or city, species and ongoing / past. It reads the
-  same `projects.geojson` and approved reader suggestions, so there is nothing
-  extra to update. "Show on map" opens `map.html?project=<project name>`.
-- Add each project as a GeoJSON `Feature` in `data/projects.geojson`.
-- Store point coordinates in GeoJSON order: `[longitude, latitude]`.
-- Use the `Projects` checkbox to show or hide all project points.
-- Include the organization and project area. Use `project_url` for the
-  original project details and `source_url` for a later project update or
-  additional information.
-- Set `marker_type` to say what the pin stands for. The popup shows a fixed
-  label for each:
-  - `site`: "Project site", the marker is where the work happens.
-  - `area`: "Project area (approximate)", somewhere in the project area.
-  - `organization`: "Organization address", an office or meeting point.
-- Add related species in the `species` array using their catalog common and
-  scientific names. The species catalog uses those scientific names to list
-  associated projects, which can be opened in its projects panel.
-- If a project targets a species that is not in the catalog, still add it to
-  `species` with its common and scientific names, plus `"in_catalog": false`.
-  The popup lists it in grey with a hollow bullet and no link.
-- If the source names a plant only in general (for example "buckthorn"), add
-  it as `{"common": "Buckthorn", "unspecified": true}`. The popup shows
-  "Buckthorn (species not specified)" in grey.
-- If the source names no plants at all, leave `species` empty. The popup
-  shows "Associated species: Not specified".
-- If a source names a park but not an exact work site, place a representative
-  point inside that park and use `marker_type: "area"`.
-- If one initiative covers multiple mapped sites, use a separate feature for
-  each site and explain which project details apply across the initiative
-  rather than to an individual site.
-- Projects at different points within a shared park or island can use the same
-  optional `cluster_group` value to cluster together without changing their
-  individual project areas or popup details.
-- Borough and city project totals are based on each project's mapped point
-  falling inside the selected boundary.
+- **The project:** this map shows research-grade iNaturalist observations and
+  Sentinelle records of invasive plants in Montréal. Each one is classified by
+  the risk tier that Québec's Ministère de l'Environnement assigns to the species.
+- **Who it's for:** nature enthusiasts, students, researchers and residents who
+  want to know what invasive plants grow in Montréal, where they are, and how
+  serious they are.
+- **Core action:** filter observations by risk tier and borough to see which
+  invasive species are recorded where.
+- **Second angle:** the map also shows what cities and organizations are doing
+  about invasive plants (projects layer), and links to each city's guidance on
+  what residents can do.
 
-## Reader-suggested projects
-- Readers can press **Suggest a project** on the map, click the location, and
-  fill in a short form (`site/memory.js`, adapted from the GEOG 464
-  memory.js kit's shared route).
-- Suggestions are saved in Firebase Firestore (collection
-  `project_submissions`) with `status: "pending"`. Nobody can see them until
-  I change `status` to `approved` in the Firebase console (Firestore → Data).
-  I can fix typos in the same place before approving. Approved suggestions
-  appear in the Projects layer, marked "Suggested by a reader and reviewed".
-- The Firestore rules are in [`firestore.rules`](firestore.rules). They only
-  accept the expected fields, with length limits, a `https://` source link,
-  a location inside the Montréal area, and status `pending`. Suggestions
-  can't be edited or deleted from the website.
-- Privacy: the form asks for no names or home addresses, and stores no email.
-  Each browser gets a random anonymous id (Firebase anonymous sign-in).
-  The database is in Montréal (`northamerica-northeast1`); the sign-in
-  service may run outside Canada. I may edit or delete any suggestion, and
-  will delete pending and rejected suggestions at the end of the course.
-- The Firebase web config in `site/remember.js` is public by design; the
-  rules are what protect the database.
+## 2. Data sources and licences
 
-## Not in this iteration
-- Green spaces (parks, cemeteries, golf courses) are not a separate
-  layer — they would clutter the map at this zoom.
-- Selected municipal invasive-plant projects are mapped as project points;
-  park-level points are approximate when the source does not provide exact
-  intervention coordinates.
+| Dataset | Provider | Licence | Used for |
+| --- | --- | --- | --- |
+| [iNaturalist observations](https://www.inaturalist.org/) | iNaturalist observers | Per record (CC0, CC BY, CC BY-NC…) | Observation points, refreshed daily. First accessed October 19, 2026 |
+| [Liste des espèces exotiques envahissantes](https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes-animales/liste-especes#note3) | MELCCFP | Public government list | Risk tier, presence in Québec, priority status |
+| [Sentinelle – Espèces exotiques envahissantes](https://www.donneesquebec.ca/recherche/dataset/especes-exotiques-envahissantes) | MELCCFP (Données Québec) | CC BY 4.0 | Second observation layer. Accessed October 20, 2026 |
+| [Limites administratives de l'agglomération de Montréal](https://www.app.geo.ca/en-ca/map-browser/record/9797a946-9da8-41ec-8815-f6b276dec7e9) | Ville de Montréal | CC BY 4.0 | Borough and city boundaries |
+| Species names, photos and descriptions | iNaturalist API, Wikipedia (EN and FR) | Per photo licence; Wikipedia text CC BY-SA | Species catalog, French common names |
+| Basemap | OpenFreeMap, OpenMapTiles, OpenStreetMap contributors | ODbL / free to use with attribution | Background map |
+| Projects | City and organization web pages, linked in each popup | Linked, not copied | Projects layer ([`data/projects.geojson`](data/projects.geojson)) |
 
+**How each source was processed:**
+- **iNaturalist:** photo licences are looked up separately through the iNaturalist
+  API. A photo is shown only when its own licence allows reuse and the required
+  attribution is available.
+- **Sentinelle:** records were reprojected from EPSG:32198 to WGS 84 (EPSG:4326),
+  filtered to Montréal's administrative region, and matched to the project's
+  species list to get a risk tier.
 
-## AI Disclusore
-AI Disclosure
+**Colours:** red = high risk, orange = moderate, yellow = low,
+grey = undetermined ("species to watch", hidden by default).
+
+## 3. Implementation
+
+### Data pipeline
+- [`scripts/update_observations.py`](scripts/update_observations.py) downloads
+  observations from the iNaturalist API in two queries:
+  - research-grade records with positional accuracy under 100 m
+  - records with no accuracy recorded. These stay hidden on the map unless
+    "Include records with unknown accuracy" is turned on.
+- [`scripts/run_data_pipeline.py`](scripts/run_data_pipeline.py) runs the cells
+  of [`notebooks/ChecksPassed.ipynb`](notebooks/ChecksPassed.ipynb). It:
+  - builds `data/places.geojson`
+  - removes points outside the Montréal boroughs and cities
+  - gives each record its risk tier
+  - runs the final checks: the feature count matches the cleaned rows, every
+    point is inside the Montréal box, required fields are filled, and the risk
+    tiers add up to the total.
+- [`.github/workflows/refresh-inaturalist-data.yml`](.github/workflows/refresh-inaturalist-data.yml)
+  runs both scripts every day at 06:17 UTC and commits the data if it changed.
+  It can also be started by hand from the Actions tab.
+  - The map's status badge shows the date of the last refresh.
+  - It also shows how many newly qualifying records were added since the
+    previous refresh. That is not the same as the number observed that day.
+
+### Website
+- **Plain HTML, CSS and JavaScript.** There is no build step. GitHub Pages
+  serves the files as they are.
+- **Libraries, loaded from CDNs:**
+  - Leaflet 1.9.4, with markercluster and leaflet.heat
+  - MapLibre GL, with maplibre-gl-leaflet, for the OpenFreeMap basemap
+  - Turf, for point-in-polygon tests
+  - Firebase, for reader suggestions
+- **[`site/app.js`](site/app.js)** runs the map:
+  - filters (risk, species or taxon group, borough, year, accuracy, photo,
+    presence, priority species)
+  - map views (risk points, density, borough shading), popups and the legend
+  - the borough summary and trends panel
+  - **Near me:** your location or a spot you pick, within 250 m to 2 km
+  - **CSV download** of the filtered records
+- **[`site/species-data.js`](site/species-data.js)** holds the shared species
+  list (names in both languages, descriptions, taxonomy). The catalog, the
+  projects page and the map search all read it.
+- **[`site/memory.js`](site/memory.js) and [`site/remember.js`](site/remember.js)**
+  handle the "Suggest a project" form and reading back approved suggestions
+  (see section 6).
+
+### Two languages
+- **French is the default.** An EN | FR toggle is on every page.
+  - The choice is saved in `localStorage` under `lang`.
+  - A `?lang=en` or `?lang=fr` in the address overrides it.
+- **Map text:** all of it is in one `I18N = { fr: {…}, en: {…} }` object at
+  the top of `app.js`, including popups, the legend, dialogs and the suggest form.
+- **Other pages:** each keeps its text in the same `{fr, en}` shape.
+  - Home page: [`site/home.js`](site/home.js)
+  - Catalog and projects pages: [`site/lang.js`](site/lang.js) plus the page's own script
+- **Data in French:**
+  - Projects carry `*_fr` fields in `projects.geojson`.
+  - Species carry `common_fr` and `desc_fr`.
+  - Approved reader suggestions can be given `name_fr`, `description_fr`,
+    `project_area_fr` and `actions_fr` in the Firebase console.
+- **Who wrote the translations:** an AI drafted them, and I reviewed them line by line.
+
+### How to run locally
+1. Open the folder in VS Code.
+2. Right-click `index.html` → **Open with Live Server**. Run it from the project
+   folder so that `data/` resolves.
+3. To refresh the data, run:
+   - `python scripts/update_observations.py`
+   - then `python scripts/run_data_pipeline.py`
+
+   Both need internet access and take a few minutes.
+
+## 4. Design decisions
+
+- **Risk tier drives the colour.** Readers' first question is "how serious is
+  this plant?", so colour carries risk. Location precision is shown separately,
+  with a solid outline (within 10 m) or a dashed one (10–100 m).
+- **Undetermined-risk species are off by default.** They are listed in the
+  legend as "species to watch" and can be turned on. This keeps the default
+  map about the species the ministry has classified.
+- **Only reusable data is shown.** The map drops:
+  - observations whose licence is blank or "All Rights Reserved"
+  - observations whose coordinates iNaturalist obscures (those can be off by
+    about 27 km)
+
+  The source CSV and GeoJSON keep every row. The catalog counts use the same
+  rule, so they match the map.
+- **Points are drawn on a canvas** instead of thousands of separate map
+  elements, so the map stays fast on phones.
+- **Near me happens in the browser.** The location is used once to draw the
+  circle and is never saved or sent. People outside Montréal, or who refuse
+  location access, can pick a spot on the map instead.
+- **The CSV matches the screen.** It contains exactly what passes the current
+  filters, with iNaturalist and Sentinelle in the same columns. Each row keeps
+  its licence and observer, so people who reuse it can give credit.
+  - Projects are left out, because they aren't observations.
+  - Headers and values are in French when the page is in French.
+- **Features I decided against:**
+  - **Satellite basemap:** Esri's terms required a paid subscription, and I
+    found no open Montréal orthophoto service.
+  - **"New / first records" layer:** I left it out because many iNaturalist
+    records are excluded (licence, unknown accuracy, obscured), so a "first
+    record" on this map might not be the real first record.
+- **The About content lives on a home page,** not in a pop-up over the map.
+  See the fix card in the appendix.
+
+## 5. Limitations
+
+- **Not a complete survey.** An area with no observations doesn't mean the
+  species isn't there.
+- **Counts reflect reporting, not abundance.** Density and species per borough
+  depend on how much people report, for example near popular parks and trails.
+- **Some records are excluded.** Records without a reusable licence or with
+  obscured coordinates never appear. Records with unknown accuracy appear only
+  when turned on.
+- **Location accuracy.** Most points are within 100 m, not exact.
+- **Projects are approximate.** A marker may show a park or an office address
+  rather than the exact work site. Project links are checked by hand (see
+  `sources_last_checked` in `projects.geojson`) and can go out of date.
+- **Only iNaturalist updates automatically.** The species list, Sentinelle,
+  boundaries and projects are updated by hand.
+- **Translations are partly machine-drafted.** French species names come from
+  iNaturalist and French Wikipedia, so a few species may show their English or
+  Latin name.
+- **Not in this iteration:** green spaces (parks, cemeteries, golf courses) are
+  not a separate layer, because they would clutter the map at this zoom.
+
+## 6. Stored user data and how it is handled
+
+The site has no accounts, analytics or cookies of its own. Three kinds of data
+are stored:
+
+| What | Where | Who can see it | How long |
+| --- | --- | --- | --- |
+| Language choice (`lang`) and "near me" distance (`nearRadius`) | The reader's own browser (`localStorage`) | Only that browser. Never sent anywhere | Until the reader clears site data |
+| Reader project suggestions | Firebase Firestore, collection `project_submissions`, region `northamerica-northeast1` (Montréal) | Nobody until I approve one. Then anyone (shown on the map and projects page) | See below |
+| Anonymous Firebase sign-in ID | Firebase Authentication, plus the reader's browser | Me (in the Firebase console) | Created only when someone opens the suggest form. Kept until deleted |
+
+**Suggestions in detail:**
+- **What is asked for:** the form asks for a project name, organization, years,
+  description, species, a source link and a map location. It also has two
+  optional fields, project area and actions. It does not ask for names, emails
+  or home addresses, and says so on the form.
+- **Anonymous sign-in:** each browser gets a random anonymous ID. This is the
+  only thing linking a suggestion to a browser. The Firebase sign-in service may
+  process it outside Canada.
+- **Review:** every suggestion is saved with `status: "pending"` and nobody can
+  read it. I review it in the Firebase console, where I can:
+  - fix typos or formatting (the form warns that fields may be edited)
+  - add French versions of the fields
+  - set it to `approved`, after which it appears on the map marked "Suggested by
+    a reader and reviewed"
+- **Rules:** [`firestore.rules`](firestore.rules) only accepts the expected
+  fields, with:
+  - length limits
+  - an `https://` source link
+  - a location inside the Montréal area
+  - `status: "pending"`
+
+  The website can't edit or delete a suggestion. The Firebase config in
+  `site/remember.js` is public by design; the rules are what protect the database.
+- **How long it's kept:**
+  - Rejected suggestions are deleted when I review them.
+  - Pending ones that are never reviewed will be deleted at the end of the course.
+  - Approved ones stay while the project is on the map.
+  - If the site is taken down, I'll delete the database.
+- **Readers can't delete what they sent.** To have a suggestion removed, TBD
+
+**Near me:** the browser asks for permission before sharing a location. The
+coordinates stay in the page's memory to draw the circle. They are never
+written to storage or sent to a server. Picking a spot on the map doesn't use
+location at all.
+
+**CSV download:** the file is built in the reader's browser from data already
+loaded on the page. Nothing is sent or logged.
+
+## 7. AI disclosure
+
+I used AI tools throughout. The earlier, lab-by-lab disclosures are kept in the
+appendix: DeepSeek and GitHub Copilot for Labs 1–5, and Claude Code for the A3
+About page.
+
+**After A3 (final iteration)**
+
+- **Tool and model:** Claude Code (VS Code extension), model Claude Opus 5.5.
+  - It edited the files in this repo directly.
+  - It tested changes in a headless browser with screenshots.
+  - Its commits end with a `Co-Authored-By: Claude` line.
+- **What I asked it to build:**
+  - French-first translation of every page, with the EN | FR toggle
+  - search by taxon group, and clickable taxa in the catalog that open the map
+    filtered to that group
+  - Near me, pick a spot, and distance choices
+  - the CSV download
+  - the suggest-form edit notice
+  - legend and layout fixes
+- **What I decided or changed:**
+  - I asked for French first, following the lab instructions.
+  - I removed the counts next to the taxa because they looked messy.
+  - I turned down satellite view after it checked Esri's terms.
+  - I chose "near me" over a "first records" feature after pointing out that
+    excluded iNaturalist records would make it inaccurate.
+  - I asked for a choice of distance and a way to pick a spot directly.
+  - I asked for French CSV headers in French mode.
+- **How I checked it:**
+  - opened each page in both languages
+  - clicked through filters, near me and the download
+  - compared the CSV row count with the map's count
+- **What stayed mine:** the project idea, the risk tiers and species list, the
+  colours and design direction, the story text, which features to build or drop,
+  and reviewing the French.
+- **What I don't fully understand yet:** TODO: add one thing in your own words.
+
+---
+
+# Appendix: course lab records
+
+These are the lab write-ups as I submitted them, kept for the record.
+
+### AI disclosure (Labs 1–5)
 Lane: Guided (Green), I pasted each piece into my own files and ran it myself.
 
 Tools and models: DeepSeek (deepseek-chat / V3) in the free web chat window for the bulk of the pipeline and map code. GitHub Copilot in VS Code for small corrections and fixes along the way.
@@ -151,8 +289,8 @@ After the demo (LAB 5):
  - What is this map about? "This map is about invasive plant species in Montreal and their levels of risk"
  - What do the darkest (or the different) colours mean? "The different colors display levels of risk for species, the darkest colors are the most high risk"
 
- ## A3 card and three tests, before any code
-## A3 feature: Invasive plant species related projects
+### A3 card and three tests, before any code
+### A3 feature: Invasive plant species related projects
 For A3 I will add projects as points that would describe various projects ways cities or organizations are working with the invasive plants, so that my reader can learn more about what is happening in the city in terms of invasive plant species prevention/control/etc.
 It has depth because it (computes / responds / brings in) provides another angle, rather than just showing all the invasive species, it would show what is currently or has been done about it.
 I will know it works when i have a point and a pop up of atleast one project.
@@ -166,7 +304,7 @@ Test 2. I select a borough or city from the map filter. PASSED
 Test 3. I click a project point whose source does not identify a specific invasive species. PASSED
  Expected: Its pop-up says the source does not identify a specific species, and the project is not listed under a species in the catalog. 
 
-## LAB 7
+### LAB 7
 
 
 Test 1. Click a project point; its popup shows the project or organization name, a description, and a source link. PASSED.
@@ -176,7 +314,7 @@ Test 2. Select a borough or city; the panel shows the number of project points i
 Test 3. Click a project whose source doesn’t name a species; its popup explains this, and it isn’t linked to a species in the catalog. PASSED.
 
 
-## Pre-flight report (Lab 7)
+### Pre-flight report (Lab 7)
 | Check | Result | What I did |
 | --- | --- | --- |
 | 1. Cold start | pass / fault: PASS | fixed in commit "..." / known issue |
@@ -189,10 +327,10 @@ Test 3. Click a project whose source doesn’t name a species; its popup explain
 | 8. Accessibility audit | 96/100, some points in my A3 layer did not pass | ... |
 
 
-## A3 Part 3
+### A3 Part 3
 
 
-### Fix card: About this map
+#### Fix card: About this map
 
 | | |
 | --- | --- |
@@ -210,7 +348,7 @@ Test 3. Click a project whose source doesn’t name a species; its popup explain
 
 ![After: home page with the About section](docs/img/about-after.png)
 
-### My feature: the About page
+#### My feature: the About page
 
 The About content now lives on the home page, [`index.html`](index.html), instead of in a pop-up over the map.
 
@@ -229,7 +367,7 @@ The About content now lives on the home page, [`index.html`](index.html), instea
 
 **One thing I don't fully understand yet:** How the data of the last iNaturalist updates to the Source section
 
-### A3 AI disclosure
+#### A3 AI disclosure
 
 **Tool and model:** Claude Code (VS Code extension), model Claude Opus 5.5. It edited the files in this repo directly. Each commit it made ends with a `Co-Authored-By: Claude` line (sometimes the commit would not work so I got tired of that and just asked Claude to commit for me)
 
@@ -254,7 +392,7 @@ The About content now lives on the home page, [`index.html`](index.html), instea
 - Sizes of certain things
 - The wording
 
-### What my map remembers
+#### What my map remembers
 - My map remembers user suggested projects/initiatives that they can add in a map. The suggestions are either approved or revoked. 
 - It is kept in Firebase. The region is northamerica-northeast1. Rejected suggestions are deleted after i review them. Pending ones that are never reviewed will probably be deleted by the end of the course. Approved ones will stay as long as the project is on the map. If the site needs to be taken down that I'll delete the database.
 - The reader can't clear it. They can only suggest a point and I have to approve or revoke them. 

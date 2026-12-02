@@ -61,17 +61,10 @@ const HOME_I18N = {
       'qu’il soit ajouté. Il y a beaucoup moins d’observations que sur iNaturalist et, comme pour iNaturalist, elles ' +
       'dépendent de qui les signale : ce n’est donc pas un inventaire complet.',
     'do.title': 'Que faire',
-    'do.lede': 'Vous avez trouvé une plante qui vous semble envahissante? Trois étapes, puis les conseils de votre ville.',
-    'do.identify': 'L’identifier',
-    'do.identifyText': 'Comparez-la aux photos et descriptions du <a href="site/species.html">catalogue des espèces</a>, ou regardez ses points sur la <a href="map.html">carte</a>.',
-    'do.report': 'La signaler',
-    'do.reportText': 'Publiez une photo sur <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>, ou signalez-la au Québec avec ' +
-      '<a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener">Sentinelle</a>. ' +
-      'Dans les deux cas, elle peut apparaître sur cette carte.',
-    'do.remove': 'L’enlever prudemment',
-    'do.removeText': 'Sur votre propriété, suivez les conseils de votre ville ci-dessous. Ne mettez pas les plantes envahissantes au compost : ' +
-      'mettez-les dans des sacs aux ordures. Sur un terrain public, communiquez avec votre ville au lieu de les enlever vous-même.',
-    'do.guidance': 'Les conseils de votre ville',
+    'do.lede': 'Vous avez trouvé une plante qui vous semble envahissante? Signalez-la avec <a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener"><strong>Sentinelle</strong></a>, l’outil du gouvernement du Québec, ou sur ' +
+      '<a href="https://www.inaturalist.org/" target="_blank" rel="noopener"><strong>iNaturalist</strong></a>; elle pourra ensuite apparaître sur cette carte. ' +
+      'Pour l’identifier et l’enlever, suivez les conseils de votre ville ou du Québec ci-dessous.',
+    'do.guidance': 'Les conseils de votre ville et du Québec',
     'do.none': function (cities, date) { return cities + ' n’ont pas encore de page sur les plantes envahissantes; leur service de l’environnement ou des travaux publics peut vous aider. Liens vérifiés en ' + date + '.'; },
     'do.checked': 'novembre 2026',
     'lim.title': 'Limites',
@@ -146,17 +139,10 @@ const HOME_I18N = {
       'report before it is added. There are far fewer records than on iNaturalist, and like ' +
       'iNaturalist they depend on who reports, so they aren’t a complete survey.',
     'do.title': 'What you can do',
-    'do.lede': 'Found a plant you think is invasive? Three steps, then your city’s own advice.',
-    'do.identify': 'Identify it',
-    'do.identifyText': 'Compare it with the photos and descriptions in the <a href="site/species.html">species catalog</a>, or check its dots on the <a href="map.html">map</a>.',
-    'do.report': 'Report it',
-    'do.reportText': 'Post a photo to <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>, or report it to Québec through ' +
-      '<a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener">Sentinelle</a>. ' +
-      'Either way it can end up on this map.',
-    'do.remove': 'Remove it safely',
-    'do.removeText': 'On your own property, follow your city’s advice below. Don’t put invasive plants in the compost: bag them for the garbage. ' +
-      'On public land, contact your city instead of removing them yourself.',
-    'do.guidance': 'Your city’s guidance',
+    'do.lede': 'Found a plant you think is invasive? Report it with <a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener"><strong>Sentinelle</strong></a>, the Québec government’s tool, or on ' +
+      '<a href="https://www.inaturalist.org/" target="_blank" rel="noopener"><strong>iNaturalist</strong></a>; it may then appear on this map. ' +
+      'To identify and remove it, follow your city’s or Québec’s advice below.',
+    'do.guidance': 'Your city’s and Québec’s guidance',
     'do.none': function (cities, date) { return cities + ' don’t have a page on invasive plants yet; their environment or public works department can help. Links checked ' + date + '.'; },
     'do.checked': 'November 2026',
     'lim.title': 'Limitations',

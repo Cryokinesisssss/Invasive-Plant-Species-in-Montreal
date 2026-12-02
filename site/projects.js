@@ -9,7 +9,7 @@
 // LANGUAGE — this page's text in French and English (site/lang.js picks
 // the language: French by default, same saved choice as the map).
 // Species names in French come from species-data.js (common_fr).
-// Project names, descriptions and sites are source data and stay as written.
+// Project text in French comes from the *_fr fields (localizedProject in lang.js).
 // ============================================================
 const PROJECTS_TEXT = {
   fr: {

@@ -190,7 +190,7 @@
           '<li><strong>Vous en connaissez un?</strong> Utilisez « Suggérer un projet » sur la carte. Les suggestions apparaissent après vérification.</li>' +
         '</ul>' +
         '<p class="risk-info-note">Activez ou désactivez cette couche sous <strong>Couches</strong> sur la carte. Dans le catalogue des espèces, ' +
-          'utilisez « View projects &amp; initiatives » pour voir les projets liés à une espèce.</p>'
+          'utilisez « Voir les projets et initiatives » pour voir les projets liés à une espèce.</p>'
     }
   };
 

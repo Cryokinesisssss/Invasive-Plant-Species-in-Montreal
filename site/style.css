@@ -14,8 +14,6 @@
      9.  Legend                         → bottom-right risk legend
      10. Lightbox                       → click a thumbnail → full image
      11. Map status badge               → top-right "N observations" block
-     12. Story trigger button           → "About this map"
-     13. Story overlay                  → the modal itself
      14. Borough stats panel            → side panel after clicking a borough
      15. Species catalog page           → header, cards, badges
      16. Taxonomy panel                 → "View scientific classification"
@@ -47,7 +45,6 @@
   --risk-high:          #E63946;
   --risk-high-line:     #8B0000;
   --risk-high-soft:     #FDE2E4;
-  --risk-high-text:     #8B0000;
   --risk-moderate:      #F4A261;
   --risk-moderate-line: #A15C00;
   --risk-moderate-soft: #FDEAD2;
@@ -150,27 +147,6 @@ body {
   font-weight: 600;
 }
 
-/* Language switch, top right. Placeholder until the French pages exist:
-   point it at the French page (and make it an <a>) when that's ready. */
-.topnav-lang {
-  margin-left: auto;
-  flex-shrink: 0;
-  height: 26px;
-  padding: 0 9px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 13px;
-  background: transparent;
-  color: #d5e2d9;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  cursor: default;
-}
-.topnav-lang:hover {
-  border-color: rgba(255, 255, 255, 0.6);
-  color: #fff;
-}
 
 /* EN | FR switch on the map (app.js: I18N + localStorage) */
 .lang-toggle {
@@ -458,15 +434,6 @@ body {
   margin: 8px 0;
 }
 
-.fp-label {
-  display: block;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  font-weight: 600;
-  margin: 6px 0 4px;
-}
 
 .fp-group-label {
   font-size: 10.5px;
@@ -613,27 +580,6 @@ footer a {
 }
 .project-marker-icon:hover svg { transform: scale(1.15); }
 
-.project-cluster {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  border: 2px solid rgba(255, 255, 255, 0.96);
-  border-radius: 50%;
-  background: rgba(29, 78, 137, 0.94);
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.project-cluster-large {
-  width: 40px;
-  height: 40px;
-}
 
 /* ---- 8a. Head: thumbnail + text ---- */
 .popup-head {
@@ -919,30 +865,7 @@ footer a {
 }
 
 /* ---- Legend "?" → risk info dialog ---- */
-.legend-help {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  margin-left: 3px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--brand-dark);
-  color: #fff;
-  font: 700 10px/1 system-ui, sans-serif;
-  vertical-align: middle;
-  cursor: pointer;
-  position: relative;
-}
-.legend-help::after {          /* bigger invisible tap target for phones */
-  content: "";
-  position: absolute;
-  inset: -8px;
-}
-.legend-help:hover { background: var(--brand); }
-.legend-help:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+
 
 .risk-info-overlay {
   position: fixed;
@@ -1019,8 +942,8 @@ footer a {
   display: grid;
   gap: 6px;
 }
-.legend-row .legend-help { margin-left: 4px; background: var(--project); }
-.legend-row .legend-help:hover { background: var(--project-dark); }
+
+
 .risk-info-note a { color: var(--brand-dark); }
 
 /* ---- 9a. Risk strip: three items inline ---- */
@@ -1075,13 +998,6 @@ footer a {
   border-radius: 50%;
 }
 
-.legend-note {
-  font-size: 10px;
-  color: var(--text-faint);
-  margin-top: 4px;
-  line-height: 1.3;
-  max-width: 160px;
-}
 
 .density-gradient {
   background: linear-gradient(to right, #2c7bb6, #abd9e9, #ffffbf, #fdae61, #d7191c);
@@ -1475,199 +1391,6 @@ footer a {
     max-height: calc(100vh - 340px);
     padding: 12px;
   }
-}
-
-
-/* ============================================================
-   12. STORY TRIGGER BUTTON — "About this map"
-   ============================================================ */
-.story-open {
-  position: fixed;
-  left: 16px;
-  bottom: 56px;
-  z-index: 500;
-  padding: 9px 16px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--brand-dark);
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transition: background 0.12s, transform 0.12s;
-}
-
-.story-open:hover {
-  background: var(--brand);
-  transform: translateY(-1px);
-}
-
-.story-open:active { transform: translateY(0); }
-
-.story-open:focus-visible {
-  outline: 3px solid var(--brand-accent);
-  outline-offset: 2px;
-}
-
-@media (max-width: 600px) {
-  .story-open {
-    left: 8px;
-    bottom: 52px;
-    font-size: 12px;
-    padding: 7px 12px;
-  }
-}
-
-
-/* ============================================================
-   13. STORY OVERLAY — the modal itself
-   ============================================================ */
-.story-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: rgba(0, 0, 0, 0.75);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 40px 20px;
-  overflow-y: auto;
-  animation: story-fade 0.15s ease-out;
-}
-
-.story-overlay[hidden] { display: none; }
-
-@keyframes story-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-.story-content {
-  position: relative;
-  max-width: 700px;
-  width: 100%;
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 40px 44px 36px;
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--ink);
-  cursor: auto;
-}
-
-.story-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  background: var(--line);
-  color: var(--text);
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.12s;
-}
-
-.story-close:hover { background: var(--line); }
-
-.story-close:focus-visible {
-  outline: 3px solid var(--brand-dark);
-  outline-offset: 2px;
-}
-
-/* ---- 13a. Headings + paragraphs + lists inside the modal ---- */
-.story-content h1 {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--brand-dark);
-  margin: 0 0 16px;
-  padding-right: 40px;
-  letter-spacing: -0.01em;
-}
-
-.story-content .lede {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #2a2f3a;
-  margin: 0 0 16px;
-}
-
-.story-content .story-caveat {
-  padding: 10px 12px;
-  border-left: 3px solid var(--brand-accent);
-  background: #f7f4e3;
-}
-
-.story-content p {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--ink);
-  margin: 0 0 12px;
-}
-
-.story-content p > strong:first-child {
-  color: var(--brand-dark);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-right: 4px;
-}
-
-.story-content .story-section {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.story-content h2 {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--brand-dark);
-  margin: 0 0 8px;
-}
-
-.story-content ul {
-  margin: 0;
-  padding-left: 20px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--text);
-}
-
-.story-content ul li { margin-bottom: 6px; }
-
-.story-content a {
-  color: var(--brand-dark);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.story-content a:hover { text-decoration: none; }
-
-@media (max-width: 640px) {
-  .story-overlay { padding: 12px; align-items: flex-start; }
-  .story-content { padding: 28px 20px 24px; }
-  .story-content h1 { font-size: 20px; }
-  .story-content .lede { font-size: 15px; }
-  .story-content p { font-size: 14px; }
 }
 
 
@@ -2646,7 +2369,6 @@ a.species-credit:hover { text-decoration: underline; }
     min-height: 36px;
   }
 
-  .filter-check,
   .filter-reset {
     min-height: 36px;
   }
@@ -2728,18 +2450,10 @@ a.species-credit:hover { text-decoration: underline; }
     font-size: 10px;
   }
 
-  .legend-note,
   .legend-mode-note {
     font-size: 9px;
   }
 
-  .story-open {
-    left: 8px;
-    bottom: 8px;
-    min-height: 40px;
-    padding: 6px 10px;
-    font-size: 11px;
-  }
 
   .trend-open {
     right: 8px;
@@ -2864,8 +2578,7 @@ a.species-credit:hover { text-decoration: underline; }
   }
 
   /* Map page: dropdown + checkbox styled as pills too */
-  .compact-filters .map-mode-control,
-  .compact-filters .filter-check {
+  .compact-filters .map-mode-control {
     min-height: 30px;
     height: 30px;
     padding: 0 10px;
@@ -2890,7 +2603,6 @@ a.species-credit:hover { text-decoration: underline; }
     font-size: 12px;
     font-weight: 600;
   }
-  .compact-filters .filter-check input { margin: 0; accent-color: var(--brand-dark); }
 
 
   /* ---- 21b. Header: trim the intro so the list gets more room ---- */
@@ -3004,28 +2716,6 @@ a.species-credit:hover { text-decoration: underline; }
 .popup-info-link:hover,
 .fp-info-link:hover { text-decoration-style: solid; }
 
-/* Catalog tier heading "?" — circle in the tier's color */
-.tier-help {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 17px;
-  margin-left: 8px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: currentColor;
-  vertical-align: 2px;
-  cursor: pointer;
-  position: relative;
-}
-.tier-help::before {
-  content: "?";
-  color: #fff;
-  font: 700 11px/1 system-ui, sans-serif;
-}
-.tier-help::after { content: ""; position: absolute; inset: -8px; }  /* bigger tap target */
 
 /* Catalog card tier badge (a button that opens the risk explainer) */
 button.species-tier-badge {
@@ -3068,21 +2758,13 @@ button.pill-ban:hover,
 button.pill-priority:hover { filter: brightness(0.95); }
 
 /* Small "?" next to the catalog "Priority only" filter */
-.filter-help {
-  align-self: center;
-  margin-left: -10px;      /* sit close to the checkbox label */
-  flex: 0 0 auto;
-}
-@media (max-width: 999px) {
-  .compact-filters .filter-help { margin-left: -2px; }
-}
 
 
 /* ============================================================
    23. HOME PAGE — landing page: hero, blurred map preview, About sections
    ============================================================ */
 a.topnav-brand { text-decoration: none; }
-a.story-open { text-decoration: none; }
+
 
 body.home-page {
   display: block;
@@ -3321,28 +3003,13 @@ html:has(body.home-page) { scroll-behavior: smooth; }
 .home-obs-sources .home-source p { line-height: 1.55; }
 .home-obs-symbol {           /* same shapes as the map: circle = iNaturalist, square = Sentinelle */
   width: 13px; height: 13px; flex: none;
-  background: var(--risk-high); border: 1.5px solid var(--risk-high-line);
+  /* neutral, like the map legend: colour means risk, shape means source */
+  background: var(--line); border: 1.5px solid var(--text-muted);
 }
 .home-obs-symbol.is-circle { border-radius: 50%; }
 .home-obs-symbol.is-square { border-radius: 2px; width: 11px; height: 11px; }
 
 /* ---- What you can do ---- */
-.home-steps {
-  list-style: none; counter-reset: step; margin: 18px 0 26px; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-}
-.home-steps li {
-  counter-increment: step; position: relative;
-  background: #FBF8F0; border: 1px solid var(--paper-line); border-radius: 6px; padding: 14px 16px 14px 52px;
-}
-.home-steps li::before {
-  content: counter(step); position: absolute; left: 14px; top: 13px;
-  width: 26px; height: 26px; border-radius: 50%;
-  background: var(--brand-dark); color: #fff;
-  font: 600 14px/26px 'Fraunces', Georgia, serif; text-align: center;
-}
-.home-steps h3 { margin: 2px 0 6px; font-size: 16px; }
-.home-steps p { margin: 0; font-size: 13.5px; line-height: 1.55; }
 .home-subhead { margin: 0 0 10px; font-size: 18px; }
 .home-guidance {
   list-style: none; margin: 0 0 10px; padding: 0;
@@ -3352,7 +3019,7 @@ html:has(body.home-page) { scroll-behavior: smooth; }
 .home-guidance a { font-weight: 700; }
 .home-guidance span { font-size: 13px; color: var(--text-muted); }
 @media (max-width: 700px) {
-  .home-steps, .home-guidance { grid-template-columns: 1fr; }
+  .home-guidance { grid-template-columns: 1fr; }
 }
 .home-section .home-fineprint { margin: 16px 0 0; font-size: 12.5px; color: var(--text-muted); }
 
@@ -3427,8 +3094,6 @@ html:has(body.home-page) { scroll-behavior: smooth; }
 .bp-reopen:hover { background: var(--brand); }
 .bp-reopen[hidden] { display: none; }
 
-/* The About page link is in the top nav now */
-.story-open { display: none !important; }
 
 /* Phone: the sidebar wrapper disappears; its parts keep their phone layout */
 .map-sidebar { display: contents; }
@@ -3575,7 +3240,6 @@ html:has(body.home-page) { scroll-behavior: smooth; }
     max-width: clamp(40px, 7vw, 180px);
   }
   .compact-filters .map-mode-control,
-  .compact-filters .filter-check,
   .compact-filters .filter-reset,
   .compact-filters .species-sort,
   .compact-filters .species-priority-filter { font-size: clamp(11px, 0.9vw, 12px); }
@@ -3856,6 +3520,11 @@ fieldset.suggest-field legend { padding: 0; margin-bottom: 3px; }
 #map .leaflet-marker-pane { transition: opacity 0.2s; }
 #map.is-choosing-spot .leaflet-overlay-pane,
 #map.is-choosing-spot .leaflet-marker-pane { opacity: 0.2; }
+/* ...and the cursor stays a crosshair over dots, pins and boroughs too, since a
+   click there places the spot instead of opening anything (buttons keep theirs) */
+#map.is-choosing-spot,
+#map.is-choosing-spot .leaflet-pane,
+#map.is-choosing-spot .leaflet-pane * { cursor: crosshair !important; }
 .project-reader-note { margin-top: 6px; font-size: 11px; color: var(--text-muted); font-style: italic; }
 
 /* ---- Projects page (site/projects.html) ---- */
@@ -3916,7 +3585,6 @@ fieldset.suggest-field legend { padding: 0; margin-bottom: 3px; }
 :root {
   /* Field-guide theme: paper, ink and specimen labels */
   --paper:       #F5F0E4;
-  --paper-deep:  #ECE4D2;
   --paper-line:  #D9CEB6;
   --ink-green:   #1F3A2C;
   --brand-dark:  #1F3A2C;
@@ -3956,7 +3624,7 @@ body { background: var(--paper); color: var(--ink); }
 /* ---- sidebar ---- */
 #map-sidebar, #map-sidebar > * { background: var(--paper); }
 #status { background: var(--ink-green); }
-#status b, #status strong, #status .status-count { font-family: 'Fraunces', Georgia, serif; }
+#status b, #status strong { font-family: 'Fraunces', Georgia, serif; }
 .bp-head { background: var(--ink-green); }
 .bp-title { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 17px; }
 .bp-tier { background: #FBF8F0 !important; border: 1px solid var(--paper-line) !important; }
@@ -4028,16 +3696,12 @@ h1, h2, .home-feature h3, .home-risk h3, .home-source h3,
 @media (max-width: 700px) {
   /* .map-sidebar is display: contents on phones, so fade its pieces, not it */
   #map .leaflet-control-container,
-  .map-status, .sb-tab, .sb-collapse, .story-open, .borough-panel, .trend-panel {
+  .map-status, .sb-tab, .sb-collapse, .borough-panel, .trend-panel {
     transition: opacity 0.15s ease;
   }
   .map-popup-open #map .leaflet-control-container,
-  .map-popup-open .map-status,
-  .map-popup-open .sb-tab,
-  .map-popup-open .sb-collapse,
-  .map-popup-open .story-open,
-  .map-popup-open .borough-panel,
-  .map-popup-open .trend-panel { opacity: 0; pointer-events: none; }
+  .map-popup-open .map-status, .map-popup-open .sb-tab, .map-popup-open .sb-collapse,
+  .map-popup-open .borough-panel, .map-popup-open .trend-panel { opacity: 0; pointer-events: none; }
 }
 
 /* Borough / city panel: link to that municipality's invasive-plant advice */
@@ -4108,3 +3772,116 @@ h1, h2, .home-feature h3, .home-risk h3, .home-source h3,
 }
 .compact-filters .filter-download { color: var(--brand-dark); border-color: var(--line-strong); }
 
+
+/* ============================================================
+   INFO DIALOGS (risk levels, priority, REFEE, projects, suggest form)
+   in the field-guide style: dark green title band with the gold
+   accent bar (like the sidebar), Fraunces title, warm paper body,
+   offset shadow (like the legend).
+   ============================================================ */
+.risk-info-overlay {
+  background: rgba(31, 58, 44, 0.45);
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+}
+.risk-info {
+  max-width: 460px;
+  padding: 0 20px 16px;
+  background: #FBF8F0;
+  border: 1px solid var(--paper-line);
+  border-left: 1px solid var(--paper-line);
+  border-radius: 4px;
+  box-shadow: 4px 5px 0 rgba(31, 58, 44, 0.18), 0 12px 32px rgba(0, 0, 0, 0.22);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+  animation: info-rise 0.16s ease-out;
+}
+.suggest-form { border-left-color: var(--paper-line); max-width: 500px; }
+@keyframes info-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .risk-info { animation: none; } }
+
+/* Title band: stays at the top while a long dialog scrolls */
+.risk-info-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -20px 14px;
+  padding: 14px 14px 12px 20px;
+  background: var(--ink-green);
+  align-items: center;
+}
+.risk-info h2 {
+  margin: 0;
+  font: 600 18px/1.3 'Fraunces', Georgia, serif;
+  color: #FBF8F0;
+}
+.risk-info h2::before {          /* gold accent bar, as on the sidebar */
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-bottom: 7px;
+  border-radius: 2px;
+  background: var(--brand-accent);
+}
+.risk-info-close {
+  min-width: 32px;
+  min-height: 32px;
+  margin: 0;
+  border-radius: 50%;
+  color: #E9E2D0;
+  font-size: 22px;
+}
+.risk-info-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.risk-info-close:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 1px; }
+
+/* Body text */
+.risk-info p { margin: 0 0 12px; }
+.risk-info a { color: var(--brand-dark); text-decoration-color: var(--brand); text-underline-offset: 2px; }
+.risk-info a:hover { text-decoration-thickness: 2px; }
+.risk-info strong { color: var(--ink-green); }
+
+/* Risk levels: one small card per tier */
+.risk-info-list { gap: 6px; margin: 0 0 14px; }
+.risk-info-list li {
+  gap: 10px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+}
+.risk-info-list .swatch { width: 13px; height: 13px; margin-top: 4px; }
+
+/* Bulleted explanations: green square bullets */
+.info-list { list-style: none; padding-left: 0; gap: 8px; margin: 0 0 14px; }
+.info-list li { position: relative; padding-left: 16px; }
+.info-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--brand);
+  transform: rotate(45deg);
+}
+
+/* Source / footnote line */
+.risk-info-note {
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--paper-line);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.risk-info-note + .risk-info-note { border-top: none; padding-top: 0; margin-top: 6px; }
+
+@media (max-width: 600px) {
+  .risk-info { padding: 0 16px 14px; font-size: 13px; }
+  .risk-info-head { margin: 0 -16px 12px; padding: 12px 10px 10px 16px; }
+  .risk-info h2 { font-size: 16.5px; }
+}

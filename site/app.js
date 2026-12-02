@@ -9,7 +9,7 @@
 //   4.  Species index                   → species list for the popover
 //   5.  Observation filter              → passesFilters() for iNat dots
 //   5b. Sentinelle filter               → passesSentinelFilters()
-//    6.  Render observations             → clustered iNaturalist popups
+//   6.  Render observations             → clustered iNaturalist popups
 //   7.  Initial load                    → fetch places.geojson
 //   8.  Popover open/close              → dropdown behaviour
 //   9.  Summary badges                  → "All" / "N selected" labels
@@ -19,13 +19,15 @@
 //   12. Borough list (popover)          → borough filter UI
 //   13. Simple toggles                  → precision / photo / iNat / Sentinelle
 //   14. Reset                           → Reset button
-//   15. Legend                          → bottom-right legend
+//   14b.Download                        → CSV of the filtered records
+//   15. Legend                          → bottom-left legend
+//   15b.Near me                         → locate / pick a spot, species within a distance
 //   16. Names / highlights              → borough outline highlight
 //   17. Borough stats panel             → click a borough → panel
 //   18. Load boundaries                 → fetch boundaries + click handler
 //   19. Lightbox                        → click thumbnail → full image
-//   20. Story overlay                   → "About this map" modal
-//    21. Sentinelle layer                → toggleable clustered second dataset
+//   20. Sentinelle layer                → toggleable clustered second dataset
+//   21. Community projects              → data/projects.geojson + reader suggestions
 // ============================================================
 
 
@@ -41,7 +43,8 @@
 const DIALOG_URLS = {
   riskGuidance: 'https://bibliotheque.cecile-rouleau.gouv.qc.ca/documents/archives/pgq/E5E862_E86_2026.pdf',
   qcList: 'https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes-animales/liste-especes',
-  refee: 'https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2026F/88027.pdf'
+  refee: 'https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2026F/88027.pdf',
+  sentinel: 'https://www.donneesquebec.ca/recherche/dataset/especes-exotiques-envahissantes'
 };
 const SW = function (tier) {   // a coloured swatch for the risk dialog
   return '<span class="swatch" style="background:var(--risk-' + tier + ');border-color:var(--risk-' + tier + '-line)"></span>';
@@ -131,7 +134,6 @@ const I18N = {
     'near.more': function (n) { return '+ ' + n + (n > 1 ? ' autres espèces' : ' autre espèce'); },
     'near.private': 'Votre position reste dans votre navigateur : elle n’est ni enregistrée ni envoyée.',
     'near.filters': 'Selon les filtres actuels.',
-    'near.you': 'Vous êtes ici',
     'near.pick': 'Choisir un endroit sur la carte',
     'near.pickOther': 'Choisir un autre endroit',
     'near.picking': 'Cliquez sur la carte pour choisir un endroit (Échap pour annuler).',
@@ -270,6 +272,25 @@ const I18N = {
             'consultez le règlement pour les règles exactes.</p>' +
           '<p class="risk-info-note">Source : ' + LINK(DIALOG_URLS.refee, 'Décret 675-2026') + ', <em>Gazette officielle du Québec</em>, 20 mai 2026.</p>'
       },
+      category: {
+        title: 'Que signifient les catégories de plantes?',
+        body:
+          '<p>Dans les observations Sentinelle, la catégorie indique <strong>où et comment pousse la plante</strong> : ' +
+            'sur la terre ferme ou dans l’eau. Elle aide à savoir où la chercher et comment elle se propage.</p>' +
+          '<ul class="risk-info-list">' +
+            '<li><div><strong>Plantes de milieux terrestres :</strong> poussent sur la terre ferme (terrains, boisés, bords de route). ' +
+              '<em>Ex. : renouée du Japon, nerprun cathartique, alliaire officinale.</em></div></li>' +
+            '<li><div><strong>Plantes émergentes :</strong> enracinées sous l’eau ou en sol détrempé, avec des tiges et des feuilles qui dépassent de l’eau ' +
+              '(rives, marais, fossés). <em>Ex. : roseau commun, salicaire commune, butome à ombelle.</em></div></li>' +
+            '<li><div><strong>Plantes aquatiques flottantes :</strong> leurs feuilles flottent à la surface de l’eau. ' +
+              '<em>Ex. : châtaigne d’eau, faux-nymphéa pelté, hydrocharide grenouillette.</em></div></li>' +
+            '<li><div><strong>Plantes aquatiques submergées :</strong> poussent entièrement sous l’eau. <em>Ex. : myriophylle à épis.</em></div></li>' +
+          '</ul>' +
+          '<p>Les plantes aquatiques se propagent souvent d’un plan d’eau à l’autre par des fragments accrochés aux embarcations ' +
+            'et au matériel; il faut donc les nettoyer avant de changer de plan d’eau.</p>' +
+          '<p class="risk-info-note">Les observations iNaturalist n’ont pas de catégorie. Source : ' +
+            LINK(DIALOG_URLS.sentinel, 'Sentinelle – Espèces exotiques envahissantes') + ', MELCCFP (Données Québec).</p>'
+      },
       presence: {
         title: 'Que signifie le statut au Québec?',
         body:
@@ -321,7 +342,7 @@ const I18N = {
             '<li><strong>Vous en connaissez un?</strong> Utilisez « Suggérer un projet » sur la carte. Les suggestions apparaissent après vérification.</li>' +
           '</ul>' +
           '<p class="risk-info-note">Activez ou désactivez cette couche sous <strong>Couches</strong> sur la carte. Dans le catalogue des espèces, ' +
-            'utilisez « View projects &amp; initiatives » pour voir les projets liés à une espèce.</p>'
+            'utilisez « Voir les projets et initiatives » pour voir les projets liés à une espèce.</p>'
       }
     },
     // "Suggest a project" (site/memory.js)
@@ -443,7 +464,6 @@ const I18N = {
     'near.more': function (n) { return '+ ' + n + ' more species'; },
     'near.private': 'Your location stays in your browser: it isn’t saved or sent anywhere.',
     'near.filters': 'Based on the current filters.',
-    'near.you': 'You are here',
     'near.pick': 'Choose a spot on the map',
     'near.pickOther': 'Choose another spot',
     'near.picking': 'Click the map to choose a spot (Esc to cancel).',
@@ -572,6 +592,26 @@ const I18N = {
           '<p class="risk-info-note">Violations can lead to monetary penalties and fines. This is a summary, not legal advice; ' +
             'see the regulation for the exact rules.</p>' +
           '<p class="risk-info-note">Source: ' + LINK(DIALOG_URLS.refee, 'Décret 675-2026') + ', <em>Gazette officielle du Québec</em>, May 20, 2026.</p>'
+      },
+      category: {
+        title: 'What do the plant categories mean?',
+        body:
+          '<p>In Sentinelle records, the category says <strong>where and how the plant grows</strong>: ' +
+            'on land or in water. It tells you where to look for it and how it spreads.</p>' +
+          '<ul class="risk-info-list">' +
+            '<li><div><strong>Land plants</strong> (<em>Plantes de milieux terrestres</em>): grow on dry land (yards, woods, roadsides). ' +
+              '<em>E.g. Japanese knotweed, common buckthorn, garlic mustard.</em></div></li>' +
+            '<li><div><strong>Emergent plants</strong> (<em>Plantes émergentes</em>): rooted underwater or in soggy soil, with stems and leaves ' +
+              'rising above the water (shorelines, marshes, ditches). <em>E.g. common reed, purple loosestrife, flowering rush.</em></div></li>' +
+            '<li><div><strong>Floating aquatic plants</strong> (<em>Plantes aquatiques flottantes</em>): leaves float on the water’s surface. ' +
+              '<em>E.g. water chestnut, yellow floating heart, European frog-bit.</em></div></li>' +
+            '<li><div><strong>Submerged aquatic plants</strong> (<em>Plantes aquatiques submergées</em>): grow entirely underwater. ' +
+              '<em>E.g. Eurasian water-milfoil.</em></div></li>' +
+          '</ul>' +
+          '<p>Aquatic plants often spread between lakes and rivers as fragments caught on boats and equipment, ' +
+            'so clean them before moving to another body of water.</p>' +
+          '<p class="risk-info-note">iNaturalist records have no category. Source: ' +
+            LINK(DIALOG_URLS.sentinel, 'Sentinelle – Espèces exotiques envahissantes') + ', MELCCFP (Données Québec).</p>'
       },
       presence: {
         title: 'What does the Québec status mean?',
@@ -2927,6 +2967,68 @@ if (inatToggleEl) {
 
 
 // ============================================================
+// 14. RESET — the Reset button clears every filter
+// ============================================================
+document.getElementById('f-reset').addEventListener('click', function () {
+  filterState.risk = defaultRiskSet();
+  filterState.boroughs.clear();
+  filterState.species.clear();
+  filterState.years.clear();
+  filterState.accuracy = new Set(['precise', 'approximate']);
+  filterState.photo = false;
+  filterState.presence.clear();
+  filterState.priorityOnly = false;
+
+  selectedBorough = null;
+  selectedBoroughName = null;
+  selectedIsUnion = false;
+
+  document.querySelectorAll('input[data-risk]').forEach(function (cb) { cb.checked = cb.getAttribute('data-risk') !== 'unknown'; });
+  document.getElementById('f-risk-all').checked = true;
+
+  document.querySelectorAll('#f-borough-list input[data-boro]').forEach(function (cb) { cb.checked = false; });
+  document.getElementById('f-borough-all').checked = false;
+  document.getElementById('f-borough-metro').checked = false;
+
+  document.querySelectorAll('#f-species-list input[data-sp-key]').forEach(function (cb) { cb.checked = false; });
+  document.getElementById('f-species-all').checked = false;
+  if (spSearchInput) spSearchInput.value = '';
+  hideSpSuggest();
+
+  document.querySelectorAll('#f-year-list input[data-year]').forEach(function (cb) { cb.checked = false; });
+  const yearAllElReset = document.getElementById('f-year-all');
+  if (yearAllElReset) yearAllElReset.checked = true;
+
+  syncAccuracyCheckboxes();
+  document.getElementById('f-photo').checked = false;
+  document.querySelectorAll('#f-presence-list input[data-presence]').forEach(function (cb) { cb.checked = false; });
+  document.getElementById('f-priority').checked = false;
+  clustersEnabled = false;
+  mapMode = 'risk';
+  document.getElementById('f-map-mode').value = mapMode;
+  updateMapLegend();
+
+  sentinelVisible = false;
+  const sentinelCb = document.getElementById('f-sentinel');
+  if (sentinelCb) sentinelCb.checked = false;
+  buildSentinelLayer();
+
+  projectsVisible = true;
+  document.getElementById('f-projects').checked = true;
+  buildProjectLayer();
+
+  inatVisible = true;
+  const inatCb = document.getElementById('f-inat');
+  if (inatCb) inatCb.checked = true;
+
+  updateSummaries();
+  buildObsLayer();
+  clearHighlight();
+  renderSelectionPanel();
+});
+
+
+// ============================================================
 // 14b. DOWNLOAD — the records that pass the current filters, as a CSV.
 //      iNaturalist and Sentinelle together (each only if its layer is on),
 //      one row per record, same columns for both. Projects aren't included.
@@ -3015,68 +3117,6 @@ function downloadFilteredCsv() {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
 }
 document.getElementById('f-download').addEventListener('click', downloadFilteredCsv);
-
-
-// ============================================================
-// 14. RESET — the Reset button clears every filter
-// ============================================================
-document.getElementById('f-reset').addEventListener('click', function () {
-  filterState.risk = defaultRiskSet();
-  filterState.boroughs.clear();
-  filterState.species.clear();
-  filterState.years.clear();
-  filterState.accuracy = new Set(['precise', 'approximate']);
-  filterState.photo = false;
-  filterState.presence.clear();
-  filterState.priorityOnly = false;
-
-  selectedBorough = null;
-  selectedBoroughName = null;
-  selectedIsUnion = false;
-
-  document.querySelectorAll('input[data-risk]').forEach(function (cb) { cb.checked = cb.getAttribute('data-risk') !== 'unknown'; });
-  document.getElementById('f-risk-all').checked = true;
-
-  document.querySelectorAll('#f-borough-list input[data-boro]').forEach(function (cb) { cb.checked = false; });
-  document.getElementById('f-borough-all').checked = false;
-  document.getElementById('f-borough-metro').checked = false;
-
-  document.querySelectorAll('#f-species-list input[data-sp-key]').forEach(function (cb) { cb.checked = false; });
-  document.getElementById('f-species-all').checked = false;
-  if (spSearchInput) spSearchInput.value = '';
-  hideSpSuggest();
-
-  document.querySelectorAll('#f-year-list input[data-year]').forEach(function (cb) { cb.checked = false; });
-  const yearAllElReset = document.getElementById('f-year-all');
-  if (yearAllElReset) yearAllElReset.checked = true;
-
-  syncAccuracyCheckboxes();
-  document.getElementById('f-photo').checked = false;
-  document.querySelectorAll('#f-presence-list input[data-presence]').forEach(function (cb) { cb.checked = false; });
-  document.getElementById('f-priority').checked = false;
-  clustersEnabled = false;
-  mapMode = 'risk';
-  document.getElementById('f-map-mode').value = mapMode;
-  updateMapLegend();
-
-  sentinelVisible = false;
-  const sentinelCb = document.getElementById('f-sentinel');
-  if (sentinelCb) sentinelCb.checked = false;
-  buildSentinelLayer();
-
-  projectsVisible = true;
-  document.getElementById('f-projects').checked = true;
-  buildProjectLayer();
-
-  inatVisible = true;
-  const inatCb = document.getElementById('f-inat');
-  if (inatCb) inatCb.checked = true;
-
-  updateSummaries();
-  buildObsLayer();
-  clearHighlight();
-  renderSelectionPanel();
-});
 
 
 // ============================================================
@@ -3960,34 +4000,7 @@ document.addEventListener('click', function (e) {
 
 
 // ============================================================
-// 20. STORY OVERLAY — "About this map" modal
-// ============================================================
-(function () {
-  const openBtn  = document.getElementById('story-open');
-  const overlay  = document.getElementById('story-overlay');
-  const closeBtn = document.getElementById('story-close');
-  if (!openBtn || !overlay || !closeBtn) return;
-  function openStory() {
-    overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
-    closeBtn.focus();
-  }
-  function closeStory() {
-    overlay.hidden = true;
-    document.body.style.overflow = '';
-    openBtn.focus();
-  }
-  openBtn.addEventListener('click', openStory);
-  closeBtn.addEventListener('click', closeStory);
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeStory(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !overlay.hidden) closeStory();
-  });
-})();
-
-
-// ============================================================
-// 21. SENTINELLE LAYER (toggleable) — second dataset
+// 20. SENTINELLE LAYER (toggleable) — second dataset
 // ============================================================
 map.createPane('sentinelPane');
 map.getPane('sentinelPane').style.zIndex = 640;
@@ -4028,17 +4041,11 @@ function buildSentinelLayer() {
       onEachFeature: function (feature, layer) {
         const p = feature.properties;
 
-        const CATEGORY_EN = {
-          'Plante envahissante': 'Invasive plant',
-          'Plante exotique envahissante': 'Invasive exotic plant',
-          'Insecte': 'Insect',
-          'Poisson': 'Fish',
-          'Oiseau': 'Bird',
-          'Mammifère': 'Mammal',
-          'Amphibien': 'Amphibian',
-          'Reptile': 'Reptile',
-          'Mollusque': 'Mollusc',
-          'Crustacé': 'Crustacean'
+        const CATEGORY_EN = {   // the four categories in the Sentinelle plant data
+          'Plantes de milieux terrestres': 'Land plants',
+          'Plantes émergentes': 'Emergent plants',
+          'Plantes aquatiques flottantes': 'Floating aquatic plants',
+          'Plantes aquatiques submergées': 'Submerged aquatic plants'
         };
 
         const REGION_EN = {
@@ -4109,7 +4116,8 @@ function buildSentinelLayer() {
         if (date)     html += '<div><span class="lbl">' + t('pop.observed') + '</span>' + date + '</div>';
         if (region)   html += '<div><span class="lbl">' + t('pop.region') + '</span>' + region + '</div>';
         if (presence) html += '<div><span class="lbl">' + t('pop.presence') + '</span>' + presence + '</div>';
-        if (category) html += '<div class="popup-grid-wide"><span class="lbl">' + t('pop.category') + '</span>' + category + '</div>';
+        if (category) html += '<div class="popup-grid-wide"><span class="lbl">' + t('pop.category') + '</span>' +
+          '<button type="button" class="popup-status-link" data-info="category">' + escapeHtml(category) + '</button></div>';
         html += '</div>';
 
         layer.bindPopup(html, popupOptions({ maxWidth: 300, minWidth: 260 }));
@@ -4157,7 +4165,6 @@ fetch('data/sentinel_wgs84.geojson')
   })
   .then(function (data) {
     sentinelFeatures = data.features;
-    console.log('Sentinelle features loaded:', sentinelFeatures.length);
     buildYearList();   // pick up years only present in Sentinelle data
     if (sentinelVisible) buildSentinelLayer();
     applyRequestedSentinelSpecies();
@@ -4168,7 +4175,7 @@ fetch('data/sentinel_wgs84.geojson')
 
 
 // ============================================================
-// 22. COMMUNITY PROJECTS — maintained in data/projects.geojson
+// 21. COMMUNITY PROJECTS — maintained in data/projects.geojson
 // ============================================================
 map.createPane('projectPane');
 map.getPane('projectPane').style.zIndex = 660;

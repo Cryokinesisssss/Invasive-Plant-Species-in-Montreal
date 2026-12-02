@@ -3885,3 +3885,15 @@ h1, h2, .home-feature h3, .home-risk h3, .home-source h3,
   .risk-info-head { margin: 0 -16px 12px; padding: 12px 10px 10px 16px; }
   .risk-info h2 { font-size: 16.5px; }
 }
+
+/* ---- Home: "What is an invasive alien species?" ---- */
+.home-defn {
+  margin: -6px 0 18px; padding: 14px 18px;
+  background: #FBF8F0; border: 1px solid var(--paper-line); border-left: 4px solid var(--brand-accent);
+  border-radius: 4px; font-size: 16px; line-height: 1.55;
+}
+.home-sources-3 { grid-template-columns: repeat(3, 1fr); }
+.home-sources-3 .home-source { background: #fff; border-color: var(--paper-line); }
+.home-sources-3 .home-source p { line-height: 1.55; }
+@media (max-width: 860px) { .home-sources-3 { grid-template-columns: 1fr; } }
+

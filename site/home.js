@@ -29,6 +29,22 @@ const HOME_I18N = {
     'about.whoTitle': 'Pour qui',
     'about.who': 'Les gens de Montréal qui fréquentent les parcs et veulent savoir ce qui y pousse, ' +
       'ainsi que les étudiants et chercheurs qui consultent les observations d’espèces et les niveaux de risque.',
+    'eee.title': 'Qu’est-ce qu’une espèce exotique envahissante?',
+    'eee.defn': 'Selon le gouvernement du Québec, une espèce exotique envahissante est <strong>un végétal, un animal ou un microorganisme ' +
+      'introduit hors de son aire de répartition naturelle</strong>, dont l’établissement ou la propagation peut ' +
+      '<strong>menacer l’environnement, l’économie ou la société</strong>.',
+    'eee.howTitle': 'Comment arrivent-elles?',
+    'eee.how': 'Surtout par les <strong>activités humaines</strong>, volontaires ou accidentelles : le commerce international, ' +
+      'les embarcations et le matériel nautique mal nettoyés, ou des plantes de jardin ou d’aquarium abandonnées dans la nature. ' +
+      'Le réchauffement du climat pourrait aider certaines espèces à survivre et à se reproduire.',
+    'eee.whyTitle': 'Pourquoi est-ce un problème?',
+    'eee.why': 'Elles peuvent <strong>déplacer les espèces indigènes</strong> et altérer les habitats naturels. Leur contrôle est souvent ' +
+      'difficile et coûteux, et certaines nuisent à la santé ou aux activités de plein air, comme le canot et la randonnée. ' +
+      'Une fois établies, il est souvent impossible de les éradiquer : la <strong>prévention</strong> reste le meilleur moyen de lutter.',
+    'eee.notTitle': 'Exotique ne veut pas dire envahissante',
+    'eee.not': 'Certaines espèces exotiques font partie du paysage depuis longtemps, comme le <strong>pissenlit</strong> : elles ne sont ' +
+      'ni surveillées ni contrôlées. Une espèce est considérée comme envahissante quand elle menace l’environnement, l’économie ou la société.',
+    'eee.source': 'Source : <a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes/propos-especes" target="_blank" rel="noopener">À propos des espèces exotiques envahissantes</a>, gouvernement du Québec (mis à jour le 29 septembre 2026).',
     'feat.title': 'Sur la carte',
     'feat.filters': 'Filtres', 'feat.filtersText': 'Espèce, niveau de risque, arrondissement ou ville, année, précision de la localisation et photos.',
     'feat.views': 'Affichages', 'feat.viewsText': 'Points colorés selon le risque, points regroupés, densité, ou nombre d’espèces observées dans chaque arrondissement.',
@@ -107,6 +123,22 @@ const HOME_I18N = {
     'about.whoTitle': 'Who it’s for',
     'about.who': 'People in Montréal who spend time in parks and want to know what’s growing there, ' +
       'and students or researchers looking at species records and risk levels.',
+    'eee.title': 'What is an invasive alien species?',
+    'eee.defn': 'According to the Québec government, an invasive alien species is <strong>a plant, animal or micro-organism ' +
+      'introduced outside its natural range</strong>, whose establishment or spread can ' +
+      '<strong>threaten the environment, the economy or society</strong>.',
+    'eee.howTitle': 'How do they get here?',
+    'eee.how': 'Mostly through <strong>human activity</strong>, on purpose or by accident: international trade, ' +
+      'poorly cleaned boats and boating gear, or garden and aquarium plants dumped in the wild. ' +
+      'A warming climate could help some species survive and reproduce.',
+    'eee.whyTitle': 'Why is it a problem?',
+    'eee.why': 'They can <strong>push out native species</strong> and change natural habitats. Controlling them is often ' +
+      'difficult and costly, and some harm health or outdoor activities like canoeing and hiking. ' +
+      'Once established, they are often impossible to eradicate, so <strong>prevention</strong> is the best defence.',
+    'eee.notTitle': 'Alien doesn’t mean invasive',
+    'eee.not': 'Some alien species have been part of the landscape for a long time, like the <strong>dandelion</strong>; they are ' +
+      'neither monitored nor controlled. A species counts as invasive when it threatens the environment, the economy or society.',
+    'eee.source': 'Source: <a href="https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes/propos-especes" target="_blank" rel="noopener">À propos des espèces exotiques envahissantes</a> (in French), Government of Québec (updated September 29, 2026).',
     'feat.title': 'What’s on the map',
     'feat.filters': 'Filters', 'feat.filtersText': 'Species, risk level, borough or city, year, location accuracy and photos.',
     'feat.views': 'Map views', 'feat.viewsText': 'Points colored by risk, grouped points, a density view, or the number of species recorded in each borough.',

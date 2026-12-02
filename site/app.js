@@ -222,7 +222,7 @@ const I18N = {
     'sel.projects': 'Projets et initiatives', 'sel.unavailable': 'Indisponible', 'sel.loading': 'Chargement…',
     'sel.orgUnknown': 'Organisme non précisé', 'sel.orgNote': 'Regroupés par organisme responsable.',
     'sel.guidance': function (name) { return 'Ce que dit ' + name + ' sur les plantes envahissantes ↗'; },
-    'sel.guidanceNone': 'Que faire contre les plantes envahissantes',
+    'sel.guidanceNone': 'Agir contre les plantes envahissantes',
     // project popups
     'proj.site': 'Site du projet', 'proj.siteTip': 'Là où les travaux ont lieu',
     'proj.area': 'Secteur du projet (approximatif)', 'proj.areaTip': 'Emplacements exacts non cartographiés',
@@ -545,7 +545,7 @@ const I18N = {
     'sel.projects': 'Projects & initiatives', 'sel.unavailable': 'Unavailable', 'sel.loading': 'Loading…',
     'sel.orgUnknown': 'Unspecified organization', 'sel.orgNote': 'Grouped by credited organization(s).',
     'sel.guidance': function (name) { return 'What ' + name + ' says about invasive plants ↗'; },
-    'sel.guidanceNone': 'What you can do about invasive plants',
+    'sel.guidanceNone': 'Taking action against invasive plants',
     'proj.site': 'Project site', 'proj.siteTip': 'Where the work happens',
     'proj.area': 'Project area (approximate)', 'proj.areaTip': 'Exact spots not mapped',
     'proj.org': 'Organization address', 'proj.orgTip': 'Office or meeting point',

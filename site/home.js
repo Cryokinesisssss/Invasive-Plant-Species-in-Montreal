@@ -76,7 +76,7 @@ const HOME_I18N = {
       'et indiquer où elle se trouve; des professionnels du ministère valident et approuvent chaque signalement avant ' +
       'qu’il soit ajouté. Il y a beaucoup moins d’observations que sur iNaturalist et, comme pour iNaturalist, elles ' +
       'dépendent de qui les signale : ce n’est donc pas un inventaire complet.',
-    'do.title': 'Que faire',
+    'do.title': 'Agir contre les plantes envahissantes',
     'do.lede': 'Vous avez trouvé une plante qui vous semble envahissante? Signalez-la avec <a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener"><strong>Sentinelle</strong></a>, l’outil du gouvernement du Québec, ou sur ' +
       '<a href="https://www.inaturalist.org/" target="_blank" rel="noopener"><strong>iNaturalist</strong></a>; elle pourra ensuite apparaître sur cette carte. ' +
       'Pour l’identifier et l’enlever, commencez par la page du gouvernement du Québec, puis consultez celle de votre ville.',
@@ -170,7 +170,7 @@ const HOME_I18N = {
       'photograph it and report where it is; ministry professionals validate and approve each ' +
       'report before it is added. There are far fewer records than on iNaturalist, and like ' +
       'iNaturalist they depend on who reports, so they aren’t a complete survey.',
-    'do.title': 'What you can do',
+    'do.title': 'Taking action against invasive plants',
     'do.lede': 'Found a plant you think is invasive? Report it with <a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener"><strong>Sentinelle</strong></a>, the Québec government’s tool, or on ' +
       '<a href="https://www.inaturalist.org/" target="_blank" rel="noopener"><strong>iNaturalist</strong></a>; it may then appear on this map. ' +
       'To identify and remove it, start with the Québec government’s page, then check your city’s.',

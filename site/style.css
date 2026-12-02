@@ -3897,3 +3897,69 @@ h1, h2, .home-feature h3, .home-risk h3, .home-source h3,
 .home-sources-3 .home-source p { line-height: 1.55; }
 @media (max-width: 860px) { .home-sources-3 { grid-template-columns: 1fr; } }
 
+
+/* ---- Phones: two-row top bar so nothing runs off the screen ----
+   Row 1: leaf + site name (cut with "…" if needed) and EN | FR.
+   Row 2: the page links. The ::after spacer forces the line break. */
+@media (max-width: 700px) {
+  .topnav {
+    flex-wrap: wrap;
+    height: auto; min-height: 0; max-height: none;
+    padding: 5px 8px 4px;
+    row-gap: 3px;
+  }
+  .topnav::after { content: ''; order: 2; flex-basis: 100%; height: 0; }
+  .topnav-brand {
+    order: 0;
+    display: block;
+    flex: 1 1 0; min-width: 0;
+    margin-right: 8px;
+    font-size: 14.5px;
+    line-height: 26px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .topnav-brand::before { display: inline-block; vertical-align: -5px; margin-right: 7px; }
+  .lang-toggle { order: 1; }
+  .topnav-link { order: 3; height: 28px; padding: 4px 8px; font-size: 12px; }
+}
+
+/* ---- Phones: nothing hidden off the right edge ---- */
+@media (max-width: 999px) {
+  /* Filter chips wrap onto extra lines instead of scrolling sideways */
+  .compact-filters .filter-chips { flex-wrap: wrap; overflow-x: visible; }
+}
+@media (max-width: 700px) {
+  .topnav-link { padding: 4px 7px; }
+
+  /* Catalog cards: buttons may wrap their text, and the observation counts
+     get their own strip at the bottom instead of a gap beside the buttons */
+  .species-layout, .species-list, .species-card, .species-body { min-width: 0; max-width: 100%; }
+  .species-actions { padding-right: 0; }
+  .species-actions > * { white-space: normal; text-align: left; }
+  .species-card { padding-bottom: 34px; }   /* room for the counts in the bottom corner */
+  .species-pills .pill { white-space: normal; }
+  .species-card-head { flex-wrap: wrap; gap: 4px 10px; }
+  .species-tier-badge { white-space: normal; text-align: left; }
+
+  /* Map: show the whole "Points by risk" choice, and let the minimized
+     "All observations" bar title wrap instead of ending in "…" */
+  .compact-filters .map-mode-control select { max-width: none; }
+  .bp-title { font-size: 14px; white-space: normal; line-height: 1.2; }
+  .species-credit { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; padding-top: 10px; }
+
+  /* Map: the counts card goes under the "Suggest a project" button
+     (it was pinned to the window, so the taller top bar covered it) */
+  .map-status { position: absolute; top: 62px; right: 10px; }
+
+  /* Map credits: one line, swipe to read, kept left of the Trends button */
+  #map .leaflet-control-attribution {
+    max-width: calc(100vw - 112px);
+    margin-right: 104px;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 10px;
+    line-height: 16px;
+  }
+  #map .leaflet-control-attribution::-webkit-scrollbar { display: none; }
+}

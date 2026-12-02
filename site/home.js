@@ -79,8 +79,8 @@ const HOME_I18N = {
     'do.title': 'Que faire',
     'do.lede': 'Vous avez trouvé une plante qui vous semble envahissante? Signalez-la avec <a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener"><strong>Sentinelle</strong></a>, l’outil du gouvernement du Québec, ou sur ' +
       '<a href="https://www.inaturalist.org/" target="_blank" rel="noopener"><strong>iNaturalist</strong></a>; elle pourra ensuite apparaître sur cette carte. ' +
-      'Pour l’identifier et l’enlever, suivez les conseils de votre ville ou du Québec ci-dessous.',
-    'do.guidance': 'Les conseils de votre ville et du Québec',
+      'Pour l’identifier et l’enlever, commencez par la page du gouvernement du Québec, puis consultez celle de votre ville.',
+    'do.guidance': 'Les conseils du Québec et de votre ville',
     'do.none': function (cities, date) { return cities + ' n’ont pas encore de page sur les plantes envahissantes; leur service de l’environnement ou des travaux publics peut vous aider. Liens vérifiés en ' + date + '.'; },
     'do.checked': 'novembre 2026',
     'lim.title': 'Limites',
@@ -173,8 +173,8 @@ const HOME_I18N = {
     'do.title': 'What you can do',
     'do.lede': 'Found a plant you think is invasive? Report it with <a href="https://www.environnement.gouv.qc.ca/biodiversite/especes-exotiques-envahissantes/sentinelle.htm" target="_blank" rel="noopener"><strong>Sentinelle</strong></a>, the Québec government’s tool, or on ' +
       '<a href="https://www.inaturalist.org/" target="_blank" rel="noopener"><strong>iNaturalist</strong></a>; it may then appear on this map. ' +
-      'To identify and remove it, follow your city’s or Québec’s advice below.',
-    'do.guidance': 'Your city’s and Québec’s guidance',
+      'To identify and remove it, start with the Québec government’s page, then check your city’s.',
+    'do.guidance': 'Québec’s and your city’s guidance',
     'do.none': function (cities, date) { return cities + ' don’t have a page on invasive plants yet; their environment or public works department can help. Links checked ' + date + '.'; },
     'do.checked': 'November 2026',
     'lim.title': 'Limitations',

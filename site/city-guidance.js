@@ -76,8 +76,8 @@ const CITIES_WITHOUT_GUIDANCE = [
 const QUEBEC_GUIDANCE = {
   name: 'Gouvernement du Québec',
   url: 'https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/faune/gestion-faune-habitats-fauniques/gestion-especes-exotiques-envahissantes/propos-especes',
-  offers: 'About invasive species, the provincial list and rules (in French)',
-  offers_fr: 'À propos des espèces envahissantes, la liste et les règles provinciales'
+  offers: 'The most complete source: what invasive species are, the provincial list of species and the rules (in French)',
+  offers_fr: 'La source la plus complète : ce que sont les espèces envahissantes, la liste provinciale et les règles'
 };
 
 // Guidance for one boundary feature's municipality, or null if it has none
@@ -92,11 +92,16 @@ function guidanceForPlace(nom, type) {
   const list = document.getElementById('city-guidance-list');
   if (!list) return;
   const esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-  const rows = [MONTREAL_GUIDANCE].concat(Object.keys(CITY_GUIDANCE).sort(function (a, b) { return a.localeCompare(b, 'fr'); })
-    .map(function (k) { return Object.assign({ name: k }, CITY_GUIDANCE[k]); }), [QUEBEC_GUIDANCE]);
+  // Québec's page comes first and is highlighted: it is the most complete source,
+  // and many city pages only cover one or two species
+  const rows = [Object.assign({ featured: true }, QUEBEC_GUIDANCE), MONTREAL_GUIDANCE].concat(
+    Object.keys(CITY_GUIDANCE).sort(function (a, b) { return a.localeCompare(b, 'fr'); })
+      .map(function (k) { return Object.assign({ name: k }, CITY_GUIDANCE[k]); }));
   const fr = typeof PAGE_LANG === 'string' && PAGE_LANG === 'fr';   // set by site/home.js
   list.innerHTML = rows.map(function (g) {
-    return '<li><a href="' + esc(fr && g.url_fr ? g.url_fr : g.url) + '" target="_blank" rel="noopener">' + esc(fr && g.name_fr ? g.name_fr : g.name) + '</a>' +
+    return '<li' + (g.featured ? ' class="is-featured"' : '') + '>' +
+      (g.featured ? '<em class="guidance-tag">' + (fr ? 'Commencez ici' : 'Start here') + '</em>' : '') +
+      '<a href="' + esc(fr && g.url_fr ? g.url_fr : g.url) + '" target="_blank" rel="noopener">' + esc(fr && g.name_fr ? g.name_fr : g.name) + '</a>' +
       '<span>' + esc(fr && g.offers_fr ? g.offers_fr : g.offers) + '</span></li>';
   }).join('');
   const none = document.getElementById('city-guidance-none');

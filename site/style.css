@@ -3963,3 +3963,19 @@ h1, h2, .home-feature h3, .home-risk h3, .home-source h3,
   }
   #map .leaflet-control-attribution::-webkit-scrollbar { display: none; }
 }
+
+/* ---- Home: Québec's page is the featured guidance link ---- */
+.home-guidance li.is-featured {
+  grid-column: 1 / -1;
+  padding: 12px 16px; margin-bottom: 6px;
+  background: #FBF8F0; border: 1px solid var(--paper-line); border-left: 4px solid var(--brand-accent);
+  border-radius: 4px;
+}
+.home-guidance li.is-featured a { font-size: 17px; }
+.home-guidance li.is-featured span { font-size: 14px; color: var(--text); }
+.guidance-tag {
+  align-self: flex-start; margin-bottom: 4px; padding: 1px 8px;
+  font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  background: var(--brand-accent); color: var(--ink-green); border-radius: 2px;
+}
+

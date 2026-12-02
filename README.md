@@ -250,7 +250,6 @@ About page.
 - **What I decided or changed:**
   - I asked for French first, following the lab instructions.
   - I removed the counts next to the taxa because they looked messy.
-  - I turned down satellite view after it checked Esri's terms.
   - I chose "near me" over a "first records" feature after pointing out that
     excluded iNaturalist records would make it inaccurate.
   - I asked for a choice of distance and a way to pick a spot directly.
@@ -262,7 +261,7 @@ About page.
 - **What stayed mine:** the project idea, the risk tiers and species list, the
   colours and design direction, the story text, which features to build or drop,
   and reviewing the French.
-- **What I don't fully understand yet:** TODO: add one thing in your own words.
+- **What I don't fully understand yet:** What I don't understand is how clicks are handled. Several parts of the map react to the same click, so the order they hear it matters. For example, stopPropagation (app.js:3935) stops a borough click from also closing its panel. A close second is that the data files load in a random order, so the code has to check that each one has arrived before using it.
 
 ---
 

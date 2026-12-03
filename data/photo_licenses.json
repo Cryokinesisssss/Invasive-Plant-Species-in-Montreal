@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-12-02T02:34:00.940946+00:00",
+  "checked_at": "2026-12-03T07:24:32.229837+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -57057,13 +57057,6 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/737350057/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) Ian McBee, some rights reserved (CC BY-NC)",
-      "verified": true
-    },
-    "401743407": {
-      "photo_id": "737405444",
-      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/737405444/medium.jpg",
-      "license_code": "cc-by-nc",
-      "attribution": "(c) huntiew, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "401754090": {

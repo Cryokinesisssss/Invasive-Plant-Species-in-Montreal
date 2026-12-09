@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-12-08T18:30:29.826982+00:00",
+  "checked_at": "2026-12-09T21:02:58.610814+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -58641,6 +58641,13 @@
       "attribution": "(c) Elise Pinsonneault, some rights reserved (CC BY-NC)",
       "verified": true
     },
+    "409719077": {
+      "photo_id": "753398465",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/753398465/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) davboula, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
     "409744090": {
       "photo_id": "753450160",
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/753450160/medium.jpg",
@@ -67286,6 +67293,13 @@
       "attribution": "(c) Jennifer, some rights reserved (CC BY-NC)",
       "verified": true
     },
+    "229212645": {
+      "photo_id": "406846883",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/406846883/medium.jpg",
+      "license_code": "cc0",
+      "attribution": "no rights reserved",
+      "verified": true
+    },
     "229399351": {
       "photo_id": "407193951",
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/407193951/medium.jpeg",
@@ -71692,6 +71706,13 @@
     "404188734": {
       "photo_id": "742223914",
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/742223914/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) Annakim, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "404189443": {
+      "photo_id": "742225416",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/742225416/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) Annakim, some rights reserved (CC BY-NC)",
       "verified": true

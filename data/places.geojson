@@ -203950,6 +203950,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5710103889,
+          45.52747625
+        ]
+      },
+      "properties": {
+        "id": "229212645",
+        "observed_on": "2024-07-01",
+        "time_observed_at": "2024-07-01 13:48:00 UTC",
+        "user_login": "stariplativky",
+        "license": "CC0",
+        "photo_license": "CC0",
+        "photo_attribution": "no rights reserved",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/229212645",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/406846883/medium.jpg",
+        "place_guess": "Le Plateau-Mont-Royal, Montreal, QC, Canada",
+        "place_town_name": "",
+        "species_guess": "common valerian",
+        "scientific_name": "Valeriana officinalis",
+        "common_name": "common valerian",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "56160",
+        "positional_accuracy": "",
+        "public_positional_accuracy": "",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.7313216667,
           45.5289283333
         ]
@@ -350581,6 +350618,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.7581361111,
+          45.5103222222
+        ]
+      },
+      "properties": {
+        "id": "404189443",
+        "observed_on": "2026-09-21",
+        "time_observed_at": "2026-09-21 18:51:00 UTC",
+        "user_login": "annakimproulx",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Annakim, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/404189443",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/742225416/medium.jpg",
+        "place_guess": "Communauté-Urbaine-de-Montréal, Québec, Canada",
+        "place_town_name": "",
+        "species_guess": "Iris pseudacorus",
+        "scientific_name": "Iris pseudacorus",
+        "common_name": "Yellow Iris",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "47779",
+        "positional_accuracy": "",
+        "public_positional_accuracy": "",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.91514261,
           45.47437545
         ]
@@ -354753,6 +354827,43 @@
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "moderate",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.7582027778,
+          45.5116194444
+        ]
+      },
+      "properties": {
+        "id": "409719077",
+        "observed_on": "2026-09-21",
+        "time_observed_at": "2026-09-21 18:39:00 UTC",
+        "user_login": "davboula",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) davboula, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/409719077",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/753398465/medium.jpg",
+        "place_guess": "Ahuntsic-Cartierville, Montréal, QC, Canada",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "12",
+        "public_positional_accuracy": "12",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
         "presence": "Established",
         "banned": true
       }

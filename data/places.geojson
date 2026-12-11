@@ -357870,6 +357870,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.9322333333,
+          45.4724138889
+        ]
+      },
+      "properties": {
+        "id": "412029495",
+        "observed_on": "2026-10-02",
+        "time_observed_at": "2026-10-02 15:08:00 UTC",
+        "user_login": "lutite",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Jules Chanrond, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/412029495",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/758073163/medium.jpg",
+        "place_guess": "Pierrefonds, Montréal, QC, Canada",
+        "place_town_name": "",
+        "species_guess": "Salicaire commune",
+        "scientific_name": "Lythrum salicaria",
+        "common_name": "purple loosestrife",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "61321",
+        "positional_accuracy": "",
+        "public_positional_accuracy": "",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.51139,
           45.67856
         ]

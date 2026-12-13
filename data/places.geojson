@@ -363155,6 +363155,228 @@
         "presence": "Established",
         "banned": true
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9212910385,
+          45.4413680766
+        ]
+      },
+      "properties": {
+        "id": "420007542",
+        "observed_on": "2026-12-12",
+        "time_observed_at": "2026-12-12 16:03:21 UTC",
+        "user_login": "renard_frak",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420007542",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774146276/medium.jpg",
+        "place_guess": "Île de Montréal, Ste-Anne-de-Bellevue, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun cathartique",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "6",
+        "public_positional_accuracy": "6",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9287033156,
+          45.4409703865
+        ]
+      },
+      "properties": {
+        "id": "420008198",
+        "observed_on": "2026-12-12",
+        "time_observed_at": "2026-12-12 17:19:58 UTC",
+        "user_login": "renard_frak",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420008198",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774147656/medium.jpg",
+        "place_guess": "Île de Montréal, Senneville, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Roseau commun d'Eurasie",
+        "scientific_name": "Phragmites australis australis",
+        "common_name": "European common reed",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "556361",
+        "positional_accuracy": "6",
+        "public_positional_accuracy": "6",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.929809072,
+          45.4413268554
+        ]
+      },
+      "properties": {
+        "id": "420008324",
+        "observed_on": "2026-12-12",
+        "time_observed_at": "2026-12-12 17:43:39 UTC",
+        "user_login": "renard_frak",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420008324",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774148038/medium.jpg",
+        "place_guess": "Île de Montréal, Senneville, QC, CA",
+        "place_town_name": "",
+        "species_guess": "érable ginnala",
+        "scientific_name": "Acer ginnala",
+        "common_name": "Amur Maple",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "123638",
+        "positional_accuracy": "6",
+        "public_positional_accuracy": "6",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9395964334,
+          45.4394008263
+        ]
+      },
+      "properties": {
+        "id": "420008709",
+        "observed_on": "2026-12-12",
+        "time_observed_at": "2026-12-12 18:39:07 UTC",
+        "user_login": "renard_frak",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420008709",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774148575/medium.jpg",
+        "place_guess": "Île de Montréal, Senneville, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun cathartique",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "6",
+        "public_positional_accuracy": "6",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9277937812,
+          45.4412363465
+        ]
+      },
+      "properties": {
+        "id": "420008786",
+        "observed_on": "2026-12-12",
+        "time_observed_at": "2026-12-12 19:07:38 UTC",
+        "user_login": "renard_frak",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420008786",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774148751/medium.jpg",
+        "place_guess": "Île de Montréal, Senneville, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Roseau commun d'Eurasie",
+        "scientific_name": "Phragmites australis australis",
+        "common_name": "European common reed",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "556361",
+        "positional_accuracy": "20",
+        "public_positional_accuracy": "20",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.911620238,
+          45.4402749114
+        ]
+      },
+      "properties": {
+        "id": "420008986",
+        "observed_on": "2026-12-12",
+        "time_observed_at": "2026-12-12 20:01:05 UTC",
+        "user_login": "renard_frak",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420008986",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774149154/medium.jpg",
+        "place_guess": "Île de Montréal, Ste-Anne-de-Bellevue, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun cathartique",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "6",
+        "public_positional_accuracy": "6",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
     }
   ]
 }

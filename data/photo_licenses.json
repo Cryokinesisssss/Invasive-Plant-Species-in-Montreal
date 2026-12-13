@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-12-12T22:14:39.932061+00:00",
+  "checked_at": "2026-12-13T21:40:28.679701+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -60158,6 +60158,48 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/773128381/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) curiocollector, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "420007542": {
+      "photo_id": "774146276",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774146276/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "420008198": {
+      "photo_id": "774147656",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774147656/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "420008324": {
+      "photo_id": "774148038",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774148038/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "420008709": {
+      "photo_id": "774148575",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774148575/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "420008786": {
+      "photo_id": "774148751",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774148751/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "420008986": {
+      "photo_id": "774149154",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774149154/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "2394341": {

@@ -363377,6 +363377,80 @@
         "presence": "Established",
         "banned": true
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5324585833,
+          45.5110921833
+        ]
+      },
+      "properties": {
+        "id": "420061494",
+        "observed_on": "2026-11-29",
+        "time_observed_at": "2026-11-29 14:53:00 UTC",
+        "user_login": "tonybatista",
+        "license": "CC-BY",
+        "photo_license": "CC-BY",
+        "photo_attribution": "(c) Anthony Batista, some rights reserved (CC BY)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420061494",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774258389/medium.jpg",
+        "place_guess": "Ville-Marie, Montreal, QC, Canada",
+        "place_town_name": "",
+        "species_guess": "Norway maple",
+        "scientific_name": "Acer platanoides",
+        "common_name": "Norway maple",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54763",
+        "positional_accuracy": "50",
+        "public_positional_accuracy": "50",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5349650667,
+          45.5173980833
+        ]
+      },
+      "properties": {
+        "id": "420061502",
+        "observed_on": "2026-11-29",
+        "time_observed_at": "2026-11-29 16:36:00 UTC",
+        "user_login": "tonybatista",
+        "license": "CC-BY",
+        "photo_license": "CC-BY",
+        "photo_attribution": "(c) Anthony Batista, some rights reserved (CC BY)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420061502",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774258586/medium.jpg",
+        "place_guess": "Ville-Marie, Montreal, QC, Canada",
+        "place_town_name": "",
+        "species_guess": "winged euonymus",
+        "scientific_name": "Euonymus alatus",
+        "common_name": "winged euonymus",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "117433",
+        "positional_accuracy": "50",
+        "public_positional_accuracy": "50",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "unknown",
+        "presence": "",
+        "banned": false
+      }
     }
   ]
 }

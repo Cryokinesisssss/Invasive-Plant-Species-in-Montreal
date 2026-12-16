@@ -239599,11 +239599,11 @@
         "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503975182/medium.jpg",
         "place_guess": "Île de Montréal, Beaconsfield, QC, CA",
         "place_town_name": "",
-        "species_guess": "yellow archangel",
-        "scientific_name": "Lamium galeobdolon",
-        "common_name": "yellow archangel",
+        "species_guess": "Variegated Yellow Archangel",
+        "scientific_name": "Lamium galeobdolon argentatum",
+        "common_name": "Variegated Yellow Archangel",
         "iconic_taxon_name": "Plantae",
-        "taxon_id": "204339",
+        "taxon_id": "707386",
         "positional_accuracy": "7",
         "public_positional_accuracy": "7",
         "coordinates_obscured": false,
@@ -363449,6 +363449,43 @@
         "taxon_geoprivacy": "open",
         "risk": "unknown",
         "presence": "",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.758021582,
+          45.4779681023
+        ]
+      },
+      "properties": {
+        "id": "420322257",
+        "observed_on": "2023-08-01",
+        "time_observed_at": "2023-08-01 11:02:00 UTC",
+        "user_login": "lambertg",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) lambertg, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420322257",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774794463/medium.jpg",
+        "place_guess": "Saint-Laurent, Montréal, QC, Canada",
+        "place_town_name": "",
+        "species_guess": "Salicaire commune",
+        "scientific_name": "Lythrum salicaria",
+        "common_name": "purple loosestrife",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "61321",
+        "positional_accuracy": "2",
+        "public_positional_accuracy": "2",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
         "banned": false
       }
     }

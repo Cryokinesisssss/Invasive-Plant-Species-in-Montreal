@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-12-15T01:47:12.124522+00:00",
+  "checked_at": "2026-12-16T02:23:34.238319+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -60214,6 +60214,13 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774258586/medium.jpg",
       "license_code": "cc-by",
       "attribution": "(c) Anthony Batista, some rights reserved (CC BY)",
+      "verified": true
+    },
+    "420322257": {
+      "photo_id": "774794463",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/774794463/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) lambertg, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "2394341": {

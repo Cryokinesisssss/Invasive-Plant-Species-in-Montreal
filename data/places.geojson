@@ -349952,6 +349952,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5528632337,
+          45.5617268573
+        ]
+      },
+      "properties": {
+        "id": "403388635",
+        "observed_on": "2026-09-25",
+        "time_observed_at": "2026-09-25 22:15:01 UTC",
+        "user_login": "vincent_villeneuve",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Vincent Villeneuve, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/403388635",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/740638905/medium.jpg",
+        "place_guess": "Rue Sherbrooke E, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Aulne glutineux",
+        "scientific_name": "Alnus glutinosa",
+        "common_name": "common alder",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "966205",
+        "positional_accuracy": "42",
+        "public_positional_accuracy": "42",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.9450528701,
           45.4589899813
         ]

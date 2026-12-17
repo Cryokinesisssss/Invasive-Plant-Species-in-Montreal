@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-12-16T17:18:18.603272+00:00",
+  "checked_at": "2026-12-17T13:08:50.741214+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -57785,6 +57785,13 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/742332972/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) Zoë Topshee, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "403388635": {
+      "photo_id": "740638905",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/740638905/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) Vincent Villeneuve, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "403391061": {

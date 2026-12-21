@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-12-20T12:20:21.768280+00:00",
+  "checked_at": "2026-12-21T15:25:17.437009+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -60242,6 +60242,34 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/775533047/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) François Rousseu, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "421022733": {
+      "photo_id": "776201334",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/776201334/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) Robert W. Harding, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "421026856": {
+      "photo_id": "776209446",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/776209446/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "421027860": {
+      "photo_id": "776211295",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/776211295/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "421027894": {
+      "photo_id": "776211465",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/776211465/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "2394341": {

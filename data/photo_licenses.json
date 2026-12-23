@@ -1,6 +1,6 @@
 {
   "source": "iNaturalist API observation photo metadata",
-  "checked_at": "2026-12-22T14:03:49.921062+00:00",
+  "checked_at": "2026-12-23T13:52:46.670492+00:00",
   "photos": {
     "4276938": {
       "photo_id": "5126423",
@@ -10722,6 +10722,13 @@
     "95176748": {
       "photo_id": "157978143",
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157978143/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) minseokim, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "95177920": {
+      "photo_id": "157976934",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157976934/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) minseokim, some rights reserved (CC BY-NC)",
       "verified": true
@@ -24222,6 +24229,13 @@
       "attribution": "(c) Alison Place, some rights reserved (CC BY-NC)",
       "verified": true
     },
+    "177986389": {
+      "photo_id": "309652008",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/309652008/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
     "177990482": {
       "photo_id": "309643017",
       "image_url": "https://static.inaturalist.org/photos/309643017/medium.jpeg",
@@ -29645,6 +29659,13 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/377128973/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) Michel Goulet, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "213413015": {
+      "photo_id": "377161153",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/377161153/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "213430577": {
@@ -38493,6 +38514,20 @@
       "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/502973856/medium.jpg",
       "license_code": "cc-by-nc",
       "attribution": "(c) taloug, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "280326845": {
+      "photo_id": "503461321",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503461321/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
+      "verified": true
+    },
+    "280326874": {
+      "photo_id": "503461404",
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503461404/medium.jpg",
+      "license_code": "cc-by-nc",
+      "attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
       "verified": true
     },
     "280334467": {

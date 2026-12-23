@@ -65126,6 +65126,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5820881152,
+          45.511353603
+        ]
+      },
+      "properties": {
+        "id": "95177920",
+        "observed_on": "2021-09-17",
+        "time_observed_at": "2021-09-17 19:05:00 UTC",
+        "user_login": "minseokim",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) minseokim, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/95177920",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157976934/medium.jpg",
+        "place_guess": "McGill University, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "black locust",
+        "scientific_name": "Robinia pseudoacacia",
+        "common_name": "black locust",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "56088",
+        "positional_accuracy": "4",
+        "public_positional_accuracy": "4",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.579405552,
           45.511539562
         ]
@@ -142400,7 +142437,7 @@
         "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/299294487/medium.jpeg",
         "place_guess": "Montréal",
         "place_town_name": "",
-        "species_guess": "yellow archangel",
+        "species_guess": "Lamier jaune",
         "scientific_name": "Lamium galeobdolon",
         "common_name": "yellow archangel",
         "iconic_taxon_name": "Plantae",
@@ -148468,11 +148505,11 @@
         "image_url": "",
         "place_guess": "Montréal-Est, QC, Canada",
         "place_town_name": "",
-        "species_guess": "Lamier jaune",
-        "scientific_name": "Lamium galeobdolon",
-        "common_name": "yellow archangel",
+        "species_guess": "Lamier jaune à feuilles argentées",
+        "scientific_name": "Lamium galeobdolon argentatum",
+        "common_name": "Variegated Yellow Archangel",
         "iconic_taxon_name": "Plantae",
-        "taxon_id": "204339",
+        "taxon_id": "707386",
         "positional_accuracy": "",
         "public_positional_accuracy": "",
         "coordinates_obscured": false,
@@ -152214,6 +152251,43 @@
         "public_positional_accuracy": "14",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.9222209994,
+          45.4393127701
+        ]
+      },
+      "properties": {
+        "id": "177986389",
+        "observed_on": "2023-08-12",
+        "time_observed_at": "2023-08-12 13:19:23 UTC",
+        "user_login": "a_leneyg",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/177986389",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/309652008/medium.jpg",
+        "place_guess": "Île de Montréal, Ste-Anne-de-Bellevue, QC, CA",
+        "place_town_name": "",
+        "species_guess": "valériane officinale",
+        "scientific_name": "Valeriana officinalis",
+        "common_name": "common valerian",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "56160",
+        "positional_accuracy": "3",
+        "public_positional_accuracy": "3",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
         "risk": "low",
         "presence": "Established",
         "banned": false
@@ -185591,6 +185665,43 @@
         "risk": "low",
         "presence": "Established",
         "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.7444096525,
+          45.5129953148
+        ]
+      },
+      "properties": {
+        "id": "213413015",
+        "observed_on": "2023-10-12",
+        "time_observed_at": "2023-10-12 18:53:13 UTC",
+        "user_login": "a_leneyg",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/213413015",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/377161153/medium.jpg",
+        "place_guess": "Île de Montréal, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Roseau commun d'Eurasie",
+        "scientific_name": "Phragmites australis australis",
+        "common_name": "European common reed",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "556361",
+        "positional_accuracy": "4",
+        "public_positional_accuracy": "4",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
       }
     },
     {
@@ -239202,6 +239313,80 @@
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5934658256,
+          45.5057330244
+        ]
+      },
+      "properties": {
+        "id": "280326845",
+        "observed_on": "2024-10-02",
+        "time_observed_at": "2024-10-02 15:08:47 UTC",
+        "user_login": "a_leneyg",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/280326845",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503461321/medium.jpg",
+        "place_guess": "Cimetière Notre-Dame-des-Neiges, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Épine-vinette commune",
+        "scientific_name": "Berberis vulgaris",
+        "common_name": "European barberry",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "75758",
+        "positional_accuracy": "7",
+        "public_positional_accuracy": "7",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "unknown",
+        "presence": "",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5970174722,
+          45.509387796
+        ]
+      },
+      "properties": {
+        "id": "280326874",
+        "observed_on": "2024-10-02",
+        "time_observed_at": "2024-10-02 15:39:02 UTC",
+        "user_login": "a_leneyg",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/280326874",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/503461404/medium.jpg",
+        "place_guess": "Cimetière Notre-Dame-des-Neiges, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Épine-vinette de Thunberg",
+        "scientific_name": "Berberis thunbergii",
+        "common_name": "Japanese barberry",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "58727",
+        "positional_accuracy": "4",
+        "public_positional_accuracy": "4",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "moderate",
         "presence": "Established",
         "banned": true
       }

@@ -230756,7 +230756,7 @@
         "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/489360337/medium.jpg",
         "place_guess": "Montréal, QC, CA",
         "place_town_name": "",
-        "species_guess": "Lamier jaune",
+        "species_guess": "yellow archangel",
         "scientific_name": "Lamium galeobdolon",
         "common_name": "yellow archangel",
         "iconic_taxon_name": "Plantae",
@@ -289993,11 +289993,11 @@
         "image_url": "",
         "place_guess": "Rue de la Commune O, Montréal, QC, CA",
         "place_town_name": "",
-        "species_guess": "yellow archangel",
-        "scientific_name": "Lamium galeobdolon",
-        "common_name": "yellow archangel",
+        "species_guess": "Variegated Yellow Archangel",
+        "scientific_name": "Lamium galeobdolon argentatum",
+        "common_name": "Variegated Yellow Archangel",
         "iconic_taxon_name": "Plantae",
-        "taxon_id": "204339",
+        "taxon_id": "707386",
         "positional_accuracy": "43",
         "public_positional_accuracy": "43",
         "coordinates_obscured": false,
@@ -352986,6 +352986,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5631445,
+          45.4573547
+        ]
+      },
+      "properties": {
+        "id": "406567645",
+        "observed_on": "2026-10-07",
+        "time_observed_at": "2026-10-07 14:44:04 UTC",
+        "user_login": "christophedumoulin",
+        "license": "",
+        "photo_license": "",
+        "photo_attribution": "(c) Christophe Dumoulin, all rights reserved",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/406567645",
+        "image_url": "",
+        "place_guess": "LaSalle / 2e Avenue, Montréal, QC H4H 1N8, Canada",
+        "place_town_name": "",
+        "species_guess": "Roseau commun d'Eurasie",
+        "scientific_name": "Phragmites australis australis",
+        "common_name": "European common reed",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "556361",
+        "positional_accuracy": "60",
+        "public_positional_accuracy": "60",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.5631429793,
           45.4552520174
         ]
@@ -359646,6 +359683,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5692014272,
+          45.4471706867
+        ]
+      },
+      "properties": {
+        "id": "414350042",
+        "observed_on": "2026-11-12",
+        "time_observed_at": "2026-11-12 14:55:59 UTC",
+        "user_login": "christophedumoulin",
+        "license": "",
+        "photo_license": "",
+        "photo_attribution": "(c) Christophe Dumoulin, all rights reserved",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/414350042",
+        "image_url": "",
+        "place_guess": "LaSalle / Richard, Montréal, QC H4H 1P4, Canada",
+        "place_town_name": "",
+        "species_guess": "Nerprun cathartique",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "2",
+        "public_positional_accuracy": "2",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.6759031844,
           45.5153577255
         ]
@@ -359720,6 +359794,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5756540789,
+          45.4418409816
+        ]
+      },
+      "properties": {
+        "id": "414356973",
+        "observed_on": "2026-11-12",
+        "time_observed_at": "2026-11-12 15:38:36 UTC",
+        "user_login": "ghislaine_leclerc",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Ghislaine Leclerc, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/414356973",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762782157/medium.jpg",
+        "place_guess": "Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "9",
+        "public_positional_accuracy": "9",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.575472862,
           45.4420674647
         ]
@@ -359782,6 +359893,43 @@
         "taxon_id": "54811",
         "positional_accuracy": "3",
         "public_positional_accuracy": "3",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5752878674,
+          45.4422033871
+        ]
+      },
+      "properties": {
+        "id": "414357791",
+        "observed_on": "2026-11-12",
+        "time_observed_at": "2026-11-12 15:45:18 UTC",
+        "user_login": "ghislaine_leclerc",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Ghislaine Leclerc, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/414357791",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762783643/medium.jpg",
+        "place_guess": "Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "7",
+        "public_positional_accuracy": "7",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "high",
@@ -360386,6 +360534,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5739137629,
+          45.4434444375
+        ]
+      },
+      "properties": {
+        "id": "414362426",
+        "observed_on": "2026-11-12",
+        "time_observed_at": "2026-11-12 16:13:20 UTC",
+        "user_login": "christophedumoulin",
+        "license": "",
+        "photo_license": "",
+        "photo_attribution": "(c) Christophe Dumoulin, all rights reserved",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/414362426",
+        "image_url": "",
+        "place_guess": "LaSalle / Valiquette, Montréal, QC H4H 1P9, Canada",
+        "place_town_name": "",
+        "species_guess": "Nerprun cathartique",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "8",
+        "public_positional_accuracy": "8",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.574029208,
           45.443411366
         ]
@@ -360411,6 +360596,43 @@
         "taxon_id": "55972",
         "positional_accuracy": "6",
         "public_positional_accuracy": "6",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5738299139,
+          45.4435306902
+        ]
+      },
+      "properties": {
+        "id": "414362946",
+        "observed_on": "2026-11-12",
+        "time_observed_at": "2026-11-12 16:15:55 UTC",
+        "user_login": "ghislaine_leclerc",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Ghislaine Leclerc, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/414362946",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762793497/medium.jpg",
+        "place_guess": "Boul Lasalle, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "3",
+        "public_positional_accuracy": "3",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "high",
@@ -360596,6 +360818,43 @@
         "taxon_id": "55972",
         "positional_accuracy": "9",
         "public_positional_accuracy": "9",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5732541418,
+          45.4438497594
+        ]
+      },
+      "properties": {
+        "id": "414364574",
+        "observed_on": "2026-11-12",
+        "time_observed_at": "2026-11-12 16:27:21 UTC",
+        "user_login": "ghislaine_leclerc",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Ghislaine Leclerc, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/414364574",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762796610/medium.jpg",
+        "place_guess": "Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "5",
+        "public_positional_accuracy": "5",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "high",
@@ -360818,6 +361077,43 @@
         "taxon_id": "55972",
         "positional_accuracy": "7",
         "public_positional_accuracy": "7",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5729932378,
+          45.444221616
+        ]
+      },
+      "properties": {
+        "id": "414366075",
+        "observed_on": "2026-11-12",
+        "time_observed_at": "2026-11-12 16:37:14 UTC",
+        "user_login": "ghislaine_leclerc",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Ghislaine Leclerc, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/414366075",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762799669/medium.jpg",
+        "place_guess": "Boul Lasalle, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "6",
+        "public_positional_accuracy": "6",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "high",
@@ -362643,6 +362939,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5596781997,
+          45.4677646
+        ]
+      },
+      "properties": {
+        "id": "416152514",
+        "observed_on": "2026-11-21",
+        "time_observed_at": "2026-11-21 18:23:24 UTC",
+        "user_login": "emmanita",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Emmanita, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/416152514",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/766365461/medium.jpg",
+        "place_guess": "Gaétan-Laberge / Rhéaume, Montréal, QC H4G 3C1, Canada",
+        "place_town_name": "",
+        "species_guess": "common buckthorn",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "",
+        "public_positional_accuracy": "",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.9195654306,
           45.4414905924
         ]
@@ -363741,6 +364074,43 @@
         "taxon_id": "56160",
         "positional_accuracy": "7",
         "public_positional_accuracy": "7",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5150820031,
+          45.6883014331
+        ]
+      },
+      "properties": {
+        "id": "420693521",
+        "observed_on": "2026-06-27",
+        "time_observed_at": "2026-06-27 19:32:00 UTC",
+        "user_login": "frousseu",
+        "license": "CC0",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) François Rousseu, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/420693521",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/775533035/medium.jpg",
+        "place_guess": "Communauté-Urbaine-de-Montréal, Québec, Canada",
+        "place_town_name": "",
+        "species_guess": "Robinia pseudoacacia",
+        "scientific_name": "Robinia pseudoacacia",
+        "common_name": "black locust",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "56088",
+        "positional_accuracy": "11",
+        "public_positional_accuracy": "11",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "low",

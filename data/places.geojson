@@ -174618,7 +174618,7 @@
         "observed_on": "2023-09-01",
         "time_observed_at": "2023-09-01 23:12:32 UTC",
         "user_login": "frogspotter",
-        "license": "CC-BY-SA",
+        "license": "CC-BY-NC",
         "photo_license": "CC-BY",
         "photo_attribution": "(c) frogspotter, some rights reserved (CC BY)",
         "photo_present": true,
@@ -198899,11 +198899,11 @@
         "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/393964866/medium.jpg",
         "place_guess": "Île de Montréal, Montréal, QC, CA",
         "place_town_name": "",
-        "species_guess": "yellow archangel",
-        "scientific_name": "Lamium galeobdolon",
-        "common_name": "yellow archangel",
+        "species_guess": "Variegated Yellow Archangel",
+        "scientific_name": "Lamium galeobdolon argentatum",
+        "common_name": "Variegated Yellow Archangel",
         "iconic_taxon_name": "Plantae",
-        "taxon_id": "204339",
+        "taxon_id": "707386",
         "positional_accuracy": "5",
         "public_positional_accuracy": "5",
         "coordinates_obscured": false,
@@ -227676,7 +227676,7 @@
         "observed_on": "2024-10-31",
         "time_observed_at": "2024-10-31 20:07:21 UTC",
         "user_login": "frogspotter",
-        "license": "CC-BY-SA",
+        "license": "CC-BY-NC",
         "photo_license": "CC-BY",
         "photo_attribution": "(c) frogspotter, some rights reserved (CC BY)",
         "photo_present": true,
@@ -227750,7 +227750,7 @@
         "observed_on": "2024-10-31",
         "time_observed_at": "2024-10-31 21:15:28 UTC",
         "user_login": "frogspotter",
-        "license": "CC-BY-SA",
+        "license": "CC-BY-NC",
         "photo_license": "CC-BY",
         "photo_attribution": "(c) frogspotter, some rights reserved (CC BY)",
         "photo_present": true,
@@ -294415,6 +294415,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5624916667,
+          45.4561116667
+        ]
+      },
+      "properties": {
+        "id": "356586554",
+        "observed_on": "2026-04-28",
+        "time_observed_at": "2026-04-28 19:44:08 UTC",
+        "user_login": "patrice_dupont",
+        "license": "CC-BY",
+        "photo_license": "CC-BY",
+        "photo_attribution": "(c) Patrice Dupont, some rights reserved (CC BY)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/356586554",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/650287663/medium.jpg",
+        "place_guess": "Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Robinier faux-acacia",
+        "scientific_name": "Robinia pseudoacacia",
+        "common_name": "black locust",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "56088",
+        "positional_accuracy": "9",
+        "public_positional_accuracy": "9",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.59845,
           45.4441716667
         ]
@@ -296623,6 +296660,43 @@
         "taxon_id": "124544",
         "positional_accuracy": "5",
         "public_positional_accuracy": "5",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.5650599187,
+          45.4522548251
+        ]
+      },
+      "properties": {
+        "id": "360187594",
+        "observed_on": "2026-05-10",
+        "time_observed_at": "2026-05-10 12:05:43 UTC",
+        "user_login": "a_leneyg",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) a_leneyg, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/360187594",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/657937430/medium.jpg",
+        "place_guess": "Boul Lasalle, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "orme de Sibérie",
+        "scientific_name": "Ulmus pumila",
+        "common_name": "Siberian elm",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "79463",
+        "positional_accuracy": "4",
+        "public_positional_accuracy": "4",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "low",
@@ -304356,43 +304430,6 @@
         "taxon_id": "54763",
         "positional_accuracy": "4",
         "public_positional_accuracy": "4",
-        "coordinates_obscured": false,
-        "taxon_geoprivacy": "open",
-        "risk": "high",
-        "presence": "Established",
-        "banned": false
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -73.5623898997,
-          45.4607053
-        ]
-      },
-      "properties": {
-        "id": "366221883",
-        "observed_on": "2026-05-28",
-        "time_observed_at": "2026-05-28 20:05:18 UTC",
-        "user_login": "emmanita",
-        "license": "CC-BY-NC",
-        "photo_license": "CC-BY-NC",
-        "photo_attribution": "(c) Emmanita, some rights reserved (CC BY-NC)",
-        "photo_present": true,
-        "photo_license_verified": true,
-        "url": "https://www.inaturalist.org/observations/366221883",
-        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/668696575/medium.jpg",
-        "place_guess": "LaSalle / Rielle, Montréal, QC H4G 2B2, Canada",
-        "place_town_name": "",
-        "species_guess": "Norway maple",
-        "scientific_name": "Acer platanoides",
-        "common_name": "Norway maple",
-        "iconic_taxon_name": "Plantae",
-        "taxon_id": "54763",
-        "positional_accuracy": "",
-        "public_positional_accuracy": "",
         "coordinates_obscured": false,
         "taxon_geoprivacy": "open",
         "risk": "high",
@@ -348694,6 +348731,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.55994106,
+          45.46520912
+        ]
+      },
+      "properties": {
+        "id": "403004322",
+        "observed_on": "2026-09-24",
+        "time_observed_at": "2026-09-24 14:27:56 UTC",
+        "user_login": "lovez",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Love Zidor, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/403004322",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/739887419/medium.jpg",
+        "place_guess": "Gaétan-Laberge / No 3750, Montréal, QC, Canada",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "5",
+        "public_positional_accuracy": "5",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.5598080166,
           45.4653363188
         ]
@@ -364301,6 +364375,43 @@
         "risk": "high",
         "presence": "Established",
         "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.65033,
+          45.4499666667
+        ]
+      },
+      "properties": {
+        "id": "421633890",
+        "observed_on": "2026-12-24",
+        "time_observed_at": "2026-12-24 16:07:22 UTC",
+        "user_login": "meganpawluk",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) Megan Pawluk, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/421633890",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/777472026/medium.jpg",
+        "place_guess": "Île de Montréal, Montréal-Ouest, QC, CA",
+        "place_town_name": "",
+        "species_guess": "lesser periwinkle",
+        "scientific_name": "Vinca minor",
+        "common_name": "lesser periwinkle",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "55844",
+        "positional_accuracy": "11",
+        "public_positional_accuracy": "11",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
       }
     }
   ]

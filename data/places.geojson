@@ -362865,6 +362865,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5840266018,
+          45.5049697471
+        ]
+      },
+      "properties": {
+        "id": "415965449",
+        "observed_on": "2026-11-20",
+        "time_observed_at": "2026-11-20 17:59:14 UTC",
+        "user_login": "kelly3006",
+        "license": "CC-BY-NC",
+        "photo_license": "CC-BY-NC",
+        "photo_attribution": "(c) kelly3006, some rights reserved (CC BY-NC)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/415965449",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/765996591/medium.jpg",
+        "place_guess": "Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "garlic mustard",
+        "scientific_name": "Alliaria petiolata",
+        "common_name": "garlic mustard",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "56061",
+        "positional_accuracy": "6",
+        "public_positional_accuracy": "6",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.5847134003,
           45.5037878386
         ]

@@ -273991,6 +273991,43 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -73.5482804313,
+          45.4698163775
+        ]
+      },
+      "properties": {
+        "id": "315601839",
+        "observed_on": "2025-09-21",
+        "time_observed_at": "2025-09-21 18:53:41 UTC",
+        "user_login": "therapsid74",
+        "license": "CC-BY",
+        "photo_license": "CC-BY",
+        "photo_attribution": "(c) Fabian Orozco, some rights reserved (CC BY)",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/315601839",
+        "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/570138337/medium.jpg",
+        "place_guess": "Pont Champlain, Montréal, QC, CA",
+        "place_town_name": "",
+        "species_guess": "Flowering-rush",
+        "scientific_name": "Butomus umbellatus",
+        "common_name": "Flowering-rush",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "60462",
+        "positional_accuracy": "3",
+        "public_positional_accuracy": "3",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "low",
+        "presence": "Established",
+        "banned": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -73.5483233258,
           45.469753453
         ]

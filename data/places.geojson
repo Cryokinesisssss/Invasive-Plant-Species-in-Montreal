@@ -364524,6 +364524,43 @@
         "presence": "Established",
         "banned": true
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.8092649722,
+          45.452266
+        ]
+      },
+      "properties": {
+        "id": "423077080",
+        "observed_on": "2027-01-01",
+        "time_observed_at": "2027-01-01 19:52:32 UTC",
+        "user_login": "saxon041",
+        "license": "",
+        "photo_license": "",
+        "photo_attribution": "(c) Dorian, all rights reserved",
+        "photo_present": true,
+        "photo_license_verified": true,
+        "url": "https://www.inaturalist.org/observations/423077080",
+        "image_url": "",
+        "place_guess": "Saint-Louis / Cavell, Pointe-Claire, QC H9R 2A2, Canada",
+        "place_town_name": "",
+        "species_guess": "Nerprun purgatif",
+        "scientific_name": "Rhamnus cathartica",
+        "common_name": "common buckthorn",
+        "iconic_taxon_name": "Plantae",
+        "taxon_id": "54811",
+        "positional_accuracy": "",
+        "public_positional_accuracy": "",
+        "coordinates_obscured": false,
+        "taxon_geoprivacy": "open",
+        "risk": "high",
+        "presence": "Established",
+        "banned": true
+      }
     }
   ]
 }
